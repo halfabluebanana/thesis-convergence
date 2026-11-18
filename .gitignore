@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.ipynb_checkpoints/
+
+# the published paper itself — not mine to redistribute
+data/raw/*.pdf

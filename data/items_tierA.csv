@@ -1,0 +1,7 @@
+item_id,question,unit,true_value,am_first,gm_first,median_first,source
+L1,Population density of Switzerland,people per km2,184,2644,132,130,Lorenz et al. 2011 PNAS Table 1
+L2,Border length Switzerland/Italy,km,734,1959,338,300,Lorenz et al. 2011 PNAS Table 1
+L3,New immigrants to Zurich,people,10067,26773,8178,10000,Lorenz et al. 2011 PNAS Table 1
+L4,Murders in Switzerland 2006,count,198,838,174,170,Lorenz et al. 2011 PNAS Table 1
+L5,Rapes in Switzerland 2006,count,639,1017,285,250,Lorenz et al. 2011 PNAS Table 1
+L6,Assaults in Switzerland 2006,count,9272,135051,6039,4000,Lorenz et al. 2011 PNAS Table 1
