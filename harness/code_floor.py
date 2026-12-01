@@ -256,14 +256,26 @@ def main() -> int:
     report_choices(rows)
 
     print()
+    if not summary:
+        # Guard before the kill criterion, not inside it. An empty summary makes
+        # "every cell is above the threshold" vacuously true, so the unguarded
+        # version announced the study was dead on a log that scored nothing.
+        print(
+            "No cells to score. Coding adoption needs an agent-item trajectory "
+            "with a before and an after, so a log of fewer than two rounds "
+            "produces none. The kill criterion was NOT evaluated."
+        )
+        return 1
+
     usable = [
         r for r in summary
         if max(r[f"adopted@{t:g}"] for t in args.thresholds) <= KILL_THRESHOLD
     ]
     if not usable:
         print(
-            f"⚠️  KILL CRITERION MET: every cell exceeds {KILL_THRESHOLD:.0%} at some "
-            "threshold. No headroom — live cannot be separated from severed."
+            f"⚠️  KILL CRITERION MET: every one of the {len(summary)} scored cells "
+            f"exceeds {KILL_THRESHOLD:.0%} at some threshold. No headroom — live "
+            "cannot be separated from severed."
         )
     else:
         best = min(usable, key=lambda r: max(r[f"adopted@{t:g}"] for t in args.thresholds))

@@ -6,3 +6,13 @@ __pycache__/
 
 # the published paper itself — not mine to redistribute
 data/raw/*.pdf
+
+# Moltbook event stream rebuilt by analysis/06_moltbook_events.py
+data/moltbook_events.parquet
+
+# Mock-provider floor runs. These are fixtures for testing the plumbing, not
+# evidence about any model, and committing them risks one being read later as a
+# real result. Told apart by run-id: mock runs use "smoke..." or a leading
+# underscore. Real pilot logs match neither and stay versioned.
+data/floor/smoke*.jsonl
+data/floor/_*.jsonl

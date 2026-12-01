@@ -28,6 +28,16 @@ python code_floor.py --run-id floor-01 --csv floor_curve.csv
 produces are a fixture for testing the plumbing and the analysis — they are not
 evidence about any model.
 
+Every logged row records which provider answered, because the mock writes a
+real-looking model name and a fixture log would otherwise be indistinguishable
+from a real one. Give mock runs a `--run-id` starting with `smoke` or an
+underscore: those are gitignored, so a fixture cannot be committed and later
+read as a result.
+
+`code_floor.py` scores agent-item trajectories, which need a before and an
+after. A log of fewer than two rounds therefore scores nothing — it exits 1 and
+says so rather than evaluating the kill criterion over zero cells.
+
 ## Three things to know before the first real run
 
 **1. The model has to accept `temperature`.** Claude Opus 5, Opus 4.8, Opus 4.7,
