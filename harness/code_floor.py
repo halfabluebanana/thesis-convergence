@@ -151,7 +151,25 @@ def summarise(trajectories, thresholds):
     return out
 
 
-KILL_THRESHOLD = 0.60
+# The kill criterion asks one question: does the severed floor leave enough room
+# for the live arm to differ from it? That is a statement about remaining range,
+# so it belongs in the units of the primary outcome.
+#
+# The number is derived rather than chosen. The pre-registered equivalence bound
+# is 10 points of Weight of Advice, so "no room left" means the range still
+# available is too small a multiple of the smallest effect worth caring about.
+# Requiring three times the bound gives a ceiling of 0.70 on the median.
+#
+# Decided 5 Dec 2026, before any model call. The adopted@x grid is still printed,
+# but it is a diagnostic now, not the trigger — it became a robustness measure on
+# 1 Dec when Weight of Advice became primary.
+SESOI = 0.10
+HEADROOM_MULTIPLE = 3
+KILL_WOA = 1.0 - HEADROOM_MULTIPLE * SESOI  # 0.70
+
+# Retained so the binary surface can still be read at a glance. Nothing branches
+# on it.
+DIAGNOSTIC_THRESHOLD = 0.60
 
 
 def report_choices(rows: list[dict]) -> None:
@@ -267,22 +285,46 @@ def main() -> int:
         )
         return 1
 
-    usable = [
+    # The binary surface, printed but not acted on.
+    hot = [
         r for r in summary
-        if max(r[f"adopted@{t:g}"] for t in args.thresholds) <= KILL_THRESHOLD
+        if max(r[f"adopted@{t:g}"] for t in args.thresholds) > DIAGNOSTIC_THRESHOLD
     ]
-    if not usable:
+    print(
+        f"Diagnostic — {len(hot)} of {len(summary)} cells exceed "
+        f"{DIAGNOSTIC_THRESHOLD:.0%} at some threshold on the binary grid. "
+        "Reported only; the kill criterion is on median WOA."
+    )
+
+    scored = [r for r in summary if r["woa_median"] is not None]
+    if not scored:
         print(
-            f"⚠️  KILL CRITERION MET: every one of the {len(summary)} scored cells "
-            f"exceeds {KILL_THRESHOLD:.0%} at some threshold. No headroom — live "
-            "cannot be separated from severed."
+            "\nNo cell has a median Weight of Advice — every trajectory had an "
+            "undefined denominator. The kill criterion was NOT evaluated."
+        )
+        return 1
+
+    usable = [r for r in scored if r["woa_median"] <= KILL_WOA]
+    if not usable:
+        worst = min(r["woa_median"] for r in scored)
+        print(
+            f"\n⚠️  KILL CRITERION MET: every one of the {len(scored)} scored cells has "
+            f"a median WOA above {KILL_WOA:.2f} (lowest is {worst:.2f}).\n"
+            f"    Less than {HEADROOM_MULTIPLE} × SESOI "
+            f"({HEADROOM_MULTIPLE * SESOI:.0%} of WOA) of range remains, so live "
+            "cannot be separated from severed.\n"
+            "    This is a monoculture result, not a failed study — report the floor "
+            "and drop the arm contrasts."
         )
     else:
-        best = min(usable, key=lambda r: max(r[f"adopted@{t:g}"] for t in args.thresholds))
+        best = min(usable, key=lambda r: r["woa_median"])
+        headroom = 1.0 - best["woa_median"]
         print(
-            f"Lowest floor: T={best['temperature']:g}, {best['heterogeneity']} — "
-            f"stays under {max(best[f'adopted@{t:g}'] for t in args.thresholds):.0%} "
-            "across every threshold."
+            f"\nLowest floor: T={best['temperature']:g}, {best['heterogeneity']}, "
+            f"{best['family']} — median WOA {best['woa_median']:.2f}, "
+            f"leaving {headroom:.0%} of range "
+            f"({headroom / SESOI:.1f} × SESOI).\n"
+            f"{len(usable)} of {len(scored)} cells clear the criterion."
         )
 
     if args.csv:
