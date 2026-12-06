@@ -1,0 +1,9 @@
+# The analysis repo keeps its own history. Tracked there, not here.
+thesis-convergence/
+
+__pycache__/
+*.pyc
+.DS_Store
+
+# Word lock files
+~$*
