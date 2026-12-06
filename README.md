@@ -52,6 +52,8 @@ analysis/
   02_design_descriptives.py  the DeGroot null, outcome variable and power, fig2 + fig3
   03_wiring_diagram.py     the four wiring conditions drawn at g = 24, fig4
   04_sensitivity.py        sweeps the null's own free parameters, fig5
+  08_woa_null.py           the same null in registered units, fig7
+                           severed/replay/live, Weight of Advice
   style.py                 shared matplotlib style
 data/
   items_tierA.csv          six items transcribed by hand from Lorenz et al. Table 1
@@ -93,6 +95,13 @@ reproduces 62–95% of connected across the grid — but the headline "81–85%"
 artefact of one assumed weight. It does *not* survive the number of messages
 shown: at K = 1 the ratio falls to 15%. K is a design choice, so it gets
 pre-registered rather than left at its default.
+
+**Those shares are on the old outcome.** Everything above measures how closely
+agents agree. The study now measures how far each agent moves toward a planted
+claim, and `08_woa_null.py` re-runs the same null in those units. The share
+falls to roughly −3% and −7%, and only returns — at 65% — when agents start far
+apart. Quote 62–95% only as history: it describes a measure the design no longer
+uses.
 
 **The disconnected condition is not unoccupied.** Kong, Lai, Piao & Evans (2026)
 report convergence under single-agent recursive self-conditioning. What remains
