@@ -674,10 +674,10 @@ def slide_analysis(prs):
 
     card(s, 0.8, 6.0, 11.73, 0.5)
     text(s, 1.05, 6.12, 11.2, 0.3,
-         "Outcome: Weight of Advice — (final − initial) / (planted claim − initial), median primary; "
-         "the binary grid is robustness. Trimodal at 0 / 0.5 / 1.0, so a binary cutoff lands on a "
-         "cliff. Equivalence bound 10 pts ≈ the width of the 20–30% band people show when taking "
-         "advice.",
+         "Outcome: Weight of Advice — (final − initial) / (planted claim − initial), median primary. "
+         "People keep their own answer, average, or adopt wholly, so mass sits at 0 / 0.5 / 1: the "
+         "mean falls in a gap and a cutoff reclassifies a whole mode. Bound 10 pts ≈ the 20–30% "
+         "human band.",
          size=11.5, color=INK)
 
 
@@ -885,11 +885,14 @@ def slide_glossary(prs):
             ("Coding rule", "How close to the seeded value counts as adoption. Moves the floor more "
                             "than temperature does."),
             ("Weight of Advice", "(final − initial) / (planted claim − initial), Soll & Larrick "
-                                 "(2009). The name comes from the advice-taking literature; here "
-                                 "the claim is planted, not advice. Humans sit at 20–30%."),
+                                 "(2009). The claim is planted, not advice. Humans sit at 20–30%."),
+            ("Trimodal → median primary", "People keep their own answer, average, or adopt wholly: "
+                                          "three strategies, not a weight, so mass sits at 0, 0.5 "
+                                          "and 1. The mean falls in the gap between clumps, so the "
+                                          "median leads."),
             ("Equivalence test", "A test for “small enough to ignore”, reported with an interval."),
-            ("Intra-cluster correlation", "How alike observations inside one run are. High in the live "
-                                          "arm by construction."),
+            ("Intra-cluster correlation", "How alike observations inside one run are. High in the "
+                                          "live arm by construction."),
         ]),
     ]
     x = 0.8
@@ -899,7 +902,7 @@ def slide_glossary(prs):
         for term, gloss in terms:
             text(s, x, y, 3.6, 0.24, term, size=11.5, color=INK, bold=True)
             text(s, x, y + 0.23, 3.6, 0.52, gloss, size=10.5, color=MUTED, line=1.12)
-            y += 0.86
+            y += 0.80
         x += 3.98
 
 

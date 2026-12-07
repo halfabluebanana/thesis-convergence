@@ -136,14 +136,42 @@ it and overshooting past it are substantively different behaviours, not
 measurement error. A winsorised version is reported alongside as a sensitivity
 analysis, and the two are compared directly.
 
+### Why the distribution is trimodal, and what follows from it
+
+The three modes are not an artefact of the formula. They follow from how people
+revise a judgement when given someone else's. Rather than computing a weight,
+people appear to select among a small number of discrete strategies: keep their
+own answer, average the two, or adopt the other answer whole. Those choices land
+at 0, 0.5 and 1 respectively, and the space between them is thinly occupied
+because producing a genuine intermediate weight would require estimating how much
+more accurate the other party is — a judgement people make poorly and largely
+avoid. The mode at zero is the largest, which the literature attributes to
+egocentric discounting: a person has access to the reasoning behind their own
+estimate and not to the reasoning behind anyone else's, so their own appears
+better supported.
+
+Two consequences follow, and both are design decisions rather than observations.
+
 The cell-level statistic is the **median WOA**, with the full distribution shown.
 The mean is also reported, because the human benchmark is a mean and
-comparability matters, but the median is primary: a trimodal distribution makes
-the mean a number that few individual cases resemble.
+comparability matters, but the median is primary: on a distribution with mass at
+three separated points the mean falls in a sparsely occupied gap between them, so
+it describes a case that few agents resemble. The median returns a value the
+distribution actually contains.
+
+The second consequence is the one that disqualifies the binary rule. A threshold
+has to be placed somewhere, and on a trimodal distribution anywhere it is placed
+is either inside a clump or in the empty space beside one. Moving it slightly
+therefore reclassifies an entire mode at once rather than a few marginal cases.
+This is why the grid of thresholds is reported as a surface and why no single
+value of *x* is privileged.
 
 Trimodality is a finding about people. Whether agents show the same three modes
 is an empirical question this study answers, not an assumption it makes. The
-distribution is reported as observed.
+distribution is reported as observed. If agents turn out to be unimodal the
+argument against a binary cutoff weakens, though the median remains defensible
+and the threshold surface is still the honest way to report a quantity whose
+value depends on a free parameter.
 
 ## 3.8.3 Robustness and demonstration outcomes
 
