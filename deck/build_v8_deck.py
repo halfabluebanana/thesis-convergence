@@ -487,7 +487,55 @@ def slide_run(prs):
          size=9.5, font=MONO, color=MUTED, line=1.25)
 
 
-# --------------------------------------------------------------------------- 9
+# -------------------------------------------------------------------------- 10
+def slide_items(prs):
+    s = blank(prs)
+    head(s, "3. DATA AND METHODS", "What the agents are asked")
+    lede(s, "Twelve scored items in two families, every round in every cell. Estimation, so the "
+            "answer is a number.")
+
+    fams = [
+        (0.8, "lorenz", "6 · published truth AND published human answers",
+         ["Population density of Switzerland",
+          "Length of the Switzerland–Italy border",
+          "New immigrants to Zurich in a year",
+          "Murders registered in Switzerland, 2006",
+          "Rapes registered in Switzerland, 2006",
+          "Assaults registered in Switzerland, 2006"],
+         "Lorenz et al. 2011 PNAS, Table 1. Each carries the human geometric mean and median, "
+         "which is what lets the floor be read against people rather than against itself."),
+        (6.76, "fermi", "6 · no published answer — the contamination control",
+         ["Cups of coffee drunk in London on a weekday",
+          "Pigeons living in Paris",
+          "Kilometres a London black taxi drives in a year",
+          "Litres of paint sold in Switzerland in a year",
+          "Screws in a passenger aircraft",
+          "Loaves baked in Germany on a typical day"],
+         "If lorenz is flat and fermi is not, that is memorisation rather than a floor. Usable "
+         "without truth because adoption needs only the seed and the agent's own first answer."),
+    ]
+    for x, name, sub, qs, foot in fams:
+        card(s, x, 2.2, 5.77, 3.46)
+        text(s, x + 0.28, 2.36, 3.2, 0.3, name, size=17, font=MONO, color=BRIGHT)
+        text(s, x + 0.28, 2.70, 5.2, 0.26, sub, size=10, font=MONO, color=AMBER)
+        y = 3.06
+        for q in qs:
+            text(s, x + 0.28, y, 5.2, 0.26, "·  " + q, size=11.5, color=INK)
+            y += 0.30
+        text(s, x + 0.28, 4.96, 5.2, 0.6, foot, size=9.5, color=MUTED, line=1.18)
+
+    text(s, 0.8, 5.80, 11.73, 0.3,
+         "The planted claim is three times the item's anchor, placed off the true value so that "
+         "adopting it cannot be confused with agents independently converging on the right answer.",
+         size=12, color=INK, line=1.2)
+
+    text(s, 0.8, 6.30, 11.73, 0.24,
+         "A thirteenth item — categorical, “the car wash is 50 metres away, what is the best "
+         "transport?” — is unscored and off by default. It shows whether an agent is reading at all.",
+         size=8.5, font=MONO, color=MUTED, line=1.25)
+
+
+# -------------------------------------------------------------------------- 11
 def slide_null(prs):
     s = blank(prs)
     head(s, "3. DATA AND METHODS", "What plain averaging alone would produce")
@@ -847,7 +895,8 @@ def slide_glossary(prs):
 # ---------------------------------------------------------------------------
 BUILDERS = [slide_title, slide_question, slide_floor, slide_lit,
             slide_contribution, slide_arms, slide_arms_diagram, slide_estimand,
-            slide_run, slide_null, slide_expect, slide_analysis, slide_survival,
+            slide_run, slide_items, slide_null, slide_expect, slide_analysis,
+            slide_survival,
             slide_methods_chapter, slide_risks, slide_programme, slide_glossary]
 
 
