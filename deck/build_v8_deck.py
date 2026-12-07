@@ -359,6 +359,38 @@ def slide_arms(prs):
 
 
 # --------------------------------------------------------------------------- 7
+def slide_arms_diagram(prs):
+    s = blank(prs)
+    head(s, "3. DATA AND METHODS", "The three arms, drawn")
+    lede(s, "Same 24 agents, same clustered wiring. What changes is what reaches an agent — and "
+            "what leaves it.")
+
+    fig = os.path.join(FIGS, "fig9_arms.png")
+    if os.path.exists(fig):
+        plate(s, 1.33, 2.26, 10.74, 3.80)
+        s.shapes.add_picture(fig, Inches(1.40), Inches(2.33),
+                             width=Inches(10.4), height=Inches(3.667))
+    else:
+        text(s, 0.8, 3.9, 11.73, 0.4, "[missing fig9_arms.png — run "
+             "analysis/09_arms_diagram.py]", size=12, font=MONO, color=MUTED)
+
+    subs = [("live − severed", "the channel"), ("replay − severed", "exposure"),
+            ("live − replay", "responsiveness")]
+    x = 0.8
+    for expr, name in subs:
+        hot = expr == "live − replay"
+        text(s, x, 6.22, 2.5, 0.28, expr, size=11.5, font=MONO,
+             color=AMBER if hot else MUTED)
+        text(s, x + 2.0, 6.21, 2.0, 0.28, name, size=12.5, font=SERIF, color=BRIGHT)
+        x += 3.98
+
+    text(s, 0.8, 6.58, 11.73, 0.24,
+         "Replay is harvested from severed runs, so no replayed message carries the planted claim. "
+         "The seeded agent exists in the live arm only.",
+         size=8.5, font=MONO, color=MUTED, line=1.25)
+
+
+# --------------------------------------------------------------------------- 8
 def slide_estimand(prs):
     s = blank(prs)
     head(s, "3. DATA AND METHODS", "The primary estimand")
@@ -814,8 +846,8 @@ def slide_glossary(prs):
 
 # ---------------------------------------------------------------------------
 BUILDERS = [slide_title, slide_question, slide_floor, slide_lit,
-            slide_contribution, slide_arms, slide_estimand, slide_run,
-            slide_null, slide_expect, slide_analysis, slide_survival,
+            slide_contribution, slide_arms, slide_arms_diagram, slide_estimand,
+            slide_run, slide_null, slide_expect, slide_analysis, slide_survival,
             slide_methods_chapter, slide_risks, slide_programme, slide_glossary]
 
 
