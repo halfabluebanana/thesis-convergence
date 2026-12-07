@@ -635,8 +635,8 @@ def slide_analysis(prs):
     s = blank(prs)
     head(s, "3. DATA AND METHODS", "The analysis plan")
     lede(s, "Written before the data exist. The floor is the primary estimand; the arm contrasts "
-            "carry the inference. All of it keys off one quantity: the median Weight of Advice of "
-            "agents working alone.")
+            "carry the inference. Exposure is measured against the floor — responsiveness, "
+            "live − replay, is not.")
 
     band(s, 0.8, 2.36, 11.73, 0.32, BAND)
     for lab, x, w in [("", 0.95, 1.2), ("UNIT", 2.5, 1.6), ("WHAT IS RUN", 4.3, 5.2),
