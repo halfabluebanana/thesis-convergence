@@ -22,6 +22,8 @@ in writing is cheaper than defending them afterwards.
 | Model | `claude-opus-4-5`, pinned. Later models reject the `temperature` parameter, and the temperature sweep is the instrument. |
 | Arms | Severed, replay (yoked), live. |
 | Agents | 24 per run. |
+| Wiring | One, clustered: a ring lattice in which each agent is joined to its four nearest neighbours on each side. Shape is cited rather than run (Coherence-Driven, at matched degree). |
+| Degree | Eight. Fixed 7 December on the ground that the graph must not be wider than the experiment is long: at degree four the diameter is six while rounds are capped at five, so a single seed reaches thirteen of twenty-four agents by round three and twenty-one by round five. Agents never reached would sit at the severed floor by construction and attenuate both contrasts, and because the share reached depends on R, the rounds rule would vary the dose. Degree eight gives a diameter of three and full coverage by the rule's floor. |
 | Temperature grid | 0.0, 0.3, 0.5, 0.7, 1.0. Nothing above 1.2 is piloted; accuracy degrades past that point and the region is uninformative. |
 | Heterogeneity source | Identical prompts, or 24 distinct personas. Crossed with temperature. |
 | Items | Six quantity items with published true values and published human first-round aggregates; six Fermi items with no published answer; one unscored categorical item. |
@@ -40,9 +42,9 @@ within each one, which is the cleanest available subtraction.
 The pilot runs five rounds. The number used for the confirmatory arm contrasts is
 not fixed here as a constant; it is fixed as a rule:
 
-> The confirmatory number of rounds is the smallest round at which the
-> round-over-round increase in median Weight of Advice in the severed arm falls
-> below two percentage points, capped at five.
+> The confirmatory number of rounds is the smallest round, not fewer than three,
+> at which the round-over-round increase in median Weight of Advice in the
+> severed arm falls below two percentage points, capped at five.
 
 A pre-registered selection rule carries the same protection as a pre-registered
 constant — the choice cannot be made to suit a result, because the rule was
@@ -65,13 +67,32 @@ messages can stand in for live ones reopens.
 Cost is linear in the number of rounds, since every round is a call for every
 agent on every item in every cell.
 
-The fourth consideration is the one most easily missed. **The severed floor rises
-mechanically with the number of rounds.** More rounds mean more opportunities to
-drift toward the seeded value with no input of any kind. The number of rounds and
-the kill criterion in §3.8.6 are therefore not independent decisions: raising the
-former makes failing the latter more likely. Running the pilot longer than the
-confirmatory design intends to use, and reading the floor as a curve over rounds,
-is what makes that dependence visible instead of silently absorbed.
+The fourth consideration was stated as a fact in the draft of 5 December and is
+now an open question. That draft asserted that the severed floor rises
+mechanically with the number of rounds — more rounds meaning more opportunity to
+drift toward the seeded value with no input of any kind — and concluded that the
+number of rounds and the kill criterion in §3.8.6 are coupled, with a larger R
+making the criterion harder to pass.
+
+The averaging null, re-written to the registered arms and outcome
+(`analysis/08_woa_null.py`), does not reproduce that rise. The severed floor is
+flat across rounds at every starting dispersion tested. Symmetric averaging has
+no reason to drift in a particular direction; a rise requires systematic bias,
+which the null does not contain and which nothing has yet measured.
+
+**The claim is therefore withdrawn and its direction left open.** Whether the
+floor rises, falls or stays flat across rounds is a question the pilot answers,
+not a premise this design rests on. Two consequences are recorded rather than
+resolved. The coupling between R and the kill criterion is unproven: if the floor
+is flat, raising R does not make the criterion harder to pass, and the two
+decisions are independent after all. And the selection rule needs the lower bound
+stated above, because a flat floor produces a round-over-round increase at or
+near zero — which satisfies a two-point test at the first opportunity and would
+otherwise select two rounds, leaving the hazard a single risk period.
+
+Running the pilot longer than the confirmatory design intends to use, and reading
+the floor as a curve over rounds, is what settles the question instead of leaving
+it silently absorbed.
 
 The curve itself is reportable. No dispersion-across-rounds figures exist for
 estimation tasks, so this is a small methodological contribution independent of
@@ -185,19 +206,30 @@ Dispersion across agents can be produced by influence or by arithmetic, and the
 measure itself does not separate them. The mean of K independent messages has
 variance σ₀²/K, where σ₀ is the spread of agents answering alone, so any feed
 assembled by averaging tightens as K grows and pulls agents together with no
-social process of any kind. Simulated at the registered degree of four, that
-mechanism alone reproduced 62–95% of the connected arm's dispersion reduction
-(`analysis/04_sensitivity.py`). A hypothesis stated in dispersion terms would
-have been satisfied by arithmetic and then reported as evidence of influence.
+social process of any kind. Simulated at degree four — the degree registered at
+the time — that mechanism alone reproduced 62–95% of the connected arm's
+dispersion reduction (`analysis/04_sensitivity.py`). A hypothesis stated in
+dispersion terms would have been satisfied by arithmetic and then reported as
+evidence of influence.
 
 Re-running the same null in Weight of Advice units closes the argument
-(`analysis/08_woa_null.py`). The replay arm is yoked to severed runs, and
-severed agents are never shown the seeded claim, so no replayed message carries
-it — a feed that tightens around a centre cannot move agents toward a claim it
-never mentions. The exposure share falls to −3% and −7% at the tight and mid
-floors. It returns to 65% only where agents start far apart, which is the single
-corner of the design where the original confound survives, and it is reported
-rather than assumed away.
+(`analysis/08_woa_null.py`, re-run at the registered degree of eight). The replay
+arm is yoked to severed runs, and severed agents are never shown the seeded
+claim, so no replayed message carries it — a feed that tightens around a centre
+cannot move agents toward a claim it never mentions. The exposure share is −3%
+at the tight floor and −23% at the mid floor. It returns to 62% only where agents
+start far apart, which is the single corner of the design where the original
+confound survives, and it is reported rather than assumed away.
+
+The two results point in opposite directions as the degree rises, and the reason
+is worth stating because it is easy to get backwards. In dispersion units a
+larger degree makes the confound worse, since the mean of K messages tightens as
+σ₀²/K. In Weight of Advice units it makes it milder: a cold feed that never
+mentions the seeded claim pulls harder toward a cold centre as K grows, so the
+replay arm moves further from the claim rather than nearer it. Raising the degree
+from four to eight moved the mid-floor exposure share from −7% to −23% and left
+the loose-floor figure slightly lower. The σ₀²/K intuition is sound, and it
+belongs to the outcome this design no longer uses.
 
 None of this makes the floor less worth measuring. It is the subject of Q1 and
 carries the thesis on its own. It is simply not the thing the bound should be
@@ -294,7 +326,8 @@ were open on the first pass are now closed.*
 | **Drop undefined trials, report the count per cell** | No alternative at a zero denominator. The count is informative on its own | Settled |
 | **SESOI = 10 points of WOA**, anchored to Soll & Larrick | The only candidate anchor already in WOA units. The agent literature reports adoption *rates*, which do not convert | Settled 5 Dec |
 | **Kill at median severed WOA > 0.70** | Derived as 3 × SESOI rather than chosen, so the number follows from a bound fixed on independent grounds. Also removes the contradiction of a stopping rule running on a demoted measure | Settled 5 Dec |
-| **Rounds: pilot at 5, confirmatory by selection rule** | Four considerations conflict and no constant satisfies all four. A pre-registered rule carries the same protection as a constant while letting the number be an empirical fact | Settled 5 Dec |
+| **Rounds: pilot at 5, confirmatory by selection rule** | Four considerations conflict and no constant satisfies all four. A pre-registered rule carries the same protection as a constant while letting the number be an empirical fact | Settled 5 Dec; rule given a floor of three on 7 Dec |
+| **"The floor rises mechanically with R" withdrawn** | The averaging null in WOA units produces a flat floor across rounds at every starting dispersion. A rise needs systematic bias, which nothing has measured. The R-to-kill-criterion coupling built on it is unproven, and the selection rule would have chosen two rounds without a floor | Withdrawn 7 Dec, direction left open |
 
 ## Assumptions still carried
 
@@ -302,6 +335,34 @@ were open on the first pass are now closed.*
    power derivation — see §3.7.3. Assumed to have survived the inversion.
 2. **One wiring (clustered)**, per the inversion, so §3.8 says nothing about
    topology. If two wirings are still live, §3.8.1 is incomplete.
+
+   **Opened 7 December, and it blocks the network harness.** §3.8.1 fixes no
+   wiring and no degree, and the degree inherited from the dropped two-wiring
+   comparison does not survive contact with the cap on rounds. On a ring lattice
+   of twenty-four agents at degree four, the diameter is six while R is capped at
+   five: seeded from a single agent at one hop per round, thirteen of
+   twenty-four agents are reached by round three and twenty-one by round five.
+   Agents never reached sit at the severed floor by construction rather than by
+   behaviour, which attenuates both arm contrasts — and because the share reached
+   depends on R, the selection rule in §3.8.1a silently varies the dose. Degree
+   six gives a diameter of four, degree eight a diameter of three and full
+   coverage by the rule's floor, with clustering rising rather than falling
+   (0.50, 0.60, 0.64). Against that, the averaging confound scales with degree,
+   and `analysis/04_sensitivity.py` already sweeps K over 1, 2, 4 and 8, so the
+   cost is measurable without spending a call. Raising R is not available: the
+   cap exists because the replay bound comes from a two-round design.
+   Conditioning the outcome on reachability is the third option and changes the
+   estimand.
+
+   **Decided the same day: degree eight, now fixed in §3.8.1.** The null was
+   re-run at it. The cost anticipated above did not materialise — in Weight of
+   Advice units the confound is milder at the higher degree, not worse, for the
+   reason set out in §3.8.5. Between-run standard deviations fall slightly
+   (3.9 / 8.3 / 14.7 points against 4.3 / 8.5 / 15.2) and the minimum detectable
+   effect with them (4.9 / 10.4 / 18.4 against 5.4 / 10.6 / 19.1), so §3.7's
+   figures are superseded. The severed arm is unaffected by construction, since
+   severed agents are shown no messages, so the flat-floor finding in §3.8.1a and
+   the threshold spread in §3.8.3 both stand as written.
 3. The **plumbing-check run-id is not yet chosen**, so §3.8.7 carries a
    placeholder. It has to be named before that run executes, not after.
 

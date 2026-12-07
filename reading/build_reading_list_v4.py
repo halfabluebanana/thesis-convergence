@@ -78,7 +78,8 @@ def build():
         ["Q3 Responsiveness", "Net of exposure, how much required an actual exchange? "
                               "live − replay"],
         ["Arms", "Severed · Replay · Live"],
-        ["Wiring", "One — clustered, k = 4"],
+        ["Wiring", "One — clustered ring lattice, k = 8. Degree fixed 7 Dec on "
+                   "reachability: at k = 4 the diameter is 6 against 5 rounds"],
         ["Runs", "3 arms × 10 replicates = 30. A reallocation, not a power derivation "
                  "— see §3.7"],
         ["Unit", "The run for the arm contrasts; the agent for the floor, which pays no "
@@ -87,7 +88,8 @@ def build():
                     "comparability with the human benchmark. SETTLED 1 Dec"],
         ["Equivalence bound", "10 percentage points of WOA, anchored to the 20–30% human "
                               "band. SETTLED 5 Dec"],
-        ["Rounds R", "UNSET — blocking §3.8.1"],
+        ["Rounds R", "Pilot 5. Confirmatory by rule in §3.8.1a — first round the floor "
+                     "stops rising by 2 points, now floored at 3 and capped at 5"],
         ["Task", "Estimation in the Lorenz style, not coding"],
     ])
     body(doc, "Deck: Thesis_Design_v8_canonical_20261205.pptx. Design: "
@@ -128,8 +130,8 @@ def build():
         ["14. Is the floor monoculture or baseline?",
          "Chen et al. (2026) · Kleinberg & Raghavan (2021)", "NEW — Tier 0"],
         ["15. Which measure the kill criterion runs on", "—",
-         "OPEN, not a reading problem. The code tests the adopted@x grid; §3.8 makes WOA "
-         "primary. They disagree"],
+         "CLOSED — WOA. code_floor.py filters on woa_median against KILL_WOA, computed "
+         "from SESOI; the grid survives only as a printed diagnostic"],
     ])
 
     # ------------------------------------------------------------- tier zero
@@ -166,8 +168,15 @@ def build():
         "2026 — downloaded. An appendix ablation attributes collapse to topology rather "
         "than to identity labels.",
     ])
+    body(doc, "Read with one constraint already in hand. Every pre-registered measure is "
+              "numeric — Weight of Advice on estimates, plus the binary grid. Nothing "
+              "measures similarity of wording, so as the design stands H4 cannot be "
+              "tested. The harness does log each reply's raw text, so the data would "
+              "exist, but a measure added after the pilot runs is not pre-registered.")
     body(doc, "Outcome: keep H4 as stated, reverse it, or drop it. All three are "
-              "defensible; leaving it ambiguous is not.")
+              "defensible; leaving it ambiguous is not. The constraint above argues "
+              "against keeping it as a fourth tested hypothesis — the live choices are "
+              "dropping it, or carrying it as a limitation the reading informs.")
 
     body(doc, "Decision 14 — is the floor a monoculture finding or a measurement "
               "baseline? If the severed floor lands near ceiling, that is either a "

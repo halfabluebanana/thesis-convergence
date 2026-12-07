@@ -117,8 +117,10 @@ def build_design_lock():
               "Every published measurement of multi-agent consensus reports the sum and interprets "
               "the last term. Agents built from one model with one prompt start correlated — they "
               "agree before they exchange a message. This is Manski's reflection problem, and in "
-              "observational network data it is not identified. Agent systems are the first setting "
-              "where ties and traits are independently assignable, so the confound becomes an "
+              "observational network data it is not identified. Human network experiments already "
+              "assign ties — Centola (2010) randomised participants into clustered and random "
+              "structures. What agent systems add is assignable traits: temperature and persona are "
+              "set rather than sampled. With both assignable in one design, the confound becomes an "
               "experimental contrast rather than an impossibility result.")
 
     h2(doc, "The three sub-questions")
@@ -198,7 +200,7 @@ def build_design_lock():
           [["Agents", "24", "Carried from the original design; sets m for the design effect"],
            ["Arms", "Severed · Replay · Live", "Three, not four — sham was renamed replay, "
                                                "connected was renamed live"],
-           ["Wiring", "One — clustered, k = 4", "Coherence-Driven answered shape at matched degree. "
+           ["Wiring", "One — clustered, k = 8", "Coherence-Driven answered shape at matched degree. "
                                                 "Every run spent on a second wiring is a run not "
                                                 "spent on live − replay."],
            ["Runs", "3 arms × 10 replicates = 30", "Not 4 cells × 5. The run is the unit, so five "
@@ -243,19 +245,27 @@ def build_design_lock():
 
     h2(doc, "Pre-registered before any data are seen")
     bullets(doc, [
-        "The adoption-coding rule, and the threshold grid the floor is reported across.",
-        "The SESOI for the equivalence test on live − replay.",
-        "The kill criterion: if the floor exceeds roughly 60% at every temperature where agents "
-        "still produce coherent estimates, there is no headroom and the study stops.",
+        "The adoption-coding rule — Weight of Advice, median primary — and the threshold grid the "
+        "floor is reported across as robustness.",
+        "The SESOI for the equivalence test on live − replay: ten percentage points of Weight of "
+        "Advice, the approximate width of the 20–30% band people show when taking advice.",
+        "The kill criterion: the arm contrasts proceed only if at least one cell has a median "
+        "Weight of Advice at or below 0.70. The number is derived from the SESOI rather than "
+        "chosen — three times the bound is thirty points of range, which puts the ceiling on the "
+        "median at 0.70.",
         "Seed position randomised across replicates, with sensitivity reported.",
         "H1 the floor is substantial but not saturated; H2 most of the channel effect is exposure; "
-        "H3 responsiveness adds little, reported as an equivalence bound.",
+        "H3 responsiveness adds little, reported as an equivalence bound. A fourth hypothesis about "
+        "wording converging ahead of conclusions is open and deliberately not carried — see below.",
         "The floor-as-headline framing itself — registered before network results exist, or it "
         "reads as salvage.",
     ])
 
-    h2(doc, "The one decision still open, and why it does not block")
-    body(doc, "Binary adoption or Weight of Advice. On an estimation task a naive “did the answer "
+    h2(doc, "The outcome decision, settled — and the one hypothesis still open")
+    body(doc, "Binary adoption or Weight of Advice, settled on 1 December in favour of Weight of "
+              "Advice as primary, with the binary grid reported alongside as robustness. The "
+              "reasoning is kept here because it is also the justification for the measure. On an "
+              "estimation task a naive “did the answer "
               "change” rule returns near 100% at any temperature above zero, so the rule needs a "
               "threshold — and two defensible thresholds could plausibly give 15% and 60% at the "
               "same temperature. Soll & Larrick (2009) give Weight of Advice, (final − initial) / "
@@ -266,6 +276,19 @@ def build_design_lock():
               "truth, so every coding rule stays computable afterwards. The decision has to be "
               "pre-registered before the data are looked at; it does not have to be built. It is a "
               "one-page commitment in the analysis plan, not a dependency of the code.")
+
+    body(doc, "What remains open is a hypothesis, not a measure. A fourth prediction — that wording "
+              "converges ahead of conclusions — appears in the reading list as a live decision and "
+              "on neither the deck nor in this document. Kong et al. (arXiv:2605.17193) report the "
+              "opposite, substance converging underneath surface variety, so the reading could "
+              "support keeping it, reversing it, or dropping it.")
+    body(doc, "One constraint narrows that choice before the reading does. Every pre-registered "
+              "measure here is numeric — Weight of Advice on estimates, and the binary grid. "
+              "Nothing measures similarity of wording. The harness does log each reply's raw text, "
+              "so the data would exist, but a measure introduced after the pilot runs is not "
+              "pre-registered. As the design stands the fourth hypothesis cannot be tested, which "
+              "argues for dropping it or carrying it as a reading-informed limitation rather than "
+              "adding it to the three above.")
 
     h2(doc, "Deliberately out, and what it costs")
     table(doc,
@@ -435,8 +458,8 @@ def build_reading_plan():
         "with the correlated-effects term made directly observable.",
         "Shalizi & Thomas (2011), “Homophily and Contagion Are Generically Confounded in "
         "Observational Social Network Studies,” Sociological Methods & Research 40(2). The "
-        "impossibility result the design routes around. In agent systems ties and traits are "
-        "independently assignable.",
+        "impossibility result the design routes around. Ties can be assigned in human experiments "
+        "too; what agent systems add is that traits are assignable alongside them.",
         "Kleinberg & Raghavan (2021), “Algorithmic monoculture and social welfare,” PNAS 118(22). "
         "The substantive reading of the baseline-homogeneity term. If most apparent collective "
         "behaviour is disposition rather than interaction, that is a monoculture finding.",

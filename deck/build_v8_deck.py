@@ -76,8 +76,8 @@ def slide_title(prs):
          font=SANS, color=INK)
     text(s, 0.8, 6.4, 11.73, 0.5,
          "Agents built from one model start correlated — they agree before they exchange a "
-         "message. Manski's reflection problem, in the first setting where ties and traits are "
-         "independently assignable.",
+         "message. Manski's reflection problem, in a setting where ties and traits can both be "
+         "assigned — traits for the first time.",
          size=11, font=MONO, color=MUTED, line=1.3)
 
 
@@ -142,23 +142,25 @@ def slide_question(prs):
 def slide_floor(prs):
     s = blank(prs)
     head(s, "1. INTRODUCTION", "The floor, and what sets it")
-    lede(s, "The floor is a property of the decoding setting and the scoring rule, not of the model. "
-            "It needs no network, no wiring, no message passing — independent calls only. One day to build.")
+    lede(s, "The floor is a property of the decoding setting, how alike the agents start, and the "
+            "scoring rule — not of the model. It needs no network, no wiring, no message passing — "
+            "independent calls only. One day to build.")
 
     text(s, 0.8, 2.5, 11.73, 0.3,
-         "Two axes, not one. Temperature is the obvious source of dispersion. It is not the only one.",
+         "Two knobs and a lens: temperature and how alike agents start are set before the run; the "
+         "adoption line is drawn afterward.",
          size=13, color=INK)
 
     rows = [
         ("T = 0, identical prompts", "≈ 0, no dispersion", "study impossible as specified"),
         ("T = 0, personas differ", "near 0, near-deterministic", "BEST CASE — clean subtraction"),
-        ("T ≈ 0.3–0.5", "roughly 10–25% on a strict rule", "likely usable band"),
+        ("T ≈ 0.3–0.5", "roughly 10–25%, interpolated", "likely usable band"),
         ("T ≈ 0.7  (what most papers use)", "roughly 30–45%", "brackets the 37% in Not All Flips"),
         ("T ≥ 1.0", "past 50%, estimates incoherent", "coding becomes unreliable"),
     ]
     band(s, 0.8, 2.92, 11.73, 0.32, BAND)
     text(s, 0.95, 2.99, 3.6, 0.26, "SETTING", size=10, font=MONO, color=MUTED)
-    text(s, 5.0, 2.99, 3.4, 0.26, "EXPECTED FLOOR", size=10, font=MONO, color=MUTED)
+    text(s, 5.0, 2.99, 3.4, 0.26, "FLOOR AS % ADOPTING (REASONED)", size=10, font=MONO, color=MUTED)
     text(s, 8.7, 2.99, 3.7, 0.26, "CONSEQUENCE", size=10, font=MONO, color=MUTED)
     y = 3.34
     for setting, floor, cons in rows:
@@ -168,20 +170,29 @@ def slide_floor(prs):
         text(s, 8.7, y, 3.8, 0.26, cons, size=12, color=AMBER if hot else MUTED)
         y += 0.34
 
-    card(s, 0.8, 5.18, 5.77, 1.18)
-    text(s, 1.05, 5.36, 5.3, 0.3, "The prediction that is not about temperature",
+    # These are reasoned from the design, not measured. Nothing has been run, and a
+    # five-row table of percentages reads as prediction unless it says otherwise.
+    text(s, 0.8, 5.06, 11.73, 0.22,
+         "Reasoned from the design, not measured — nothing has been run. The 37% anchor is a binary "
+         "flip rate in a debate setting, not Weight of Advice on an estimation task.",
+         size=8.5, font=MONO, color=MUTED, line=1.25)
+
+    card(s, 0.8, 5.30, 5.77, 1.18)
+    text(s, 1.05, 5.48, 5.3, 0.3, "The prediction that is not about temperature",
          size=14, font=SERIF, color=BRIGHT)
-    text(s, 1.05, 5.68, 5.3, 0.6,
-         "The adoption-coding rule will move the floor more than temperature does. For estimation, "
-         "numbers always wiggle — two defensible thresholds could give 15% and 60% at one temperature.",
+    text(s, 1.05, 5.80, 5.3, 0.6,
+         "The adoption-coding rule will move the floor more than temperature does. In simulation one "
+         "threshold scores 31% of agents who heard nothing as adopters; a stricter one, almost "
+         "none — temperature held still.",
          size=11, color=INK, line=1.15)
 
-    card(s, 6.76, 5.18, 5.77, 1.18)
-    text(s, 7.01, 5.36, 5.3, 0.3, "Kill criterion, written before the run",
+    card(s, 6.76, 5.30, 5.77, 1.18)
+    text(s, 7.01, 5.48, 5.3, 0.3, "Kill criterion, written before the run",
          size=14, font=SERIF, color=BRIGHT)
-    text(s, 7.01, 5.68, 5.3, 0.6,
-         "If the floor exceeds ~60% at every temperature where agents still produce coherent "
-         "estimates, there is no headroom and live cannot be separated from severed.",
+    text(s, 7.01, 5.80, 5.3, 0.6,
+         "If no cell has a median Weight of Advice at or below 0.70, there is no headroom and live "
+         "cannot be separated from severed. 0.70 is 1 − 3 × the 10-point bound, not a number picked "
+         "for the occasion.",
          size=11, color=INK, line=1.15)
 
 
@@ -218,13 +229,13 @@ def slide_lit(prs):
     text(s, 1.05, 4.84, 11.2, 0.5,
          "No published study removes responsiveness while holding exposure fixed, on a network of "
          "agents that actually converse. Severed controls exist in debate settings. Shape at matched "
-         "degree exists. A two-part decomposition exists. The replay arm on a conversing network does not.",
+         "degree exists. A two-part decomposition exists. The combination above does not.",
          size=12.5, color=INK, line=1.2)
 
     text(s, 0.8, 5.66, 11.73, 0.52,
          "Manski (1993) · Shalizi & Thomas (2011) — peer effects are not identified observationally; "
-         "homophily and contagion are generically confounded. Agent systems are the first setting where "
-         "ties and traits are independently assignable, so the confound becomes a contrast.",
+         "homophily and contagion are generically confounded. Human experiments can assign ties "
+         "(Centola 2010); agent systems add assignable traits, so the confound becomes a contrast.",
          size=11.5, color=MUTED, line=1.2)
 
     text(s, 0.8, 6.18, 11.73, 0.3,
@@ -258,9 +269,7 @@ def slide_contribution(prs):
                                    "against a human benchmark from the Lorenz task",
             "Q1 · carries the thesis"),
            ("The replay arm", "a condition that removes responsiveness while holding exposure fixed, "
-                              "on a network of agents that converse", "Q3 · the novel claim"),
-           ("A model from social science", "relational event models on agent logs — none of 508 citations "
-                                           "of Butts does this", "conditional on recipients")]
+                              "on a network of agents that converse", "Q3 · the novel claim")]
     y = 3.66
     for name, body, status in con:
         text(s, 0.8, y, 3.0, 0.28, name, size=14, font=SERIF, color=BRIGHT)
@@ -268,19 +277,36 @@ def slide_contribution(prs):
         text(s, 9.5, y, 3.03, 0.28, status, size=9.5, font=MONO, color=AMBER)
         y += 0.78
 
-    card(s, 0.8, 5.9, 11.73, 0.46)
-    text(s, 1.05, 6.01, 11.2, 0.26,
+    # The relational event model was the third contribution until the inversion. It is
+    # listed as dropped here because slides 13 and 14 already say it was.
+    text(s, 0.8, 5.30, 11.73, 0.3,
+         "Dropped, and named here so the deck does not advertise it: relational event models on "
+         "agent logs, which none of the 508 citations of Butts attempts. It is conditional on agents "
+         "choosing recipients, and at the run level it carries no inference. It goes in 3.6 as a "
+         "paragraph.",
+         size=8.5, font=MONO, color=MUTED, line=1.25)
+
+    card(s, 0.8, 5.82, 11.73, 0.44)
+    text(s, 1.05, 5.92, 11.2, 0.26,
          "NOT CLAIMED:  “the first decomposition…”  ·  “content as a crossed factor”  ·  "
          "“nobody runs a disconnected baseline”",
          size=11, font=MONO, color=AMBER)
+
+    # The contribution rows say what is new. This says what it buys, for someone
+    # who does not already care about identification.
+    text(s, 0.8, 6.36, 11.73, 0.3,
+         "What it gets us: a number nobody has — how far agents move toward a claim with nobody "
+         "talking to them; a way to split any agent agreement into disposition, exposure and "
+         "responsiveness; and evidence for a wiring choice now made in a config file without any.",
+         size=8.5, font=MONO, color=MUTED, line=1.25)
 
 
 # --------------------------------------------------------------------------- 6
 def slide_arms(prs):
     s = blank(prs)
     head(s, "3. DATA AND METHODS", "Three arms, three subtractions")
-    lede(s, "A randomised experiment  ·  the channel is the treatment  ·  "
-            "the primary outcome is measured at the level of the run")
+    lede(s, "The channel is the treatment  ·  arms manipulated between runs  ·  "
+            "the floor at the agent, the arm contrasts at the run")
 
     arms = [("Severed", "channel cut · works alone", "contains: shared disposition",
              "PRIMARY — this is Q1"),
@@ -319,9 +345,17 @@ def slide_arms(prs):
          "13.58pp channel effect, about 27%, and cold-versus-warm is a fraction of that.",
          size=11, color=INK, line=1.2)
 
-    text(s, 0.8, 6.18, 11.73, 0.3,
-         "g = 24 agents  ·  one wiring, clustered, k = 4  ·  R re-derived for adoption spread  ·  "
+    text(s, 0.8, 6.26, 11.73, 0.24,
+         "g = 24 agents  ·  one wiring, clustered, k = 8  ·  R re-derived for adoption spread  ·  "
          "yoked design: Crutchfield (1955), Church (1964)", size=10, font=MONO, color=MUTED)
+
+    # The degree is set by reachability, not by the dropped density match. The
+    # network harness is still unwritten, so this is the spec, not the code.
+    text(s, 0.8, 6.46, 11.73, 0.24,
+         "Clustered = a ring lattice: each agent joined to its four nearest neighbours on each side. "
+         "k = 8 so the graph is not wider than the study is long — at k = 4 the diameter is 6 against "
+         "5 rounds, and a single seed reaches 13 of 24 agents by round 3.",
+         size=8.5, font=MONO, color=MUTED, line=1.25)
 
 
 # --------------------------------------------------------------------------- 7
@@ -331,26 +365,30 @@ def slide_estimand(prs):
 
     text(s, 0.8, 1.68, 11.73, 0.5,
          "Estimand = the number the study sets out to estimate, named before the data exists. "
-         "Reported in order: the floor, then what exposure adds to it, then what responsiveness "
-         "adds to that. Each with an interval. Run-level, N = 10 per arm, rank test.",
+         "The floor is the primary estimand, read at the agent. The contrasts — what exposure adds, "
+         "then what responsiveness adds — carry the inference, at the run, N = 10, rank test.",
          size=14, color=INK, line=1.2)
 
+    # Weight of Advice, not adoption rates — the deck says elsewhere that rates do
+    # not convert to WOA, so the worked example has to be in the primary unit.
     for i, (title, vals, verdict) in enumerate([
         ("If it is mostly exposure",
-         [("severed", "10%"), ("replay", "45%"), ("live", "50%")],
-         "35 of the 40 points happen when nobody is listening back."),
+         [("severed", "0.10"), ("replay", "0.45"), ("live", "0.50")],
+         "35 of the 40 points arrive with nobody listening back."),
         ("If it is real exchange",
-         [("severed", "10%"), ("replay", "15%"), ("live", "50%")],
-         "The same headline number, and the opposite conclusion."),
+         [("severed", "0.10"), ("replay", "0.15"), ("live", "0.50")],
+         "The same headline number, the opposite conclusion."),
     ]):
         x = 0.8 + i * 5.98
         card(s, x, 2.42, 5.75, 2.72)
-        text(s, x + 0.28, 2.58, 5.2, 0.3, title, size=16, font=SERIF, color=BRIGHT)
-        y = 3.0
+        text(s, x + 0.28, 2.58, 3.9, 0.3, title, size=16, font=SERIF, color=BRIGHT)
+        text(s, x + 4.3, 2.62, 1.2, 0.26, "MEDIAN WOA", size=9.5, font=MONO,
+             color=MUTED, align=PP_ALIGN.RIGHT)
+        y = 2.98
         for name, v in vals:
             text(s, x + 0.28, y, 2.4, 0.26, name, size=12, color=MUTED)
             text(s, x + 2.8, y, 1.2, 0.26, v, size=12, font=MONO, color=INK)
-            y += 0.3
+            y += 0.28
         band(s, x + 0.28, y + 0.06, 5.2, 0.008, STROKE)
         y += 0.2
         diffs = [("live − severed", "+40"), ("replay − severed", "+35" if i == 0 else "+5"),
@@ -359,22 +397,20 @@ def slide_estimand(prs):
             hot = name == "live − replay"
             text(s, x + 0.28, y, 2.5, 0.26, name, size=11.5, font=MONO,
                  color=AMBER if hot else MUTED)
-            text(s, x + 2.8, y, 1.2, 0.26, v, size=11.5, font=MONO,
+            text(s, x + 2.8, y, 1.6, 0.26, v + " pts", size=11.5, font=MONO,
                  color=AMBER if hot else INK)
-            y += 0.3
-        text(s, x + 0.28, 4.72, 5.2, 0.3, verdict, size=11.5, color=INK, line=1.15)
+            y += 0.28
+        text(s, x + 0.28, y + 0.02, 5.2, 0.3, verdict, size=11.5, color=INK, line=1.15)
 
     text(s, 0.8, 5.34, 11.73, 0.78,
          "live − severed is the TOTAL channel effect, not transmission alone — it contains the exposure "
-         "term. Report differences with intervals, not ratios. Where the difference is near zero, state "
+         "term. Note what the bound does to the left-hand case: live − replay of 5 points sits inside "
+         "the 10-point equivalence bound, while 35 points on the right is far outside it. "
+         "Report differences with intervals, not ratios. Where the difference is near zero, state "
          "the bound rather than failing to reject: equivalence testing is pre-specified, and asserting "
          "that coordination is small is an equivalence claim, which needs more power than a difference claim.",
          size=11.5, color=INK, line=1.2)
 
-    text(s, 0.8, 6.18, 11.73, 0.3,
-         "Hazard model = which round an agent first adopts in, rather than how many had adopted by "
-         "the end. On agent-round rows it displays thousands of observations and does not have "
-         "thousands of observations.", size=10, font=MONO, color=AMBER)
 
 
 # --------------------------------------------------------------------------- 8
@@ -386,12 +422,14 @@ def slide_run(prs):
              ("2", "Seed", "Give the claim to one agent, at a value away from the truth. Seed position "
                            "randomised across replicates, sensitivity reported."),
              ("3", "Round", "Every agent reads what reached it, does the estimation task, and may write "
-                            "to its neighbours. Repeat R times."),
+                            "to its neighbours. Repeat R times — R set by rule: the first round where the "
+                            "floor stops rising by two points, capped at five."),
              ("4", "Record", "Every message as an event — sender, receiver, round. Every agent's raw "
                              "numeric estimate, every round. Code adoption afterwards, never in the harness."),
              ("5", "Repeat", "Ten independent replicates per arm, 3 arms, 30 runs. Ten is the "
                              "registered minimum; the confirmatory number is set by rule from the "
-                             "spread the pilot measures between runs.")]
+                             "spread the pilot measures between runs — raised until a ten-point gap "
+                             "is detectable, never lowered.")]
     y = 1.74
     for num, name, body in steps:
         text(s, 0.8, y, 0.5, 0.3, num, size=15, font=MONO, color=AMBER)
@@ -443,9 +481,9 @@ def slide_null(prs):
               "adopters. Require 70% and almost none do. Same agents, same answers, same "
               "temperature."),
              ("C", "Ten runs per arm may be too few",
-              "To call a 10-point gap real it has to beat 5.4, 10.6 or 19.1 points as agents "
-              "start further apart. Only the closest-together case clears that, which is why "
-              "the confirmatory number is set by rule.")]
+              "To call a 10-point gap real it has to beat 4.9, 10.4 or 18.4 points as agents "
+              "start further apart. Only the closest case clears that, which is why the "
+              "number of runs is raised by rule until it does.")]
     x = 0.8
     for tag, name, body in notes:
         card(s, x, 5.28, 3.77, 1.12)
@@ -455,10 +493,11 @@ def slide_null(prs):
         x += 3.98
 
     text(s, 0.8, 6.46, 11.73, 0.3,
-         "Simulated, not results — no agent has been run  ·  analysis/08_woa_null.py  ·  "
+         "Simulated, not results — no agent has been run  ·  analysis/08_woa_null.py  ·  the "
+         "run-to-run spread behind C is the simulation's own, not one measured from agents  ·  "
          "agents left alone did not drift further toward the claim as rounds went on, so the "
          "methods chapter should stop calling that rise automatic",
-         size=9.5, font=MONO, color=MUTED, line=1.25)
+         size=8.5, font=MONO, color=MUTED, line=1.25)
 
 
 # --------------------------------------------------------------------------- 10
@@ -467,7 +506,8 @@ def slide_expect(prs):
     head(s, "3. DATA AND METHODS", "What I expect to find")
 
     hyps = [("H1", "The floor is substantial but not saturated",
-             "Severed convergence lands between 10% and 45% depending on temperature and coding rule. "
+             "Severed adoption lands between 10% and 45% on the binary grid, depending on temperature "
+             "and coding rule. "
              "This is a finding on its own, and it is the gate: if it saturates, nothing downstream "
              "is interpretable.", "pre-registered"),
             ("H2", "Most of the channel effect is exposure",
@@ -485,20 +525,30 @@ def slide_expect(prs):
         text(s, 9.5, y, 3.03, 0.5, status, size=9.5, font=MONO, color=MUTED)
         y += 1.3
 
-    card(s, 0.8, 5.68, 11.73, 0.78)
-    text(s, 1.05, 5.84, 11.2, 0.48,
+    card(s, 0.8, 5.60, 11.73, 0.76)
+    text(s, 1.05, 5.74, 11.2, 0.48,
          "If live − severed is near zero throughout, that is the monoculture result: the agents were "
          "always going to behave alike. That is not a failed study. It is the finding, and it is why "
          "the floor leads rather than gates.",
          size=12.5, color=INK, line=1.2)
+
+    # The kill number is derived from the equivalence bound. Stating it bare invites
+    # exactly the "you picked it" objection the derivation exists to answer.
+    text(s, 0.8, 6.44, 11.73, 0.3,
+         "Kill criterion: proceed only if some cell has median severed WOA at or below 0.70 — that is "
+         "1 − 3 × the 10-point bound, so it follows from the bound rather than being picked. The ×3 is "
+         "the only free choice and is declared: ×2 leaves a cell where an effect at the bound and one "
+         "at twice it cannot be told apart.",
+         size=8.5, font=MONO, color=MUTED, line=1.25)
 
 
 # -------------------------------------------------------------------------- 10
 def slide_analysis(prs):
     s = blank(prs)
     head(s, "3. DATA AND METHODS", "The analysis plan")
-    lede(s, "Written before the data exist. Three analyses, three different units, and only one of "
-            "them carries the inference.")
+    lede(s, "Written before the data exist. The floor is the primary estimand; the arm contrasts "
+            "carry the inference. All of it keys off one quantity: the median Weight of Advice of "
+            "agents working alone.")
 
     band(s, 0.8, 2.36, 11.73, 0.32, BAND)
     for lab, x, w in [("", 0.95, 1.2), ("UNIT", 2.5, 1.6), ("WHAT IS RUN", 4.3, 5.2),
@@ -511,7 +561,7 @@ def slide_analysis(prs):
         ("Q1  floor", "agent", "Proportion adopted by round R with Wilson intervals, as a surface over "
                                "temperature × heterogeneity source × coding threshold. Agents are "
                                "independent here, so N is real.", "Wang et al. · Renze & Guven"),
-        ("Q2, Q3  primary", "RUN", "One number per run — final adoption share, or time to 50%. "
+        ("Q2, Q3  contrasts", "RUN", "One number per run — the median Weight of Advice in that run. "
                                    "Kruskal–Wallis across arms, then exact permutation tests for "
                                    "replay − severed and live − replay. N = 10 per arm.",
          "Salganik et al. (2006)"),
@@ -536,9 +586,9 @@ def slide_analysis(prs):
 
     card(s, 0.8, 6.0, 11.73, 0.5)
     text(s, 1.05, 6.12, 11.2, 0.3,
-         "Outcome: Weight of Advice — (final − initial) / (advice − initial), median primary. "
-         "Settled 1 Dec; the binary grid is reported as robustness. WOA is trimodal at 0 / 0.5 / 1.0, "
-         "which is why a binary cutoff lands on a cliff. Equivalence bound 10 pts of WOA.",
+         "Outcome: Weight of Advice — (final − initial) / (advice − initial), median primary; the "
+         "binary grid is robustness. Trimodal at 0 / 0.5 / 1.0, so a binary cutoff lands on a cliff. "
+         "Equivalence bound 10 pts ≈ the width of the 20–30% band people show when taking advice.",
          size=11.5, color=INK)
 
     # Each method named above, defined once with the reason it was chosen.
@@ -581,9 +631,15 @@ def slide_survival(prs):
 
     text(s, 0.8, 5.34, 11.73, 0.76,
          "The R ≥ 10 figure came from a power simulation for detecting reciprocity in a message "
-         "stream, not for adoption spreading across a graph of diameter ~6. It validates the conditional "
+         "stream, not for adoption spreading across a graph of diameter 3. It validates the conditional "
          "model, not the primary one. R is re-derived for adoption before the network harness is written.",
          size=11.5, color=INK, line=1.2)
+
+    # Moved here from the estimand slide, where no hazard model was presented.
+    text(s, 0.8, 5.86, 11.73, 0.24,
+         "Which round an agent first adopts in, not how many adopted by the end. On agent-round "
+         "rows it shows thousands of observations and does not have thousands.",
+         size=8.5, font=MONO, color=AMBER, line=1.25)
 
     text(s, 0.8, 6.14, 11.73, 0.3, "Valente (1996)  ·  Butts (2008)  ·  Allison (1982)",
          size=10, font=MONO, color=MUTED)
@@ -641,9 +697,10 @@ def slide_risks(prs):
                                       "is highest in the live arm — resolution is lost exactly where it "
                                       "is needed. Design effect 1 + (m−1)·ICC with m = 24. Mitigated by "
                                       "one wiring and 10 replicates per arm.", "the reason for the redesign"),
-             ("The coding rule swamps the result", "Two defensible adoption thresholds could give 15% "
-                                                   "and 60% at one temperature. Pre-registered, and "
-                                                   "reported as a curve across thresholds.", "mitigated"),
+             ("The coding rule swamps the result", "In simulation one threshold scores 31% of agents "
+                                                   "who heard nothing as adopters and a stricter one "
+                                                   "almost none. Pre-registered, and reported as a "
+                                                   "curve across thresholds.", "mitigated"),
              ("The floor may saturate", "If severed agents already behave alike there is no headroom. "
                                         "Pilot first — this is the go/no-go and it is answerable in a day.",
               "the headline risk"),

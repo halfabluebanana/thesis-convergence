@@ -110,13 +110,17 @@ trade directly against each other. At five rounds, ten runs per arm costs 43,200
 calls; at three rounds the same spend buys seventeen. If the rule in §3.8.1a
 selects a smaller R, the surplus is spent on N rather than returned as savings.
 This is also the third place the two decisions are coupled — the first being the
-kill criterion, which rises mechanically with R, and the second the replay bound,
-which weakens as R grows.
+kill criterion, and the second the replay bound, which weakens as R grows. The
+first of those is weaker than it was: the coupling was asserted on 5 December on
+the ground that the severed floor rises with R, and that claim was withdrawn on
+7 December when the averaging null produced a floor flat across rounds
+(§3.8.1a). The replay bound still couples the two.
 
-A design-stage simulation sizes the requirement at three, twelve and thirty-seven
-runs as the floor loosens (`analysis/08_woa_null.py`). Those figures come from
-the null's own variance rather than from a measured intra-cluster correlation, so
-they frame the problem rather than settle it and §3.7.5 item 2 stands unchanged.
+A design-stage simulation sizes the requirement at three, eleven and thirty-four
+runs as the floor loosens (`analysis/08_woa_null.py`, at the registered degree of
+eight). Those figures come from the null's own variance rather than from a
+measured intra-cluster correlation, so they frame the problem rather than settle
+it and §3.7.5 item 2 stands unchanged.
 What they do establish is the shape of the risk: ten runs is generous if the
 floor comes in tight, marginally short in the middle case, and insufficient if
 agents start far apart. That last regime is also the one where mechanical
@@ -146,8 +150,10 @@ gaps rather than estimated:
    contains two calculations and neither settles the figure. The older one
    (`analysis/02_design_descriptives.py`) was written for the superseded design:
    five replicates, and an outcome defined as the change in dispersion across
-   rounds in log units rather than as Weight of Advice. It is retained for
-   provenance and is not quoted in this chapter. The newer one
+   rounds in log units rather than as Weight of Advice. It was re-run at the
+   registered degree of eight on 7 December so that the repository is internally
+   consistent, which means it is no longer a record of what was computed in
+   October; it is not quoted in this chapter either way. The newer one
    (`analysis/08_woa_null.py`) is in the right units at the right replicate
    count, but its between-run variance is the null's own rather than a measured
    quantity, so it bounds the requirement rather than establishing it. Settling
