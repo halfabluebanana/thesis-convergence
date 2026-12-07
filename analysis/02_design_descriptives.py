@@ -38,7 +38,7 @@ RNG = np.random.default_rng(20261018)
 
 G = 24          # agents per group
 R = 3           # rounds of revision after the initial answer
-K = 4           # messages shown per agent in the injection arms
+K = 8           # messages shown per agent in the injection arms
 S_JITTER = 0.05 # decoding noise on a revision, in log units
 
 ARMS = ["severed", "connected", "sham", "contrarian"]

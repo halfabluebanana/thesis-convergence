@@ -24,7 +24,7 @@ EDGE = "#6E6E6E"
 HILITE = "#E4B363"
 
 G_SIZE = 24          # agents per group
-K = 4                # mean degree for the two density-matched levels
+K = 8                # mean degree for the two density-matched levels
 SEED = 11            # fixed so the panel is reproducible
 
 

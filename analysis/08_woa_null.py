@@ -52,7 +52,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 RNG = np.random.default_rng(20261205)
 
 G = 24           # agents per run, as registered
-K = 4            # messages shown per agent, and the graph degree
+K = 8            # messages shown per agent, and the graph degree
 R = 5            # pilot rounds: one initial answer and four revisions
 W = 0.25         # weight an agent puts on what it was shown
 S_JITTER = 0.05  # decoding noise on a revision, in log units
