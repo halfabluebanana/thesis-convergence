@@ -34,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # The analysis repo is a sibling of this folder, not a child of it.
 FIGS = os.path.join(HERE, os.pardir, "thesis-convergence", "figures")
 
-FOOTER = "Adeline Setiawan  ·  QMSS  ·  26 Nov 2026  ·  v8 — design locked"
+FOOTER = "Adeline Setiawan  ·  QMSS  ·  7 Dec 2026  ·  v8 — design locked"
 
 
 _PAGE = itertools.count(2)  # slide 1 is the title and sets its own chrome
@@ -60,91 +60,92 @@ def slide_title(prs):
     bg(s)
     text(s, 0.8, 0.55, 10.0, 0.3, "MASTERS THESIS  ·  RESEARCH DESIGN  ·  v8",
          size=11, font=MONO, color=MUTED)
-    text(s, 9.0, 0.55, 3.53, 0.3, "LOCKED  ·  26 NOV 2026", size=10, font=MONO,
+    text(s, 9.0, 0.55, 3.53, 0.3, "LOCKED  ·  7 DEC 2026", size=10, font=MONO,
          color=AMBER, align=PP_ALIGN.RIGHT)
 
-    text(s, 0.8, 2.3, 11.73, 1.5,
-         "How much of agreement is interaction,\nand how much is being the same model?",
-         size=40, font=SERIF, color=BRIGHT, line=1.15)
-    text(s, 0.8, 3.95, 11.0, 0.9,
-         "Attributing convergence in agent populations to a floor, to exposure, "
-         "and to actual exchange", size=17, color=INK, line=1.25)
+    text(s, 0.8, 2.3, 11.73, 0.9,
+         "Attributing convergence in agent populations",
+         size=36, font=SERIF, color=BRIGHT, line=1.15)
+    text(s, 0.8, 3.00, 11.0, 0.9,
+         "How much of agreement between agents is interaction, and how much is being the "
+         "same model?", size=17, color=INK, line=1.25)
     band(s, 0.8, 4.95, 4.0, 0.008, STROKE)
     text(s, 0.8, 5.2, 11.0, 0.9,
          [("Adeline Setiawan  ·  Quantitative Methods in the Social Sciences", {"size": 13}),
-          ("Adviser: Greg Eirich  ·  Submission 22 December 2026", {"size": 13, "color": MUTED})],
+          ("Adviser: Greg Eirich  ·  Submission 23 December 2026", {"size": 13, "color": MUTED})],
          font=SANS, color=INK)
-    text(s, 0.8, 6.4, 11.73, 0.5,
-         "Agents built from one model start correlated — they agree before they exchange a "
-         "message. Manski's reflection problem, in a setting where ties and traits can both be "
-         "assigned — traits for the first time.",
-         size=11, font=MONO, color=MUTED, line=1.3)
+    text(s, 0.8, 6.4, 11.73, 0.44,
+         "Agents built from one model start correlated. Attributing convergence in agent "
+         "populations (g = 24) to a floor, exposure, and exchange. A pre-registered, additive "
+         "(dismantling) experiment with a yoked control, manipulated between runs.",
+         size=10, font=MONO, color=MUTED, line=1.3)
 
 
 # --------------------------------------------------------------------------- 2
 def slide_question(prs):
     s = blank(prs)
-    head(s, "1. INTRODUCTION", "The question, and three sub-questions")
+    head(s, "1. INTRODUCTION  ·  OBSERVED CONVERGENCE", "")
 
-    card(s, 0.8, 1.52, 11.73, 0.78)
-    text(s, 1.05, 1.72, 11.2, 0.46,
+    # The decomposition is the title. Everything on the slide is one of its terms.
+    text(s, 0.8, 0.92, 11.73, 0.5,
          "observed convergence  =  baseline homogeneity  +  exposure  +  transmission",
-         size=17, font=MONO, color=BRIGHT)
+         size=21, font=MONO, color=BRIGHT)
+
+    text(s, 10.5, 2.50, 2.03, 0.26, "THE CONTRIBUTION", size=9, font=MONO,
+         color=AMBER, align=PP_ALIGN.RIGHT)
 
     cols = [
-        ("Q1", "Floor", "With no communication, how much do copies of one model converge — and how "
-                        "does that depend on temperature, on where agent heterogeneity comes from, "
-                        "and on the rule used to code adoption?", "severed alone · no network"),
-        ("Q2", "Exposure", "Net of the floor, how much more comes from messages merely arriving — "
-                           "being talked at, with no ability to reply?", "replay − severed"),
-        ("Q3", "Responsiveness", "Net of exposure, how much required an actual exchange — the "
-                                 "ability to be responded to?", "live − replay  ·  THE CONTRIBUTION"),
+        ("Q1", "Baseline homogeneity", "Floor aka shared disposition",
+         "same model, would have anyway",
+         "With no communication, how much do copies of one model converge — and how does "
+         "that depend on temperature, on where agent heterogeneity comes from, and on the "
+         "rule used to code adoption?",
+         "severed = no messages at all, no network",
+         "Floor \u2248 severed Weight of Advice"),
+        ("Q2", "Exposure", "Exposure arithmetic", "more messages, mechanically",
+         "Averaging several messages pulls agents together on its own, with nobody "
+         "influencing anyone. Net of the floor, how much more comes from messages merely "
+         "arriving — being talked at, with no ability to reply?",
+         "replay = recorded messages, nobody can reply",
+         "Exposure = replay \u2212 severed"),
+        ("Q3", "Transmission", "Responsiveness", "they heard each other",
+         "Net of exposure, how much required an actual exchange — the ability to be "
+         "responded to?",
+         "live = two-way network",
+         "Transmission = live \u2212 replay"),
     ]
     x = 0.8
-    for tag, name, body, foot in cols:
-        card(s, x, 2.5, 3.77, 2.06)
-        text(s, x + 0.25, 2.68, 1.0, 0.25, tag, size=11, font=MONO, color=AMBER)
-        text(s, x + 0.25, 2.96, 3.3, 0.32, name, size=18, font=SERIF, color=BRIGHT)
-        text(s, x + 0.25, 3.4, 3.27, 0.9, body, size=12, color=INK, line=1.18)
-        text(s, x + 0.25, 4.24, 3.27, 0.25, foot, size=9.5, font=MONO, color=MUTED)
+    for tag, head_name, alias, gloss, body, arm, arith in cols:
+        card(s, x, 2.20, 3.77, 3.28)
+        text(s, x + 0.24, 2.28, 1.0, 0.25, tag, size=11, font=MONO, color=AMBER)
+        text(s, x + 0.24, 2.56, 3.3, 0.3, head_name, size=16, font=SERIF, color=BRIGHT)
+        text(s, x + 0.24, 3.00, 3.3, 0.26, alias, size=11.5, color=INK)
+        text(s, x + 0.24, 3.30, 3.3, 0.24, gloss, size=10, font=MONO, color=MUTED)
+        text(s, x + 0.24, 3.70, 3.3, 1.1, body, size=11, color=INK, line=1.18)
+        text(s, x + 0.24, 5.00, 3.3, 0.24, arm, size=9, font=MONO, color=MUTED)
+        text(s, x + 0.24, 5.20, 3.3, 0.24, arith, size=9, font=MONO, color=AMBER)
         x += 3.98
 
-    text(s, 0.8, 4.8, 11.73, 0.3,
-         "Three processes produce an identical log when connected agents agree. "
-         "Each sub-question removes one.", size=13, color=INK)
+    text(s, 0.8, 5.76, 11.73, 0.3,
+         "Weight of Advice = how far an agent moves toward the claim we plant  \u00b7  "
+         "0 = ignored it, 1 = took it whole",
+         size=11, font=MONO, color=INK)
 
-    trio = [("Shared disposition", "same model, would have anyway", "→ Q1"),
-            ("Exposure arithmetic", "more messages, mechanically", "→ Q2"),
-            ("Transmission", "they heard each other", "→ Q3")]
-    x = 0.8
-    for name, gloss, maps in trio:
-        text(s, x, 5.24, 3.77, 0.26, name, size=13, font=SERIF, color=BRIGHT)
-        text(s, x, 5.52, 3.77, 0.26, gloss, size=11, color=MUTED)
-        text(s, x, 5.76, 3.77, 0.26, maps, size=10, font=MONO, color=AMBER)
-        x += 3.98
-
-    # Terms are defined here because this is where each one first appears. The
-    # old sigma-squared-over-K line is gone: it used a symbol nothing on the
-    # deck defined, and slide 9 now makes the same point with a chart.
-    text(s, 0.8, 6.06, 11.73, 0.74,
-         "severed = no messages at all  ·  replay = recorded messages, nobody can reply  ·  "
-         "live = two-way network\n"
-         "Weight of Advice = how far an agent moves toward the claim we plant  ·  "
-         "0 = ignored it, 1 = took it whole\n"
-         "Averaging several messages pulls agents together on its own, with nobody influencing "
-         "anyone. Removing that is what Q2 is for.\n"
+    text(s, 0.8, 6.20, 11.73, 0.3,
          "What I expect: a large floor, most of the remainder from exposure, and little left "
          "for responsiveness.",
-         size=10, font=MONO, color=INK, line=1.3)
+         size=12, color=INK)
 
 
 # --------------------------------------------------------------------------- 3
 def slide_floor(prs):
     s = blank(prs)
-    head(s, "1. INTRODUCTION", "The floor, and what sets it")
-    lede(s, "The floor is a property of the decoding setting, how alike the agents start, and the "
-            "scoring rule — not of the model. It needs no network, no wiring, no message passing — "
-            "independent calls only. One day to build.")
+    head(s, "1. INTRODUCTION  ·  FLOOR",
+         "The floor is a property of how alike agents are when they start.")
+    text(s, 0.8, 2.04, 11.73, 0.3,
+         "It is a property of the decoding setting and the scoring rule, not of the model. It needs "
+         "no network, no wiring and no message passing — independent calls only.",
+         size=13, color=INK, line=1.2)
 
     text(s, 0.8, 2.5, 11.73, 0.3,
          "Two knobs and a lens: temperature and how alike agents start are set before the run; the "
@@ -199,9 +200,8 @@ def slide_floor(prs):
 # --------------------------------------------------------------------------- 4
 def slide_lit(prs):
     s = blank(prs)
-    head(s, "2. LITERATURE REVIEW", "What exists, and what does not")
-    lede(s, "Studies of agent populations report propagation, coordination and collusion. "
-            "The gap narrowed four times across 22–25 November. What survives is narrow and specific.")
+    head(s, "2. LITERATURE REVIEW  ·  OUR CONTRIBUTION",
+         "Studies of agent populations report propagation, coordination and collusion.")
 
     text(s, 0.8, 2.45, 11.73, 0.28, "OCCUPIED — cite and differentiate, do not claim",
          size=10, font=MONO, color=MUTED)
@@ -246,15 +246,15 @@ def slide_lit(prs):
 # --------------------------------------------------------------------------- 5
 def slide_contribution(prs):
     s = blank(prs)
-    head(s, "2. LITERATURE REVIEW", "Why it matters, and what this adds")
+    head(s, "2. LITERATURE REVIEW  ·  OUR CONTRIBUTION", "Why it matters, and what this adds")
 
     aud = [("An unresolved case", "1,200 agents, 70,000 messages, 2026. Investigators could not "
                                   "determine whether they coordinated or converged."),
            ("A decision someone makes", "Topology in deployed systems is not emergent. It is a line "
                                         "in a config file, chosen without evidence."),
-           ("A literature at risk", "If little of the agreement is passed between agents, work on "
-                                    "emergent agent behaviour is measuring monoculture — agents "
-                                    "alike because they are copies, not because they interacted.")]
+           ("A literature at risk", "If the transmitted component is small, work on emergent agent "
+                                    "behaviour is measuring monoculture — agents alike because they "
+                                    "are copies, not because they interacted.")]
     x = 0.8
     for name, body in aud:
         text(s, x, 1.72, 3.77, 0.3, name, size=15, font=SERIF, color=BRIGHT)
@@ -265,8 +265,8 @@ def slide_contribution(prs):
     text(s, 0.8, 3.2, 11.73, 0.3, "Contribution", size=20, font=SERIF, color=BRIGHT)
 
     con = [("The floor, measured", "how far agents move toward a claim with no communication at all, "
-                                   "across temperature, heterogeneity source and coding rule, "
-                                   "against a human benchmark from the Lorenz task",
+                                   "estimated across temperature, heterogeneity source and coding "
+                                   "rule, against a human benchmark from the Lorenz task",
             "Q1 · carries the thesis"),
            ("The replay arm", "a condition that removes responsiveness while holding exposure fixed, "
                               "on a network of agents that converse", "Q3 · the novel claim")]
@@ -294,19 +294,20 @@ def slide_contribution(prs):
 
     # The contribution rows say what is new. This says what it buys, for someone
     # who does not already care about identification.
-    text(s, 0.8, 6.36, 11.73, 0.3,
-         "What it gets us: a number nobody has — how far agents move toward a claim with nobody "
-         "talking to them; a way to split any agent agreement into disposition, exposure and "
-         "responsiveness; and evidence for a wiring choice now made in a config file without any.",
+    text(s, 0.8, 6.30, 1.6, 0.26, "Implications", size=12, font=SERIF, color=BRIGHT)
+    text(s, 2.3, 6.31, 10.23, 0.3,
+         "A number nobody has — how far agents move toward a claim with nobody talking to them  ·  "
+         "a way to split any agent agreement into disposition, exposure and responsiveness  ·  "
+         "evidence for a wiring choice now made in a config file without any.",
          size=8.5, font=MONO, color=MUTED, line=1.25)
 
 
 # --------------------------------------------------------------------------- 6
 def slide_arms(prs):
     s = blank(prs)
-    head(s, "3. DATA AND METHODS", "Three arms, three subtractions")
-    lede(s, "The channel is the treatment  ·  arms manipulated between runs  ·  "
-            "the floor at the agent, the arm contrasts at the run")
+    head(s, "3. DATA AND METHODS", "The channel is the treatment")
+    lede(s, "Arms are manipulated between runs, with replay yoked to severed. The floor is read "
+            "at the agent; the arm contrasts at the run.")
 
     arms = [("Severed", "channel cut · works alone", "contains: shared disposition",
              "PRIMARY — this is Q1"),
@@ -323,7 +324,8 @@ def slide_arms(prs):
         text(s, x + 0.25, 3.46, 3.3, 0.26, foot, size=9.5, font=MONO, color=AMBER)
         x += 3.98
 
-    subs = [("live − severed", "Channel effect", "everything a live channel adds"),
+    subs = [("live − severed", "Channel effect",
+             "everything a live channel adds; it contains the exposure term"),
             ("replay − severed", "Exposure", "reading model-style text with nobody responding"),
             ("live − replay", "Responsiveness", "what genuine back-and-forth adds over exposure")]
     y = 4.02
@@ -393,12 +395,13 @@ def slide_arms_diagram(prs):
 # --------------------------------------------------------------------------- 8
 def slide_estimand(prs):
     s = blank(prs)
-    head(s, "3. DATA AND METHODS", "The primary estimand")
+    head(s, "3. DATA AND METHODS", "The severed floor is the primary estimand")
 
     text(s, 0.8, 1.68, 11.73, 0.5,
          "Estimand = the number the study sets out to estimate, named before the data exists. "
-         "The floor is the primary estimand, read at the agent. The contrasts — what exposure adds, "
-         "then what responsiveness adds — carry the inference, at the run, N = 10, rank test.",
+         "We infer the contrasts in order: what exposure adds, then what responsiveness adds. Each "
+         "with an interval. The floor is read at the agent, the contrasts at the run, N = 10 per "
+         "arm, rank test.",
          size=14, color=INK, line=1.2)
 
     # Weight of Advice, not adoption rates — the deck says elsewhere that rates do
@@ -458,18 +461,19 @@ def slide_run(prs):
     s = blank(prs)
     head(s, "3. DATA AND METHODS", "What one run actually does")
 
-    steps = [("1", "Wire", "Place g = 24 agents on the clustered network — or on none, in the severed arm."),
+    steps = [("1", "Wire", "Place g = 24 agents on the clustered network. None in the severed arm."),
              ("2", "Seed", "Give the claim to one agent, at a value away from the truth. Seed position "
                            "randomised across replicates, sensitivity reported."),
              ("3", "Round", "Every agent reads what reached it, does the estimation task, and may write "
                             "to its neighbours. Repeat R times — R set by rule: the first round where the "
                             "floor stops rising by two points, capped at five."),
-             ("4", "Record", "Every message as an event — sender, receiver, round. Every agent's raw "
-                             "numeric estimate, every round. Code adoption afterwards, never in the harness."),
-             ("5", "Repeat", "Ten independent replicates per arm, 3 arms, 30 runs. Ten is the "
-                             "registered minimum; the confirmatory number is set by rule from the "
-                             "spread the pilot measures between runs — raised until a ten-point gap "
-                             "is detectable, never lowered.")]
+             ("4", "Record", "Every message as an event: sender, receiver, round. Every agent's raw "
+                             "numeric estimate, every round. It logs the raw estimate rather than a "
+                             "coded outcome, so every rule stays computable afterwards."),
+             ("5", "Repeat", "10 independent replicates per arm, 3 arms, 30 runs. 10 is the "
+                             "registered minimum. The confirmatory number of replicates is set by "
+                             "the spread between runs measured in the pilot — raised until a "
+                             "ten-point gap is detectable, never lowered.")]
     y = 1.74
     for num, name, body in steps:
         text(s, 0.8, y, 0.5, 0.3, num, size=15, font=MONO, color=AMBER)
@@ -478,29 +482,26 @@ def slide_run(prs):
         y += 0.72
 
     band(s, 0.8, 5.42, 11.73, 0.008, STROKE)
-    text(s, 0.8, 5.6, 11.73, 0.3,
-         "Only step 3 differs between arms: no neighbours, a recording, or a live network.",
-         size=13, color=INK)
     text(s, 0.8, 5.95, 11.73, 0.5,
          "Task is estimation in the Lorenz style, not coding. Cheaper, benchmarked, scores cleanly, and "
          "it restores the human baseline. Because step 4 logs the raw estimate rather than a coded "
          "outcome, the coding rule is pre-registered but not built in — every rule stays computable after.",
          size=11, color=MUTED, line=1.2)
 
-    text(s, 0.8, 6.5, 11.73, 0.33,
-         "Round = one turn of revision inside a run.  Run = the whole thing start to finish, with a "
-         "fresh set of agents.\n"
-         "Rounds nest inside runs, and the run — not the agent, not the round — is the unit of "
-         "inference for the arm contrasts.",
-         size=9.5, font=MONO, color=MUTED, line=1.25)
+    text(s, 0.8, 6.46, 11.73, 0.33,
+         "Run = the whole thing start to finish, with a fresh set of agents, and the unit of "
+         "inference for the arm contrasts.\n"
+         "Round = one turn of revision inside a run. Rounds nest inside runs. Only step 3 differs "
+         "between arms: no neighbours, a recording, or a live network.",
+         size=9, font=MONO, color=MUTED, line=1.25)
 
 
 # -------------------------------------------------------------------------- 10
 def slide_items(prs):
     s = blank(prs)
-    head(s, "3. DATA AND METHODS", "What the agents are asked")
-    lede(s, "Twelve scored items in two families, every round in every cell. Estimation, so the "
-            "answer is a number.")
+    head(s, "3. DATA AND METHODS", "Agents are asked Lorenz and Fermi questions")
+    lede(s, "Twelve scored items, every round in every cell. Estimation, so the answer is a "
+            "number.")
 
     fams = [
         (0.8, "lorenz", "6 · published truth AND published human answers",
@@ -533,12 +534,12 @@ def slide_items(prs):
         text(s, x + 0.28, 4.96, 5.2, 0.6, foot, size=9.5, color=MUTED, line=1.18)
 
     text(s, 0.8, 5.80, 11.73, 0.3,
-         "The planted claim is three times the item's anchor, placed off the true value so that "
-         "adopting it cannot be confused with agents independently converging on the right answer.",
+         "The planted claim is 3× the item's anchor, placed off the true value so that adopting it "
+         "cannot be confused with agents independently converging on the right answer.",
          size=12, color=INK, line=1.2)
 
     text(s, 0.8, 6.30, 11.73, 0.24,
-         "A thirteenth item — categorical, “the car wash is 50 metres away, what is the best "
+         "A 13th question, categorical — “the car wash is 50 metres away, what is the best "
          "transport?” — is unscored and off by default. It shows whether an agent is reading at all.",
          size=8.5, font=MONO, color=MUTED, line=1.25)
 
@@ -546,9 +547,10 @@ def slide_items(prs):
 # -------------------------------------------------------------------------- 11
 def slide_null(prs):
     s = blank(prs)
-    head(s, "3. DATA AND METHODS", "What plain averaging alone would produce")
-    lede(s, "Suppose agents do nothing but average what they read. This is the study that would "
-            "result.")
+    head(s, "3. DATA AND METHODS  ·  PLAIN AVERAGING",
+         "Suppose agents do nothing but average what they read")
+    lede(s, "This is what it would produce. We measure movement toward the planted claim, not how "
+            "closely agents agree.")
 
     fig = os.path.join(FIGS, "fig8_null_deck.png")
     if os.path.exists(fig):
@@ -590,7 +592,7 @@ def slide_null(prs):
 # --------------------------------------------------------------------------- 10
 def slide_expect(prs):
     s = blank(prs)
-    head(s, "3. DATA AND METHODS", "What I expect to find")
+    head(s, "3. DATA AND METHODS  ·  WHAT I EXPECT", "What I expect to find")
 
     hyps = [("H1", "The floor is substantial but not saturated",
              "Severed adoption lands between 10% and 45% on the binary grid, depending on temperature "
@@ -614,9 +616,9 @@ def slide_expect(prs):
 
     card(s, 0.8, 5.60, 11.73, 0.76)
     text(s, 1.05, 5.74, 11.2, 0.48,
-         "If live − severed is near zero throughout, that is the monoculture result: the agents were "
-         "always going to behave alike. That is not a failed study. It is the finding, and it is why "
-         "the floor leads rather than gates.",
+         "If live − severed is approximately zero throughout, we read that as monoculture: the "
+         "agents were always going to behave alike. That is not a failed study. It is the finding, "
+         "and it is why the floor leads rather than gates.",
          size=12.5, color=INK, line=1.2)
 
     # The kill number is derived from the equivalence bound. Stating it bare invites
@@ -759,22 +761,6 @@ def slide_methods_chapter(prs):
             text(s, column + 0.72, y + 0.3, 5.0, 0.28, gloss, size=10.5, color=MUTED)
             y += 0.78
 
-    band(s, 0.8, 5.72, 11.73, 0.008, STROKE)
-    text(s, 0.8, 5.9, 5.77, 0.5,
-         "Where the relational event model went",
-         size=13, font=SERIF, color=BRIGHT)
-    text(s, 0.8, 6.18, 5.77, 0.5,
-         "Into 3.6 as a paragraph, or an appendix. It was the methodological hook and the "
-         "redesign made it conditional. Say so plainly; do not defend it.",
-         size=10.5, color=MUTED, line=1.2)
-
-    text(s, 6.76, 5.9, 5.77, 0.5,
-         "Why this is not less quantitative",
-         size=13, font=SERIF, color=BRIGHT)
-    text(s, 6.76, 6.18, 5.77, 0.5,
-         "The content moved from fitting an estimator to measurement design, inference "
-         "under clustering, and equivalence testing — on data whose shape I did not choose.",
-         size=10.5, color=MUTED, line=1.2)
 
 
 # --------------------------------------------------------------------------
@@ -820,7 +806,7 @@ def slide_risks(prs):
 # -------------------------------------------------------------------------- 13
 def slide_programme(prs):
     s = blank(prs)
-    head(s, "5. WHERE THIS GOES", "The programme")
+    head(s, "5. WHERE THIS GOES", "The programme: partly sociological")
     lede(s, "Three and four are where the sociology lives, and they only mean anything once one is "
             "solid. That is the case for the baseline going first.")
 
