@@ -548,8 +548,7 @@ def slide_null(prs):
     s = blank(prs)
     head(s, "3. DATA AND METHODS", "What plain averaging alone would produce")
     lede(s, "Suppose agents do nothing but average what they read. This is the study that would "
-            "result — re-run now that we measure movement toward the planted claim, not how "
-            "closely agents agree")
+            "result.")
 
     fig = os.path.join(FIGS, "fig8_null_deck.png")
     if os.path.exists(fig):
@@ -560,10 +559,10 @@ def slide_null(prs):
         text(s, 0.8, 3.4, 11.73, 0.4, "[missing fig8_null_deck.png — run "
              "analysis/08_woa_null.py]", size=12, font=MONO, color=MUTED)
 
-    notes = [("A", "Changing what we measure fixed the main problem",
+    notes = [("A", "Averaging cannot manufacture the effect",
               "The replay arm plays back recordings of agents who were never shown the planted "
               "claim. A recording that never mentions the number cannot push anyone toward it. "
-              "The old problem only comes back when agents start far apart."),
+              "It only returns when agents start far apart."),
              ("B", "Where we draw the adoption line matters most",
               "Count a 5% move as adopting and 31% of agents who heard nothing look like "
               "adopters. Require 70% and almost none do. Same agents, same answers, same "
@@ -581,10 +580,10 @@ def slide_null(prs):
         x += 3.98
 
     text(s, 0.8, 6.46, 11.73, 0.3,
-         "Simulated, not results — no agent has been run  ·  analysis/08_woa_null.py  ·  the "
-         "run-to-run spread behind C is the simulation's own, not one measured from agents  ·  "
-         "agents left alone did not drift further toward the claim as rounds went on, so the "
-         "methods chapter should stop calling that rise automatic",
+         "Simulated at the registered design, not results — no agent has been run  ·  "
+         "08_woa_null.py, 24 agents at degree 8  ·  the spread behind C is the simulation's own, "
+         "not measured  ·  agents left alone did not drift further toward the claim as rounds went "
+         "on, so the chapter should stop calling that rise automatic",
          size=8.5, font=MONO, color=MUTED, line=1.25)
 
 
