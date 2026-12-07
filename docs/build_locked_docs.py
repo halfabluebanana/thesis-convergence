@@ -269,7 +269,9 @@ def build_design_lock():
               "change” rule returns near 100% at any temperature above zero, so the rule needs a "
               "threshold — and two defensible thresholds could plausibly give 15% and 60% at the "
               "same temperature. Soll & Larrick (2009) give Weight of Advice, (final − initial) / "
-              "(advice − initial), continuous, with a 20–30% human benchmark. WOA is trimodal with "
+              "(planted claim − initial), continuous, with a 20–30% human benchmark. The name comes "
+              "from the advice-taking literature, where the advice is another person's estimate; "
+              "here the claim is planted and the severed arm never receives it. WOA is trimodal with "
               "modes at 0, 0.5 and 1.0, so any binary cutoff lands on a cliff between modes.")
     body(doc, "This was previously treated as a harness blocker. It is not. The harness logs the raw "
               "parsed estimate for every agent-round, together with the seeded value and the ground "
