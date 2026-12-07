@@ -443,6 +443,14 @@ def slide_estimand(prs):
          "that coordination is small is an equivalence claim, which needs more power than a difference claim.",
          size=11.5, color=INK, line=1.2)
 
+    # Two of the three terms in the outcome are measured and one is set by us.
+    # Saying so stops the formula reading as though severed agents saw something.
+    text(s, 0.8, 6.34, 11.73, 0.24,
+         "Only final and initial are measured — the agent's own answers, logged every round. The "
+         "planted claim is fixed by design at three times the anchor, so in the severed arm the "
+         "score is drift toward a number the agent was never shown.",
+         size=8.5, font=MONO, color=MUTED, line=1.25)
+
 
 
 # --------------------------------------------------------------------------- 8
@@ -666,10 +674,12 @@ def slide_analysis(prs):
 
     card(s, 0.8, 6.0, 11.73, 0.5)
     text(s, 1.05, 6.12, 11.2, 0.3,
-         "Outcome: Weight of Advice — (final − initial) / (advice − initial), median primary; the "
-         "binary grid is robustness. Trimodal at 0 / 0.5 / 1.0, so a binary cutoff lands on a cliff. "
-         "Equivalence bound 10 pts ≈ the width of the 20–30% band people show when taking advice.",
+         "Outcome: Weight of Advice — (final − initial) / (planted claim − initial), median primary; "
+         "the binary grid is robustness. Trimodal at 0 / 0.5 / 1.0, so a binary cutoff lands on a "
+         "cliff. Equivalence bound 10 pts ≈ the width of the 20–30% band people show when taking "
+         "advice.",
          size=11.5, color=INK)
+
 
     # Each method named above, defined once with the reason it was chosen.
     text(s, 0.8, 6.56, 11.73, 0.28,
@@ -874,8 +884,9 @@ def slide_glossary(prs):
             ("Estimand", "The quantity being estimated, named before the data are collected."),
             ("Coding rule", "How close to the seeded value counts as adoption. Moves the floor more "
                             "than temperature does."),
-            ("Weight of Advice", "(final − initial) / (advice − initial), Soll & Larrick (2009). "
-                                 "Continuous, trimodal at 0 / 0.5 / 1.0. Humans sit at 20–30%."),
+            ("Weight of Advice", "(final − initial) / (planted claim − initial), Soll & Larrick "
+                                 "(2009). The name comes from the advice-taking literature; here "
+                                 "the claim is planted, not advice. Humans sit at 20–30%."),
             ("Equivalence test", "A test for “small enough to ignore”, reported with an interval."),
             ("Intra-cluster correlation", "How alike observations inside one run are. High in the live "
                                           "arm by construction."),
