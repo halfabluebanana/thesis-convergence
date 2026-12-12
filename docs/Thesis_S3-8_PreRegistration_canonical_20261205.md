@@ -324,11 +324,14 @@ deterministic would indicate a problem with the harness.
 
 ## 3.8.7 Runs excluded in advance
 
-- The two-cent plumbing check against the live API, whose run identifier is
-  recorded here before it is executed. It confirms that calls return, parse and
-  resume; its estimates are never examined.
+- The two-cent plumbing check against the live API, run identifier
+  **`floor-plumbing-20261212`**, recorded here on 12 December 2026 before it was
+  executed. It confirms that calls return, parse and resume; its estimates are
+  never examined. It runs at one round, which scores nothing by construction,
+  since a Weight of Advice needs a first answer and a later one.
 - All mock-provider runs. Every logged row records which provider answered, so
-  fixture output cannot be mistaken for a result.
+  fixture output cannot be mistaken for a result. The fixture logs written
+  before the confirmatory sweep are `smoke`, `mock-dash` and `mock-check`.
 - Any run interrupted by the cost ceiling, which is resumed rather than analysed
   in part.
 
