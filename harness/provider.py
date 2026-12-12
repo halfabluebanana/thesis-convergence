@@ -251,7 +251,14 @@ class AnthropicProvider:
         import anthropic  # imported here so the mock path needs no dependency
 
         self._anthropic = anthropic
-        self.client = anthropic.Anthropic()
+        # Ask for gzip rather than zstd. The SDK ships httpx2, whose zstd
+        # decoder calls the decompressor with output_buffer_limit=, which the
+        # zstandard build in this Anaconda environment does not accept. The
+        # TypeError surfaces as APIConnectionError, so it reads as a network
+        # fault when the network is fine. Gzip avoids that decoder entirely.
+        self.client = anthropic.Anthropic(
+            default_headers={"Accept-Encoding": "gzip, deflate"}
+        )
         self.model = model
         self.batch = batch
         self.poll_seconds = poll_seconds
