@@ -329,6 +329,12 @@ deterministic would indicate a problem with the harness.
   executed. It confirms that calls return, parse and resume; its estimates are
   never examined. It runs at one round, which scores nothing by construction,
   since a Weight of Advice needs a first answer and a later one.
+- Two pre-flight checks against the live API on 12 December 2026, run before the
+  sweep and recorded here immediately after execution: **`tmp-seq`** (8 agents,
+  one Fermi item, one round, sequential) and **`tmp-items`** (4 agents, all
+  twelve items, one round). Both exist to confirm that temperature reaches the
+  model and produces dispersion, after the client was found to be stripping it.
+  Together they cost $0.09 and are not analysed.
 - All mock-provider runs. Every logged row records which provider answered, so
   fixture output cannot be mistaken for a result. The fixture logs written
   before the confirmatory sweep are `smoke`, `mock-dash` and `mock-check`.
