@@ -77,7 +77,7 @@ def summarise(rows, expected_calls):
         rnd = row.get("round")
         by_round[rnd] = by_round.get(rnd, 0) + 1
 
-        cell = (row.get("temperature"), row.get("heterogeneity"))
+        cell = (row.get("temperature"), row.get("heterogeneity"), row.get("family"))
         cells.setdefault(cell, 0)
         cells[cell] += 1
 
@@ -105,11 +105,12 @@ def summarise(rows, expected_calls):
     spend = (tokens_in * rate_in + tokens_out * rate_out) / 1e6
 
     grid = []
-    for cell, count in sorted(cells.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+    for cell, count in sorted(cells.items(), key=lambda kv: (kv[0][0], kv[0][1], kv[0][2] or "")):
         values = woa_by_cell.get(cell, [])
         grid.append({
             "temperature": cell[0],
             "heterogeneity": cell[1],
+            "family": cell[2] or "—",
             "rows": count,
             "n": len(values),
             "median_woa": round(statistics.median(values), 4) if values else None,
@@ -158,14 +159,17 @@ PAGE = """<!doctype html><meta charset="utf-8"><title>floor run</title>
 <div class=bar><i id=prog style=width:0></i></div>
 <div class=sub id=progtxt></div>
 <div class=tiles id=tiles></div>
-<table id=grid><thead><tr><th>temperature<th>heterogeneity<th>rows<th>agent-items<th>median WOA</tr></thead><tbody></tbody></table>
+<table id=grid><thead><tr><th>temperature<th>heterogeneity<th>family<th>rows<th>agent-items<th>median WOA</tr></thead><tbody></tbody></table>
 <div class=sub style=margin-top:20px>
  Median WOA uses each agent-item's first and latest round. A cell needs two rounds before it shows anything.
  Updates arrive one whole round at a time, because each round is submitted as a single batch.
 </div>
 <script>
 async function tick(){
- let d; try{ d = await (await fetch('data')).json() }catch(e){ return }
+ let d;
+ try{ d = await (await fetch('data',{cache:'no-store'})).json() }
+ catch(e){ document.getElementById('sub').textContent =
+   'DISCONNECTED \u2014 the server is not responding. Numbers below are stale.'; return }
  document.getElementById('sub').textContent =
    d.run + '  ·  ' + d.model + '  ·  provider: ' + (d.providers.join(', ')||'none yet');
  document.getElementById('mock').innerHTML =
@@ -181,7 +185,7 @@ async function tick(){
  document.getElementById('tiles').innerHTML = tiles.map(([k,v])=>
    '<div class=t><b class="'+((k=='errors'&&d.errors)||(k=='unparsed'&&d.unparsed)?'warn':'')+'">'+v+'</b><span>'+k+'</span></div>').join('');
  document.querySelector('#grid tbody').innerHTML = d.grid.map(r=>
-   '<tr><td>'+r.temperature+'<td class=mut>'+r.heterogeneity+'<td>'+r.rows+
+   '<tr><td>'+r.temperature+'<td class=mut>'+r.heterogeneity+'<td class=mut>'+r.family+'<td>'+r.rows+
    '<td class=mut>'+r.n+'<td class=amb>'+(r.median_woa===null?'&mdash;':r.median_woa.toFixed(3))+'</tr>').join('');
 }
 tick(); setInterval(tick,5000);
