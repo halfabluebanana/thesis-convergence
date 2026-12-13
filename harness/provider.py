@@ -7,10 +7,19 @@ Two providers with the same surface:
                      the pipeline, the logging schema and the analysis can be
                      tested before the API key exists
 
-IMPORTANT — model choice is constrained by the temperature parameter.
-`temperature` is rejected with a 400 on Claude Opus 5, Opus 4.8, Opus 4.7,
-Fable 5 and Sonnet 5. The whole point of this harness is sweeping temperature,
-so the model has to be one that still accepts it. See TEMPERATURE_MODELS below.
+IMPORTANT — getting `temperature` through takes two deliberate steps, and
+both were established the hard way on 12 December 2026.
+
+The API still honours temperature. The obstacle is the client. SDK 2.20.0
+removed temperature from Messages.create()'s signature, so passing it raises
+TypeError before a request is made, and the SDK's default
+`anthropic-version: 2026-10-21` rejects it as an unpermitted input even over
+raw HTTP. Pinning the version to 2023-06-01 and passing the value through
+extra_body restores it.
+
+Verified rather than assumed: six draws of one Fermi item at T=0 returned a
+single distinct value, and at T=1 returned three, sd ≈ 37,000. So temperature
+is both accepted and applied, which is what the sweep in 3.8.1 depends on.
 """
 
 from __future__ import annotations
@@ -21,8 +30,10 @@ import re
 import time
 from dataclasses import dataclass, field
 
-# Models that still accept the `temperature` parameter. Anything outside this
-# set returns a 400 when temperature is set, which makes it unusable here.
+# Models this harness will run. The constraint is no longer about which models
+# accept temperature — with the version pinned and extra_body used, the ones
+# below all do. The set is kept as an allow-list so a model cannot be selected
+# without someone checking that temperature still reaches it.
 TEMPERATURE_MODELS = {
     "claude-opus-4-5",
     "claude-opus-4-6",
@@ -41,6 +52,8 @@ PRICES = {
     "claude-sonnet-4-5": (3.00, 15.00),
     "claude-haiku-4-5": (1.00, 5.00),
 }
+
+API_VERSION = "2023-06-01"  # see AnthropicProvider.__init__
 
 MAX_TOKENS = 512  # an estimate plus one sentence of reasoning; nothing long
 
@@ -251,13 +264,24 @@ class AnthropicProvider:
         import anthropic  # imported here so the mock path needs no dependency
 
         self._anthropic = anthropic
-        # Ask for gzip rather than zstd. The SDK ships httpx2, whose zstd
-        # decoder calls the decompressor with output_buffer_limit=, which the
-        # zstandard build in this Anaconda environment does not accept. The
-        # TypeError surfaces as APIConnectionError, so it reads as a network
-        # fault when the network is fine. Gzip avoids that decoder entirely.
+        # Two headers, both load-bearing.
+        #
+        # Accept-Encoding: ask for gzip rather than zstd. The SDK ships httpx2,
+        # whose zstd decoder calls the decompressor with output_buffer_limit=,
+        # which the zstandard build in this Anaconda environment does not
+        # accept. The TypeError surfaces as APIConnectionError, so it reads as
+        # a network fault when the network is fine.
+        #
+        # anthropic-version: pinned. SDK 2.20.0 defaults to 2026-10-21, under
+        # which temperature is rejected as an unpermitted input. The sweep
+        # across temperature is this study's instrument (3.8.1), so the older
+        # version is pinned to keep it. Verified 12 Dec 2026: at T=0 six draws
+        # of the same Fermi item returned one distinct value, at T=1 three.
         self.client = anthropic.Anthropic(
-            default_headers={"Accept-Encoding": "gzip, deflate"}
+            default_headers={
+                "Accept-Encoding": "gzip, deflate",
+                "anthropic-version": API_VERSION,
+            }
         )
         self.model = model
         self.batch = batch
@@ -265,10 +289,16 @@ class AnthropicProvider:
         self.usage = Usage(model=model, batched=batch)
 
     def _params(self, request: dict) -> dict:
+        """Params for messages.create.
+
+        temperature is NOT here. SDK 2.20.0 removed it from the method
+        signature, so passing it raises TypeError before any request is made.
+        It goes through extra_body instead; see _body_params for the batch
+        path, which builds the same dict a different way.
+        """
         return {
             "model": self.model,
             "max_tokens": MAX_TOKENS,
-            "temperature": request["temperature"],
             # Thinking off: the floor is meant to capture sampling and persona
             # dispersion, not reasoning-trace variance. Explicit rather than
             # relying on the default.
@@ -282,7 +312,10 @@ class AnthropicProvider:
         replies = []
         for request in requests:
             try:
-                response = self.client.messages.create(**self._params(request))
+                response = self.client.messages.create(
+                    **self._params(request),
+                    extra_body={"temperature": request["temperature"]},
+                )
             except self._anthropic.APIStatusError as exc:
                 replies.append(Reply(request["key"], "", None, error=str(exc)))
                 continue
@@ -309,7 +342,10 @@ class AnthropicProvider:
             requests=[
                 Request(
                     custom_id=index,
-                    params=MessageCreateParamsNonStreaming(**self._params(request)),
+                    params=MessageCreateParamsNonStreaming(
+                        **self._params(request),
+                        temperature=request["temperature"],
+                    ),
                 )
                 for index, request in by_index.items()
             ]
