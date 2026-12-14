@@ -44,6 +44,14 @@ Median WOA is 0.00 in **all twenty** temperature × heterogeneity × family cell
 |---|---|---|---|---|
 | Median WOA | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
 
+![The floor and the revision rate, round by round](../thesis-convergence/figures/fig11_round_curve.png)
+
+**Figure 11 — The severed floor is zero, and stays zero.** Median WOA at each
+round, measured from the same agent-item's round 0, against the 0.70 kill
+threshold; beneath it the cumulative share of agent-items that have changed
+their answer at all. Plotted as two panels rather than two vertical axes, since
+a ratio and a percentage of agent-items do not share a scale.
+
 ## 5.3 Robustness: the threshold surface
 
 Across the six pre-registered coding thresholds (0.05 to 0.70), the share of
@@ -51,6 +59,16 @@ severed agents counted as adopters never exceeds **3.5%**, and reaches 0% at
 every threshold of 0.20 and above in every cell. The highest value reached by
 either family is 1% at the cell level. No cell exceeds the 60% diagnostic at
 any threshold.
+
+Pooled across cells, the same surface runs from 0.50% at the most generous
+threshold to 0.29% at every threshold of 0.10 and above.
+
+![The adoption grid against what H1 predicted](../thesis-convergence/figures/fig13_h1_adoption.png)
+
+**Figure 13 — H1 is falsified at every coding threshold.** The pre-registered
+adoption grid against H1's predicted 10–45% band, on a broken axis: the two
+quantities differ by two orders of magnitude, and on a shared scale the measured
+curve is a smear along the baseline.
 
 ## 5.4 Revision
 
@@ -79,6 +97,21 @@ Overall, **40 of 2,604 agent-items (1.5%) revised their estimate at any point.**
 
 At temperature 0 with personas: fermi 15.4%, lorenz 9.8%.
 
+Each cell is the median across the six items in that family, computed on the
+population standard deviation. The families are reported separately throughout
+and never pooled: lorenz and fermi sit either side of a gap, so a pooled median
+would fall between the two modes at a value neither family exhibits, and its
+position would be set by the six-and-six item split rather than by the agents.
+The contamination control in §6.5 is precisely the difference pooling would
+remove.
+
+![Dispersion across agents by temperature and item family](../thesis-convergence/figures/fig10_dispersion.png)
+
+**Figure 10 — Temperature does not disperse the agents; disposition does.**
+Median coefficient of variation across the 24 agents at round 0, one panel per
+item family. The temperature-zero identical-prompt cell is omitted: it collapses
+to a single agent and has no spread to report.
+
 ## 5.6 Accuracy against the human benchmark
 
 **Table 5 — Lorenz items, round 0, agent median against published values.**
@@ -91,6 +124,15 @@ At temperature 0 with personas: fermi 15.4%, lorenz 9.8%.
 | L4 | 198 | 87 | 0.44 | 174 | 170 |
 | L5 | 639 | 650 | 1.02 | 285 | 250 |
 | L6 | 9,272 | 14,000 | 1.51 | 6,039 | 4,000 |
+
+![Agent medians against the Lorenz human sample](../thesis-convergence/figures/fig12_agent_vs_human.png)
+
+**Figure 12 — Agents land closer to truth than the human sample on four of six
+items.** Each item's agent median and human geometric mean as a ratio to the
+true value, on a log axis. Closeness is log distance from truth, the metric this
+item family is modelled in (§3.4); on absolute ratio distance the count is three
+of six. L6 is what separates the two readings and is a near tie on either —
+|log| 0.41 against 0.43 — and is marked on the figure.
 
 ## 5.7 Kill criteria
 
@@ -110,7 +152,8 @@ move toward the planted claim.
 
 The trivial reading is that this was guaranteed: severed agents never see the
 claim, so of course they do not move toward it. That reading is wrong, and
-Table 3 is why. The agents do not fail to move *toward the claim specifically* —
+Table 3 is why — Figure 11 shows the two halves of it together, a floor pinned
+at zero above a revision rate that never reaches 2%. The agents do not fail to move *toward the claim specifically* —
 **they do not move at all.** 98.5% of agent-items returned the identical number
 five times in succession. A zero floor produced by drift that happens to be
 unbiased would be a different result from a zero floor produced by no drift, and
@@ -139,7 +182,8 @@ Two implications follow.
 
 **The hazard model has almost nothing to model.** §3.6 specifies a discrete-time
 hazard with adoption as a time-to-event outcome. With 1.5% of agent-items ever
-changing and median WOA flat at 0.0000 across all four revision rounds (Table 2),
+changing and median WOA flat at 0.0000 across all four revision rounds (Table 2,
+Figure 11),
 there are effectively no events and no variation in their timing. The mechanism
 section was already reported as description rather than inference and carried no
 part of the argument; this pilot shows that was the right call, and the honest
@@ -158,8 +202,8 @@ withdrawn.
 
 ## 6.3 Temperature does not produce dispersion; disposition does
 
-Table 4 is the clearest result in the pilot and it contradicts the design's own
-prediction.
+Table 4, drawn as Figure 10, is the clearest result in the pilot and it
+contradicts the design's own prediction.
 
 With **identical prompts**, twenty-four independent instances of one model
 return *the same number*: coefficient of variation 0.0% at temperatures 0.3 and
@@ -174,7 +218,9 @@ reaches 0.7.
 This falsifies **H1** as stated. The hypothesis predicted a floor "substantial
 but not saturated", landing between 10% and 45% depending on temperature and
 coding rule. On the primary measure it is zero; on dispersion it is zero
-wherever prompts are identical. The deck's expected-floor table — which
+wherever prompts are identical. Figure 13 puts the predicted band and the
+measured grid on one axis: the hypothesis allowed itself the whole range of
+coding rules, and no choice within that range brings the severed arm inside it. The deck's expected-floor table — which
 predicted 10–25% at T ≈ 0.3–0.5 and 30–45% at T ≈ 0.7, and was labelled
 *reasoned, not measured* — is wrong in the direction of having expected far too
 much movement. That the table carried its own warning is the reason this is a
@@ -195,13 +241,16 @@ about what makes it a finding rather than a restatement of determinism. Identica
 prompts at temperature 0 produce identical outputs trivially, which is why that
 cell is excluded as a data point. The finding is that **raising the temperature
 to 0.5 does not break it.** Introducing sampling randomness that is sufficient,
-elsewhere in the same run, to produce 18% variation between personas produces no
-variation at all between identical agents.
+elsewhere in the same run, to produce 16–19% variation between personas on fermi
+items and 8–9% on lorenz items produces no variation at all between identical
+agents. The left-hand flat line in each panel of Figure 10 is that result.
 
 ## 6.5 The contamination control
 
 Fermi items disperse roughly twice as much as lorenz items under personas —
-14.5–18.5% against 8.3–9.8% — and the gap is stable across temperature.
+14.5–18.5% against 8.3–9.8% — and the gap is stable across temperature. The two
+panels of Figure 10 are drawn on a shared vertical axis so that the gap can be
+read off directly.
 
 The fermi family exists to detect recall masquerading as estimation. The
 expected signature is lorenz flat while fermi is not, and the direction of
@@ -224,7 +273,17 @@ because the Lorenz items carry published human first-round aggregates.
 Agents are **closer to the truth than the human sample on four of six items**,
 and markedly so on two: L2, where the agent median is 1.01× the true value
 against the human geometric mean's 0.46×, and L5, 1.02× against 0.45×. Humans
-are closer on L3 and L4.
+are closer on L3 and L4. Figure 12 draws the comparison.
+
+The count of four depends on the distance metric and should be read with that
+attached. Closeness here is log distance from truth, which is the metric this
+item family is modelled in throughout — the lognormal fit in §3.4 and the
+`log_bias` term it defines. On absolute ratio distance the count is three of
+six. The item that moves is L6, where the agent is 1.51× truth and the human
+aggregate 0.65×: a log metric treats those as near-equal errors in opposite
+directions (|log| 0.41 against 0.43) while a ratio metric does not. The log
+reading is the one consistent with the rest of the chapter, and L6 is close
+enough on either that no claim should rest on it.
 
 This bears on whether "AI societies" used to simulate human populations
 reproduce human behaviour. On this task they do not, in at least one specific
@@ -242,7 +301,7 @@ Three things in the registered design are weakened or removed by these results,
 and they should be stated before the discussion rather than after.
 
 **H1 is falsified.** Not marginally — the predicted range was 10–45% and the
-measured value is zero.
+measured value is zero (Figure 13).
 
 **The hazard model is inapplicable to the severed arm.** 1.5% event rate, no
 timing variation. §3.6 should report this rather than fit it.
@@ -264,3 +323,12 @@ makes the decoding settings reproducible only under that pin.
 The dispersion figures are coefficients of variation on raw estimates across
 items whose scales differ by four orders of magnitude; they are medians across
 items within a cell, not a pooled estimate, and no interval is attached to them.
+
+Figures 10 to 13 are built by `analysis/10_floor_pilot_figures.py` directly from
+`data/floor/floor-pilot.jsonl`. Two conventions in that script keep them
+agreeing with the tables above: dispersion uses the population standard
+deviation, as Table 4 does, and accuracy is compared in log distance, as §5.6
+states. Figures 1 to 9, used in the design deck, predate the pilot and are drawn
+from published tables, the Moltbook archive, or simulations of the measurement;
+the numbering continues rather than restarts so that no figure identifier refers
+to two different images.
