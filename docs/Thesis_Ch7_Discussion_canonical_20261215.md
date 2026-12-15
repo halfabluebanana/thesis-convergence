@@ -26,13 +26,31 @@ the range those models assume: across five rounds, forty of 2,604 agent-items
 revised their estimate at any point, and at temperature zero with identical
 prompts none did.
 
-The qualification matters and should not be elided. Self-reliance as those
-models use it governs updating *in the presence* of input, and what is reported
-here is revision in its absence. The two are not the same quantity, and this
-study does not establish that an agent which will not drift alone will not move
-when shown a peer's answer. It establishes the floor against which any such
-measurement has to be read, which is the narrower claim and the one the design
-supports.
+Self-reliance as those models use it governs updating *in the presence* of
+input, where the floor measures revision in its absence, so the two are not the
+same quantity. An exploratory condition run after the pilot supplies the second
+one. Shown the seeded claim once, presented as another participant's answer and
+with no network and no reciprocity, **51.7% of agent-items revised in a single
+round, with a median weight of advice of 0.143 and a mean of 0.274** across
+2,604 agent-items. The mean falls inside the 20–30% band the human
+advice-taking literature reports (§3.2). That condition was not
+pre-registered — it was specified and run on 15 December, after the floor
+result was known — and it is reported here as exploratory for that reason.
+
+Read together the two numbers say something the models do not currently
+express. Self-reliance is not a property of the agent on this evidence; it is a
+property of the situation. With nothing to attend to these agents are almost
+perfectly anchored, and with something to attend to they weight it about as
+heavily as people do. A model that fixes self-reliance as a single constant
+cannot represent both, and the constants those harnesses assign sit between the
+two measured values rather than at either.
+
+The limits are narrow and should be stated with the result. One round of
+revision, one planted value shown to every agent rather than a peer's genuine
+answer, no network, and no reciprocity. What this establishes is that the floor
+is a floor and not an artefact of agents incapable of revision; it does not
+establish what these agents do inside a conversation, which is what the
+unexecuted arms were for.
 
 ## 7.2 What the control buys, and what it does not
 

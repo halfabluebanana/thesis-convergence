@@ -153,7 +153,12 @@ move toward the planted claim.
 The trivial reading is that this was guaranteed: severed agents never see the
 claim, so of course they do not move toward it. That reading is wrong, and
 Table 3 is why — Figure 11 shows the two halves of it together, a floor pinned
-at zero above a revision rate that never reaches 2%. The agents do not fail to move *toward the claim specifically* —
+at zero above a revision rate that never reaches 2%.
+
+A second reading has to be disposed of as well, and until 15 December this
+chapter could not dispose of it: that these agents simply do not revise, so the
+floor describes a frozen model rather than an independent one. §6.2a reports the
+condition that settles it. The agents do not fail to move *toward the claim specifically* —
 **they do not move at all.** 98.5% of agent-items returned the identical number
 five times in succession. A zero floor produced by drift that happens to be
 unbiased would be a different result from a zero floor produced by no drift, and
@@ -178,6 +183,10 @@ merely rare; at temperature 0 with identical prompts it is **exactly zero**
 cleanly. Revision rises with temperature under identical prompts — 0% at 0.3 and
 0.5, 0.7% at 0.7, 2.4% at 1.0 — but never exceeds 3%.
 
+The claim is about revision **unprompted**, and the qualification is not
+cosmetic: §6.2a shows the same agents revising readily when given something to
+revise toward.
+
 Two implications follow.
 
 **The hazard model has almost nothing to model.** §3.6 specifies a discrete-time
@@ -199,6 +208,50 @@ every round. The selection rule, which fires at the first round where the
 round-over-round rise falls below two points, fires immediately — which is
 exactly why it needed the floor of three rounds added when the claim was
 withdrawn.
+
+## 6.2a The agents revise when there is something to revise toward
+
+> **Exploratory. Not pre-registered.** This condition was specified and run on
+> 15 December 2026, after the floor result was known, and is logged as a
+> deviation in Appendix B. It is reported because it bears directly on how §6.1
+> and §6.2 can be read, and it is kept separate from the registered analysis for
+> the same reason.
+
+The floor establishes that severed agents do not drift toward a claim they are
+never shown. It cannot establish *why*, and one of the available explanations
+would hollow out the result: that these agents do not revise at all, so the
+floor describes a model incapable of updating rather than a population of
+independent ones.
+
+A single additional condition separates the two. Each agent gives its own
+estimate, then sees the seeded claim once, presented as another participant's
+answer — no network, no neighbours, nothing reaching back. This is the
+Judge-Advisor System trial the outcome measure was taken from (§3.2), run
+directly. Two rounds, the same twenty-four agents, the same twelve items, the
+same temperature and heterogeneity grid: 5,208 calls, no errors.
+
+**Table 6 — Revision with and without input.**
+
+| | Severed, five rounds | Probe, one round |
+|---|---:|---:|
+| Agent-items revising | 40 / 2,604 (1.5%) | **1,345 / 2,604 (51.7%)** |
+| Median WOA | 0.0000 | **0.1429** |
+| Mean WOA | 0.0060 | **0.2744** |
+
+Half the agent-items move on a single exposure, and the mean weight of advice
+falls inside the 20–30% band reported for human advisees (§3.2). The floor is
+therefore a floor and not a frozen model: these agents revise about as readily
+as people do, and the zero in §5.2 is a fact about what they were given rather
+than about what they are capable of.
+
+Temperature is flat here too, and disposition is not. Under identical prompts
+the median is 0.143 at every temperature from 0 to 1.0; under personas it is
+0.211 at every one. The two are separated and neither moves with sampling
+randomness, which is the §6.3 result reproduced on a different quantity.
+
+The limits are narrow. One round of revision, one planted value shown to every
+agent rather than a peer's own answer, and no network. Nothing here describes
+what these agents do inside a conversation.
 
 ## 6.3 Temperature does not produce dispersion; disposition does
 
