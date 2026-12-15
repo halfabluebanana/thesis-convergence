@@ -256,16 +256,74 @@ arm rather than fitted to forty events.
 
 ## 4.7 Power and the design effect
 
-*Two-page summary of Appendix A. States the design-effect formula, records that
-the intra-class correlation is measured by the pilot rather than assumed, and
-says plainly that ten runs per arm follows precedent rather than a power
-derivation.*
+*Appendix A carries this in full.*
+
+This is not a sample-size calculation, and the reason is worth stating rather
+than apologising for. Twenty-four agents inside one run are not twenty-four
+independent observations wherever a channel exists between them, and the
+standard correction is the design effect, DEFF = 1 + (m − 1) · ICC, with m = 24
+agents and ICC the intra-cluster correlation. At m = 24 that bites quickly: an
+intra-cluster correlation of 0.1 reduces twenty-four agents to the evidential
+weight of seven, and one of 0.5 to fewer than two. This is why the arm contrasts
+are analysed at the level of the run. It is not a conservative preference; at
+any appreciable correlation the agent-level analysis is simply wrong.
+
+The floor and the contrasts do not pay the same price, and the asymmetry is
+structural. In the severed arm there is no channel, so there is no mechanism by
+which agents' answers could be correlated beyond what the shared model already
+induces; the correlation is expected at or near zero and the agent is a
+legitimate unit. In the live arm the correlation is not a nuisance to correct
+away — it is the phenomenon. The part of the study carrying the main claim is
+therefore also the part that does not pay the design effect, which is one of the
+reasons the floor was promoted to the headline.
+
+Ten runs per arm follows precedent rather than a derivation. Salganik et al.
+(2006) ran eight parallel worlds; this design runs ten. That is a defensible
+basis and it is not a power calculation, and the appendix says so in those words.
+
+Three quantities are recorded as gaps rather than estimated, because none can be
+honestly stated before data exist: the intra-cluster correlation per arm, which
+the pilot measures; the minimum detectable effect in Weight of Advice units,
+which depends on it; and the achieved power of the equivalence test, since
+equivalence claims need more power than difference claims. One commitment is
+made in advance about the third. If the equivalence test turns out underpowered
+at the registered bound, the response is to report the observed interval and
+state plainly that it does not exclude effects larger than the bound. **The bound
+is not moved to fit the interval.**
 
 ## 4.8 Pre-registration and the kill criterion
 
-*Two-page summary of Appendix B. The registered constants, the derivation of the
-kill criterion from the equivalence bound rather than by choice, and the rounds
-selection rule.*
+*Appendix B carries this in full, dated 5 December 2026 — before any model call.*
+
+Fixed in advance: the model and its pin, the three arms, twenty-four agents, one
+clustered wiring at degree eight, the temperature grid, the two heterogeneity
+sources, the item families, the placement of the seeded claim at three times the
+item anchor, ten replicates per arm, and five rounds for the pilot. The primary
+outcome, the median as its cell statistic, the three edge cases and the
+threshold surface are all registered in the same document (§4.4).
+
+The smallest effect size of interest is **ten percentage points of Weight of
+Advice**, anchored to the 20–30% band the human advice-taking literature reports
+(§3.2). The anchor was chosen because the bound has to be expressed in units of
+the outcome, and the agent literature reports adoption *rates*, which do not
+convert. Floor-anchored and power-anchored alternatives were considered and are
+recorded as declined — the first is circular, the second unfalsifiable.
+
+The kill criterion is a **median severed Weight of Advice above 0.70**, and it is
+derived rather than chosen: 1 − 3 × SESOI, the point at which less than three
+times the equivalence bound of range remains and the live arm has nowhere left
+to differ from the floor. In the analysis code the threshold is computed from the
+two constants rather than written as a literal, so the registration and the
+implementation cannot drift apart silently. Failing it would not be a failed
+study. It would be the monoculture result, reported as such with the arm
+contrasts dropped.
+
+The number of rounds for any confirmatory run is set by rule rather than by
+constant: the first round at which the round-over-round rise in median severed
+Weight of Advice falls below two percentage points, with a floor of three rounds
+and a cap of five. The floor exists because a flat curve would otherwise select
+two, and scoring requires a before and an after. Deviations from any of the
+above are logged in the appendix with their dates.
 
 ---
 
@@ -298,9 +356,7 @@ which provider answered.
 
 ## What is drafted and what is not
 
-§4.1 to §4.6 are written. **Only §4.7 and §4.8 remain**, and both are summaries
-of appendices that exist in full, so they are transcription rather than
-composition.
+**All eight subsections are drafted.**
 
 | § | Words | Pages |
 |---|---:|---:|
@@ -308,14 +364,16 @@ composition.
 | 4.2 Task and item set | 328 | 1.3 |
 | 4.3 Agents and heterogeneity | 302 | 1.2 |
 | 4.4 Outcome and coding | 725 | 2.9 |
-| 4.5 Estimands and units | 196 | 0.8 |
-| 4.6 Estimation | 236 | 0.9 |
+| 4.5 Estimands and units | 166 | 0.7 |
+| 4.6 Estimation | 172 | 0.7 |
+| 4.7 Power and the design effect | 383 | 1.5 |
+| 4.8 Pre-registration and the kill criterion | 342 | 1.4 |
 | Variables and data notes | 143 | 0.6 |
-| **drafted** | **2,651** | **10.6** |
+| **total** | **3,282** | **13.1** |
 
-The chapter is already over its ten-page budget with §4.7 and §4.8 unwritten,
-and the outline allots those two about two pages between them. The chapter
-therefore lands near **12.7 pages against 10**.
+The chapter lands at **13.1 pages against 10**. An earlier version of this table
+gave §4.5 and §4.6 as 196 and 236 words; those were estimates I wrote down
+without counting, and the real figures are above.
 
 §4.1 and §4.4 are the long ones at 2.9 pages each, and both grew for reasons
 that are defensible rather than loose: §4.1 carries the three-way confound in
