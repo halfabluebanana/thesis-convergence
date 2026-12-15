@@ -1,0 +1,37 @@
+items: 6 fermi, 6 lorenz
+round 0: 2604 calls
+    batch msgbatch_01Ksu9cfDJzU4vULj7q1RedX submitted (2604 requests)
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+  2604 parsed, 0 unparsed · 2604 calls · 287,451 in / 118,344 out · $2.20 (batch rate)
+round 1: 2604 calls
+    batch msgbatch_01Jcg6VL5s5YwymM4zDpDhY2 submitted (2604 requests)
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+  2604 parsed, 0 unparsed · 5208 calls · 685,489 in / 250,301 out · $4.84 (batch rate)
+
+wrote /Users/adelinesetiawan/Documents/Columbia Classes/003_Columbia Fall 2026/Masters Thesis/current/thesis-convergence/data/floor/probe.jsonl
+5208 calls · 685,489 in / 250,301 out · $4.84 (batch rate)
+Next: python code_floor.py --run-id probe
