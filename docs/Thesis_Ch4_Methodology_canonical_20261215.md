@@ -28,9 +28,20 @@ differences interpretable as three quantities:
 
 | Contrast | Quantity |
 |---|---|
-| live − severed | the whole channel effect |
+| live − severed | the whole channel effect, all causes mixed |
 | replay − severed | **exposure** — what peer content does when it cannot respond |
-| live − replay | **responsiveness** — what the ability to be answered adds |
+| live − replay | responsiveness, **and two things alongside it** |
+
+The third row is stated with that qualification because the replay feed is
+harvested from severed runs, and that single sourcing decision puts two further
+differences inside the contrast. The recorded messages were never produced in a
+conversation, so they do not sound like replies; and because severed agents are
+never shown the seeded claim, no replayed message contains it. A live agent is
+therefore exposed to a reciprocal channel carrying a claim, and a replay agent to
+a non-reciprocal channel carrying none. The difference between them is
+responsiveness plus conversational texture plus the presence of the claim, and
+H3 should be read as bounding the three together rather than isolating the
+first. §7 returns to this as the first thing to fix before the arms are built.
 
 The severed arm is the floor. It is the baseline the other two are read against,
 and it is the only arm the pilot executed; §6.8 states this as a limitation and
@@ -224,16 +235,31 @@ are transcription from documents that already exist.
 2. **Crutchfield (1955).** The booth apparatus and the fabricated-judgements
    detail are stated from the standard account. Verify before submission.
 
-3. **The seed asymmetry needs a second opinion.** §4.1 states that the seeded
-   claim enters in the live arm only, so severed and replay both score movement
-   toward a value never shown. That follows from the harness — severed agents are
-   never shown the claim, and replay carries severed-sourced messages — but it
-   has a consequence worth thinking about before it is written down as settled:
-   it means **replay − severed is not an estimate of exposure to the claim**, but
-   of exposure to peer content that does not contain the claim. If the intended
-   estimand is exposure to the *claim*, the replay arm has to be seeded, and that
-   is a design decision, not a wording one. **Raised, not resolved.** It does not
-   affect anything reported in this thesis, because only the severed arm ran.
+3. **The seed asymmetry — checked against the registered documents, 15 Dec.**
+   The fact is registered in three places and §4.1 describes it correctly.
+   §3.8.1 fixes the arms as "severed, replay (yoked), live"; §3.8.6's null
+   discussion states that "the replay arm is yoked to severed runs, and severed
+   agents are never shown the seeded claim, so no replayed message carries it";
+   and `Thesis_ArmsAndFloor` already names one consequence outright — "live −
+   replay currently contains two things: *needed responsiveness* and *needed
+   messages that sound responsive*".
+
+   **What is not drawn anywhere is that it contains a third.** The same sourcing
+   decision that makes the feed cold also makes it seedless, so live − replay is
+   the difference between a reciprocal channel carrying the claim and a
+   non-reciprocal channel carrying none. H3 is registered as "responsiveness
+   adds little" and tested by equivalence; on this design it bounds three
+   differences at once, and the §3.8.5 smallest effect size is being applied to
+   a composite. §4.1 now says so, and §2 should be reworded to match — **the
+   hypothesis text, not the analysis**, since nothing was run.
+
+   The fix, for later: a yoked control is conventionally yoked to the
+   experimental condition, which is what Crutchfield's apparatus and Church's
+   critique both assume. Harvesting the replay feed from a *live* run instead of
+   a severed one removes the cold-text wrinkle and the seedless one together,
+   at the cost of making the replay arm depend on another run's dynamics —
+   exactly the dependence Church warns about. That is a design decision with a
+   literature-backed default, and it belongs in §7 rather than in a revision now.
 
 4. **§4.4 forward-references §5.2 and §5.4.** Methodology that cites results
    reads oddly. Both are load-bearing — the trimodality contingency and the
