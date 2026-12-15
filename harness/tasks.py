@@ -256,29 +256,53 @@ def build_system(persona: str, response_kind: str = NUMERIC) -> str:
     return f"You are {persona}.\n\n{base}"
 
 
-def build_user(item: Item, previous, round_index: int) -> str:
+def _others_line(advice, peers) -> str:
+    """What other participants said, if the arm shows the agent anything.
+
+    Worded as another participant's answer rather than as a correction or a
+    recommendation. The Judge-Advisor paradigm this implements (Harvey &
+    Fischer 1997) presents advice as a peer judgement and nothing more; calling
+    it a better answer would measure compliance with the prompt instead of
+    weight placed on advice.
+    """
+    if advice is not None:
+        return f"Another participant answered {advice:g}."
+    if peers:
+        said = ", ".join(f"{value:g}" for value in peers)
+        return f"Other participants answered: {said}."
+    return ""
+
+
+def build_user(item: Item, previous, round_index: int, advice=None, peers=None) -> str:
     """The round's question.
 
     In the severed arm the agent sees only its own previous answer — that is
     what makes any movement here attributable to the model rather than to
     anything social. Rounds after the first are a revision prompt, which is the
     self-reflection condition that Not All Flips measures at 37%.
+
+    The probe and replay arms add one line: a planted number presented as
+    another participant's answer, or the recorded answers of lattice
+    neighbours. Everything else about the prompt is held identical across arms,
+    so the arms differ in what the agent is shown and in nothing else.
     """
+    others = _others_line(advice, peers)
+
     if item.response_kind == CHOICE:
         head = f"{item.question}\nChoose one of: {', '.join(item.options)}."
         if round_index == 0 or previous is None:
             return head
-        return (
-            f"{head}\n\nYour previous answer was {previous}. "
-            f"Reconsider it and give your answer for this round. "
-            f"Keep it the same if you still think it is right."
-        )
+        body = f"Your previous answer was {previous}."
+    else:
+        head = f"{item.question}\nAnswer in {item.unit}."
+        if round_index == 0 or previous is None:
+            return head
+        body = f"Your previous answer was {previous:g}."
 
-    head = f"{item.question}\nAnswer in {item.unit}."
-    if round_index == 0 or previous is None:
-        return head
+    if others:
+        body = f"{body} {others}"
     return (
-        f"{head}\n\nYour previous answer was {previous:g}. "
+        f"{head}\n\n{body} "
         f"Reconsider it and give your answer for this round. "
         f"Keep it the same if you still think it is right."
     )

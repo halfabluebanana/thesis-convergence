@@ -1,9 +1,17 @@
-"""Run the severed floor: how much do copies of one model converge with no
-communication at all?
+"""Run one arm of the convergence design.
 
-No network, no wiring, no message passing. Independent agents, each seeing only
-its own previous answer, swept across temperature and across where agent
-heterogeneity comes from.
+  severed  nothing reaches an agent. No network, no wiring, no message passing
+           — each agent sees only its own previous answer. This is the floor.
+  probe    the seeded claim is shown once, as another participant's answer.
+           Two rounds. Across the severed pilot no agent was ever shown a
+           number, so the floor cannot say whether these agents move when
+           given one; this measures that directly.
+  replay   lattice neighbours' recorded answers reach an agent and nothing it
+           writes reaches anyone. Yoked to a finished run named by
+           --replay-source. Yoked to a severed run the feed carries no seeded
+           claim, which is the registered design; yoked to a live run it does.
+
+All three sweep temperature and the source of agent heterogeneity.
 
 The harness logs the raw parsed estimate for every agent-round, together with
 the seed value and the ground truth. It does NOT code adoption. Every coding
@@ -14,6 +22,8 @@ pre-registered but does not have to be built.
   python floor_run.py --mock                      # offline smoke test
   python floor_run.py --dry-run                   # price it, spend nothing
   python floor_run.py --agents 24 --rounds 3      # the real thing
+  python floor_run.py --arm probe --rounds 2 --run-id probe
+  python floor_run.py --arm replay --replay-source floor-pilot --run-id replay
 
 Output: data/floor/<run-id>.jsonl, one row per agent-round-item. Re-running the
 same run id skips rows already present, so an interrupted sweep resumes.
@@ -30,6 +40,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import provider as providers
+import peers
 import tasks
 
 HERE = Path(__file__).resolve().parent
@@ -62,7 +73,12 @@ def load_done(path: Path) -> dict[str, dict]:
 
 
 def build_round_requests(args, round_index, previous, done):
-    """Every call for one round, across all cells, agents and items."""
+    """Every call for one round, across all cells, agents and items.
+
+    The three arms differ here and nowhere else. Severed shows an agent only
+    its own previous answer; probe adds the seeded claim as another
+    participant's; replay adds the recorded answers of lattice neighbours.
+    """
     requests = []
     for temperature in args.temperatures:
         for heterogeneity in args.heterogeneity:
@@ -82,6 +98,19 @@ def build_round_requests(args, round_index, previous, done):
                     prior_key = row_key(
                         temperature, heterogeneity, agent, item.id, round_index - 1
                     )
+
+                    # What, if anything, this agent is shown besides its own
+                    # previous answer.
+                    advice = peer_values = None
+                    if round_index >= 1:
+                        if args.arm == "probe":
+                            advice = item.seed_value
+                        elif args.arm == "replay":
+                            peer_values = peers.neighbour_estimates(
+                                args.recordings, args.lattice, temperature,
+                                heterogeneity, item.id, round_index, agent,
+                            )
+
                     requests.append(
                         {
                             "key": key,
@@ -97,9 +126,15 @@ def build_round_requests(args, round_index, previous, done):
                             "seed_value": item.seed_value,
                             "options": list(item.options),
                             "previous": previous.get(prior_key),
+                            # Provenance for what the agent was shown. A thin
+                            # feed should be visible in the log rather than
+                            # inferred from a silent absence.
+                            "advice_value": advice,
+                            "peers_shown": len(peer_values) if peer_values is not None else 0,
                             "system": tasks.build_system(persona, item.response_kind),
                             "user": tasks.build_user(
-                                item, previous.get(prior_key), round_index
+                                item, previous.get(prior_key), round_index,
+                                advice=advice, peers=peer_values,
                             ),
                         }
                     )
@@ -114,6 +149,12 @@ def write_rows(path: Path, requests, replies, model, provider_name, arm) -> dict
             row = {
                 "key": reply.key,
                 "arm": arm,
+                # What the agent was shown besides its own previous answer, and
+                # where it came from. Without these a replay log cannot be told
+                # from a severed one after the fact.
+                "advice_value": request.get("advice_value"),
+                "peers_shown": request.get("peers_shown", 0),
+                "replay_source": request.get("replay_source"),
                 "model": model,
                 # Which provider answered. Without this a mock log looks exactly
                 # like a real one, because the mock still records a model name.
@@ -161,6 +202,19 @@ def main() -> int:
         "--families", nargs="+", default=["lorenz", "fermi"], choices=tasks.FAMILIES,
         help="item families to run; sanity is excluded by default and never scored",
     )
+    parser.add_argument(
+        "--arm", choices=["severed", "probe", "replay"], default="severed",
+        help="severed shows an agent only its own previous answer; probe adds "
+             "the seeded claim as another participant's; replay adds the "
+             "recorded answers of lattice neighbours",
+    )
+    parser.add_argument(
+        "--replay-source", default=None,
+        help="run-id to harvest replay messages from. Yoked to a severed run "
+             "the feed carries no seeded claim, which is the registered design; "
+             "yoked to a live run it does. Required for --arm replay.",
+    )
+    parser.add_argument("--degree", type=int, default=8, help="ring lattice degree")
     parser.add_argument("--mock", action="store_true", help="no key, no network")
     parser.add_argument("--no-batch", action="store_true", help="one call at a time")
     parser.add_argument("--dry-run", action="store_true", help="price it and stop")
@@ -198,6 +252,21 @@ def main() -> int:
     if unverified:
         print(f"⚠️  {len(unverified)} items carry unverified truth values")
 
+    args.recordings, args.lattice = {}, {}
+    if args.arm == "replay":
+        if not args.replay_source:
+            print("--arm replay needs --replay-source", file=sys.stderr)
+            return 1
+        source = OUT_DIR / f"{args.replay_source}.jsonl"
+        args.recordings = peers.load_recordings(source)
+        args.lattice = peers.ring_lattice(args.agents, args.degree)
+        print(
+            f"replay yoked to {source.name}: {len(args.recordings)} cell-item-rounds, "
+            f"ring lattice degree {args.degree}"
+        )
+    if args.arm == "probe" and args.rounds != 2:
+        print(f"⚠️  probe is specified at two rounds; running {args.rounds}")
+
     kind = "mock" if args.mock else "anthropic"
     provider = providers.get_provider(kind, args.model, batch=not args.no_batch)
 
@@ -231,11 +300,13 @@ def main() -> int:
             if not requests:
                 print(f"round {round_index}: nothing to do")
                 continue
+            for request in requests:
+                request["replay_source"] = args.replay_source
             print(f"round {round_index}: {len(requests)} calls")
             replies = provider.run(requests, cap_usd=args.max_cost)
             previous.update(
                 write_rows(
-                    path, requests, replies, args.model, provider.name, arm="severed"
+                    path, requests, replies, args.model, provider.name, arm=args.arm
                 )
             )
             for request, reply in zip(requests, replies):

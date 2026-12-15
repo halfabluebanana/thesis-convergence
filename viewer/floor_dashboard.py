@@ -1,4 +1,4 @@
-"""Live view of a floor run.
+"""Live view of one or more runs.
 
 The harness appends one row per agent-round-item to data/floor/<run-id>.jsonl
 and writes a whole round at a time, because it submits each round as one batch.
@@ -6,19 +6,19 @@ So this does not stream answers — there are none to stream. It reads the log o
 every request and reports where the sweep has got to, what it has cost, and
 what the floor looks like so far.
 
-Three panels read the log, in widening scope:
-
-  cells   — median WOA per temperature × heterogeneity × family
-  rounds  — the round curve, how many agents have moved, and dispersion
-  answers — which registered hypothesis or check each number speaks to
+Each run gets its own panel: its arm and provenance, where it has got to, the
+round curve with a reading per round, and the cell grid. Below them one shared
+panel carries the contrasts — H2 and H3 compare arms, so no single log can
+answer them, and a run panel is the wrong place to look for them.
 
 Every note on the page is computed from the log, not written into it. Point
 this at a different run and the notes change with the data. Nothing here
 writes. It is safe to run against a sweep in progress, and safe to kill at any
 point.
 
-  python viewer/floor_dashboard.py                       # serves :8470
-  python viewer/floor_dashboard.py --run-id floor-pilot --port 8470
+  python viewer/floor_dashboard.py
+  python viewer/floor_dashboard.py --run-id floor-pilot probe replay \
+      --expected floor-pilot=13020 probe=576
 
 Open http://localhost:8470. The page re-polls every five seconds.
 """
@@ -134,10 +134,11 @@ def adopted_grid(trajectories, seeds, skip_degenerate=True):
         if value is not None:
             values.append(value)
     if not values:
-        return {}, 0
+        return {}, 0, None
     return (
         {f"{t:g}": sum(1 for v in values if v >= t) / len(values) for t in THRESHOLDS},
         len(values),
+        round(statistics.median(values), 4),
     )
 
 
@@ -356,13 +357,19 @@ def _spread_by_family(across_agents):
 
 def summarise(rows, expected_calls):
     counts_by_round, cells = {}, {}
-    models, providers, arms = set(), set(), set()
+    models, providers, arms, sources = set(), set(), set(), set()
+    peers_seen, advice_seen = set(), set()
     tokens_in = tokens_out = errors = unparsed = 0
 
     for row in rows:
         models.add(row.get("model"))
         providers.add(row.get("provider"))
         arms.add(row.get("arm"))
+        sources.add(row.get("replay_source"))
+        if row.get("round"):
+            peers_seen.add(row.get("peers_shown") or 0)
+            if row.get("advice_value") is not None:
+                advice_seen.add(row["advice_value"])
         tokens_in += row.get("input_tokens") or 0
         tokens_out += row.get("output_tokens") or 0
         if row.get("error"):
@@ -409,7 +416,7 @@ def summarise(rows, expected_calls):
         })
 
     curve = round_curve(trajectories, seeds, across_agents, counts_by_round)
-    pooled, pooled_n = adopted_grid(trajectories, seeds)
+    pooled, pooled_n, pooled_median = adopted_grid(trajectories, seeds)
     live_arms = {a for a in arms if a}
 
     return {
@@ -421,10 +428,16 @@ def summarise(rows, expected_calls):
         "curve": curve,
         "adopted": pooled,
         "adopted_n": pooled_n,
+        "median_woa_overall": pooled_median,
         "thresholds": [f"{t:g}" for t in THRESHOLDS],
         "answers": answers(rows, curve, grid, pooled, pooled_n, live_arms,
                            trajectories, across_agents),
         "arms": sorted(live_arms),
+        "replay_sources": sorted(x for x in sources if x),
+        # How much the agents were actually shown. A replay cell whose feed
+        # came up thin is a fact about the run, not a rounding detail.
+        "peers_shown": sorted(peers_seen),
+        "advice_count": len(advice_seen),
         "model": model,
         # The mock writes a real-looking model name. This is the field that
         # tells a fixture log from a real one.
@@ -439,6 +452,76 @@ def summarise(rows, expected_calls):
         "unparsed": unparsed,
         "undefined_woa": undefined,
     }
+
+
+def summarise_all(run_ids, expected):
+    """One summary per run, plus a hypothesis panel that sees all of them.
+
+    H2 and H3 are contrasts between arms, so they cannot be answered from any
+    single log. The per-run panels report what each run measured; the combined
+    panel is the only place a contrast can appear.
+    """
+    runs = []
+    for run_id in run_ids:
+        log = ROOT / "data" / "floor" / f"{run_id}.jsonl"
+        payload = summarise(read_rows(log), expected.get(run_id, 0))
+        payload["run"] = run_id
+        payload["missing"] = not log.exists()
+        runs.append(payload)
+
+    by_arm = {}
+    for payload in runs:
+        for arm in payload["arms"]:
+            by_arm.setdefault(arm, []).append(payload)
+
+    return {"runs": runs, "answers": combined_answers(by_arm)}
+
+
+def _arm_median(by_arm, arm):
+    """Pooled median WOA for an arm, over every run that carries it."""
+    values = [p["median_woa_overall"] for p in by_arm.get(arm, [])
+              if p["median_woa_overall"] is not None]
+    return median_or_none(values)
+
+
+def combined_answers(by_arm):
+    """Every registered claim, against whichever arms are actually present."""
+    out = []
+    severed, replay, live = (_arm_median(by_arm, a) for a in ("severed", "replay", "live"))
+
+    # The per-run panels already carry H1 and the checks. Here: the contrasts,
+    # and the probe, which is not a registered hypothesis but is the thing the
+    # floor could not speak to.
+    probe = _arm_median(by_arm, "probe")
+    if probe is None:
+        out.append(_row(
+            "Probe", "Do these agents move at all when shown another participant's number?",
+            "probe", "NOT RUN",
+            "no probe rows. The floor measures drift with no input and cannot "
+            "answer this; §7.1 currently brackets it rather than reporting it"))
+    else:
+        moved = probe > 0.01
+        out.append(_row(
+            "Probe", "Do these agents move at all when shown another participant's number?",
+            "probe", "MOVES" if moved else "DOES NOT MOVE",
+            f"median WOA {probe:.3f} when the seeded claim is shown directly"
+            + (f", against {severed:.3f} with no input" if severed is not None else "")))
+
+    for name, claim, a, b, note in [
+        ("H2", "Most of the channel effect is exposure", "replay", "severed",
+         "exposure — peer content that cannot respond"),
+        ("H3", "Responsiveness adds little (TOST, not a failed null)", "live", "replay",
+         "responsiveness, and the two differences alongside it (§4.1)"),
+    ]:
+        first, second = _arm_median(by_arm, a), _arm_median(by_arm, b)
+        missing = [arm for arm, value in ((a, first), (b, second)) if value is None]
+        if missing:
+            out.append(_row(name, claim, f"{a} − {b}", "NOT RUN",
+                            f"no {' or '.join(missing)} rows in any log loaded"))
+        else:
+            out.append(_row(name, claim, f"{a} − {b}", "MEASURED",
+                            f"{first:.3f} − {second:.3f} = {first - second:+.3f} WOA · {note}"))
+    return out
 
 
 PAGE = """<!doctype html><meta charset="utf-8"><title>floor run</title>
@@ -468,43 +551,53 @@ PAGE = """<!doctype html><meta charset="utf-8"><title>floor run</title>
  .mock{background:#2a1a00;border:1px solid #e8b64c;color:#e8b64c;
        padding:8px 13px;border-radius:7px;margin-bottom:18px;font:11px ui-monospace,monospace}
 </style>
-<h1>Floor run</h1>
+<h1>Floor runs</h1>
 <div class=sub id=sub>loading</div>
 <div id=mock></div>
-<div class=bar><i id=prog style=width:0></i></div>
-<div class=sub id=progtxt></div>
-<div class=tiles id=tiles></div>
-
-<h2>Cells</h2>
-<p class=lede>Median WOA uses each agent-item's first and latest round. A cell needs two rounds
- before it shows anything. Updates arrive one whole round at a time, because each round is
- submitted as a single batch.</p>
-<table id=grid><thead><tr><th>temperature<th>heterogeneity<th>family<th>rows<th>agent-items<th>median WOA</tr></thead><tbody></tbody></table>
-
-<h2>Rounds</h2>
-<p class=lede>WOA at each round is measured from the same agent-item's round 0, so the column is
- one curve rather than five unrelated numbers. <b>Moved</b> is cumulative: an agent counts from the
- first round it changed its answer. <b>Spread</b> is the median coefficient of variation across
- agents on the same item.</p>
-<table id=rounds><thead><tr><th>round<th>rows<th>median WOA<th>&Delta; pp<th>moved<th>spread: identical<th>personas<th>reading</tr></thead><tbody></tbody></table>
-
-<h2>Adoption grid</h2>
-<p class=lede>Share of agent-items that moved at least x of the way from their own first answer to
- the planted claim. Reported as robustness; the registered headline is the median WOA above. The
- degenerate T=0 identical cell is excluded.</p>
-<table id=adopt><thead><tr><th>threshold<th>adopted</tr></thead><tbody></tbody></table>
+<div id=runs></div>
 
 <h2>What this answers</h2>
-<p class=lede>Each registered hypothesis and check, with the arm it needs and what this log says
- about it. Numbers quoted in the write-up come from <code>harness/code_floor.py</code>, not from
- here — this panel is for reading the run, not for citing it.</p>
+<p class=lede>The contrasts, across every log loaded. H2 and H3 cannot be answered from one run,
+ so they live here rather than in a run panel. Numbers quoted in the write-up come from
+ <code>harness/code_floor.py</code>, not from here.</p>
 <table id=answers><thead><tr><th>claim<th>arms<th>status</tr></thead><tbody></tbody></table>
 
 <script>
-const pill = s => s=='PASS'||s=='SUPPORTED' ? 'ok'
+const pill = s => s=='PASS'||s=='SUPPORTED'||s=='MEASURED'||s=='MOVES' ? 'ok'
   : s=='FALSIFIED'||s=='FAIL'||s.indexOf('DEAD')>-1||s=='NOT SUPPORTED' ? 'bad'
   : s=='NOT RUN' ? 'idle' : 'wait';
 const num = (v,d) => v===null||v===undefined ? '&mdash;' : v.toFixed(d);
+
+function runPanel(d){
+ const pct = d.expected ? Math.min(100, 100*d.rows/d.expected) : 0;
+ const tiles=[['spend (batch)','$'+d.spend_batch_usd],['spend (list)','$'+d.spend_list_usd],
+   ['tokens in',d.tokens_in.toLocaleString()],['tokens out',d.tokens_out.toLocaleString()],
+   ['unparsed',d.unparsed],['errors',d.errors],['undefined WOA',d.undefined_woa]];
+ const shown = d.arms.includes('replay') ? '  ·  peers shown: '+d.peers_shown.join('/')
+   : d.arms.includes('probe') ? '  ·  '+d.advice_count+' distinct planted values' : '';
+ return '<h2>'+d.run+(d.missing?' <span class=warn>— no log</span>':'')+'</h2>'+
+  '<div class=sub>'+(d.arms.join(', ')||'no arm')+'  ·  '+(d.model||'—')+
+   '  ·  provider: '+(d.providers.join(', ')||'none yet')+
+   (d.replay_sources.length?'  ·  yoked to '+d.replay_sources.join(', '):'')+shown+'</div>'+
+  (d.providers.includes('mock')?'<div class=mock>MOCK DATA &mdash; not produced by the API</div>':'')+
+  (d.expected?'<div class=bar><i style=width:'+pct+'%></i></div>':'')+
+  '<div class=sub>'+d.rows.toLocaleString()+(d.expected?' / '+d.expected.toLocaleString():'')+
+   ' calls'+(d.expected?'  ('+pct.toFixed(1)+'%)':'')+'   rounds: '+
+   Object.entries(d.by_round).map(([k,v])=>k+':'+v).join('  ')+'</div>'+
+  '<div class=tiles>'+tiles.map(([k,v])=>'<div class=t><b class="'+
+    ((k=='errors'&&d.errors)||(k=='unparsed'&&d.unparsed)?'warn':'')+'">'+v+'</b><span>'+k+'</span></div>').join('')+'</div>'+
+  '<table><thead><tr><th>round<th>rows<th>median WOA<th>&Delta; pp<th>moved<th>identical<th>personas<th>reading</tr></thead><tbody>'+
+   d.curve.map(r=>'<tr><td>'+r.round+'<td class=mut>'+r.rows.toLocaleString()+
+    '<td class=amb>'+num(r.median_woa,3)+'<td class=mut>'+
+    (r.delta_pp===null?'&mdash;':(r.delta_pp>0?'+':'')+r.delta_pp.toFixed(1))+
+    '<td>'+num(r.moved_pct,2)+'%<td class=mut>'+num(r.cv_identical,1)+'%<td class=mut>'+
+    num(r.cv_personas,1)+'%<td class=note>'+r.note+'</tr>').join('')+'</tbody></table>'+
+  '<p class=lede style=margin-top:14px>Cells &mdash; median WOA from each agent-item\'s first and latest round.</p>'+
+  '<table><thead><tr><th>temperature<th>heterogeneity<th>family<th>rows<th>agent-items<th>median WOA</tr></thead><tbody>'+
+   d.grid.map(r=>'<tr><td>'+r.temperature+'<td class=mut>'+r.heterogeneity+'<td class=mut>'+r.family+
+    '<td>'+r.rows+'<td class=mut>'+r.n+'<td class='+(r.degenerate?'dim':'amb')+'>'+num(r.median_woa,3)+
+    (r.degenerate?' <span class=dim>n=1 by design</span>':'')+'</tr>').join('')+'</tbody></table>';
+}
 
 async function tick(){
  let d;
@@ -513,39 +606,9 @@ async function tick(){
    'DISCONNECTED — the server is not responding. Numbers below are stale.'; return }
 
  document.getElementById('sub').textContent =
-   d.run + '  ·  ' + d.model + '  ·  provider: ' + (d.providers.join(', ')||'none yet') +
-   '  ·  arms: ' + (d.arms.join(', ')||'none yet');
- document.getElementById('mock').innerHTML =
-   d.providers.includes('mock') ? '<div class=mock>MOCK DATA &mdash; this log was not produced by the API</div>' : '';
-
- const pct = d.expected ? Math.min(100, 100*d.rows/d.expected) : 0;
- document.getElementById('prog').style.width = pct+'%';
- document.getElementById('progtxt').textContent =
-   d.rows.toLocaleString()+' / '+d.expected.toLocaleString()+' calls  ('+pct.toFixed(1)+'%)   rounds: '+
-   Object.entries(d.by_round).map(([k,v])=>k+':'+v).join('  ');
-
- const tiles=[['spend (batch)','$'+d.spend_batch_usd],['spend (list)','$'+d.spend_list_usd],
-   ['tokens in',d.tokens_in.toLocaleString()],['tokens out',d.tokens_out.toLocaleString()],
-   ['unparsed',d.unparsed],['errors',d.errors],['undefined WOA',d.undefined_woa]];
- document.getElementById('tiles').innerHTML = tiles.map(([k,v])=>
-   '<div class=t><b class="'+((k=='errors'&&d.errors)||(k=='unparsed'&&d.unparsed)?'warn':'')+'">'+v+'</b><span>'+k+'</span></div>').join('');
-
- document.querySelector('#grid tbody').innerHTML = d.grid.map(r=>
-   '<tr><td>'+r.temperature+'<td class=mut>'+r.heterogeneity+'<td class=mut>'+r.family+'<td>'+r.rows+
-   '<td class=mut>'+r.n+'<td class='+(r.degenerate?'dim':'amb')+'>'+num(r.median_woa,3)+
-   (r.degenerate?' <span class=dim>n=1 by design</span>':'')+'</tr>').join('');
-
- document.querySelector('#rounds tbody').innerHTML = d.curve.map(r=>
-   '<tr><td>'+r.round+'<td class=mut>'+r.rows.toLocaleString()+'<td class=amb>'+num(r.median_woa,3)+
-   '<td class=mut>'+(r.delta_pp===null?'&mdash;':(r.delta_pp>0?'+':'')+r.delta_pp.toFixed(1))+
-   '<td>'+num(r.moved_pct,2)+'%<td class=mut>'+num(r.cv_identical,1)+'%<td class=mut>'+num(r.cv_personas,1)+'%'+
-   '<td class=note>'+r.note+'</tr>').join('');
-
- document.querySelector('#adopt tbody').innerHTML = d.thresholds.map(t=>
-   '<tr><td class=mut>adopted@'+t+'<td class=amb>'+
-   (d.adopted[t]===undefined?'&mdash;':(100*d.adopted[t]).toFixed(1)+'%')+'</tr>').join('')
-   + '<tr><td class=dim>agent-items<td class=dim>'+d.adopted_n.toLocaleString()+'</tr>';
-
+   d.runs.length+' run'+(d.runs.length==1?'':'s')+'  ·  arms: '+
+   ([...new Set(d.runs.flatMap(r=>r.arms))].join(', ')||'none yet');
+ document.getElementById('runs').innerHTML = d.runs.map(runPanel).join('');
  document.querySelector('#answers tbody').innerHTML = d.answers.map(a=>
    '<tr><td><span class=claim><b>'+a.name+'</b> &mdash; '+a.claim+'</span>'+
    '<span class=ev>'+a.evidence+'</span><td class=mut>'+a.arms+
@@ -556,14 +619,12 @@ tick(); setInterval(tick,5000);
 """
 
 
-def serve(run_id: str, port: int, expected: int):
-    log = ROOT / "data" / "floor" / f"{run_id}.jsonl"
+def serve(run_ids: list[str], port: int, expected: dict):
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.path.rstrip("/").endswith("data"):
-                payload = summarise(read_rows(log), expected)
-                payload["run"] = run_id
+                payload = summarise_all(run_ids, expected)
                 body = json.dumps(payload).encode()
                 kind = "application/json"
             else:
@@ -578,16 +639,23 @@ def serve(run_id: str, port: int, expected: int):
         def log_message(self, *args):
             pass  # a polling page would fill the terminal
 
-    print(f"watching {log}")
+    print("watching " + ", ".join(run_ids))
     print(f"http://localhost:{port}")
     HTTPServer(("127.0.0.1", port), Handler).serve_forever()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--run-id", default="floor-pilot")
+    parser.add_argument("--run-id", nargs="+", default=["floor-pilot"],
+                        help="one or more run ids; each gets its own panel")
     parser.add_argument("--port", type=int, default=8470)
-    parser.add_argument("--expected", type=int, default=13020,
-                        help="total calls, for the progress bar")
+    parser.add_argument("--expected", nargs="*", default=["floor-pilot=13020"],
+                        help="run=N pairs for the progress bar; omit for a run "
+                             "whose total is not known yet")
     args = parser.parse_args()
-    serve(args.run_id, args.port, args.expected)
+    expected = {}
+    for pair in args.expected:
+        if "=" in pair:
+            name, _, count = pair.partition("=")
+            expected[name] = int(count)
+    serve(args.run_id, args.port, expected)
