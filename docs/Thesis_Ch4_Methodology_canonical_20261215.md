@@ -43,9 +43,13 @@ responsiveness plus conversational texture plus the presence of the claim, and
 H3 should be read as bounding the three together rather than isolating the
 first. §7 returns to this as the first thing to fix before the arms are built.
 
-The severed arm is the floor. It is the baseline the other two are read against,
-and it is the only arm the pilot executed; §6.8 states this as a limitation and
-no contrast is reported anywhere in this thesis.
+The severed arm is the floor. Recent work on agent populations distinguishes the
+content an agent is exposed to from the part of it that finite attention allows
+to matter (§3.3); in those terms the severed arm sets exposure to zero, so what
+remains to be measured is the disposition of the agent rather than any property
+of the channel. It is the baseline the other two are read against, and it is the
+only arm the pilot executed; §6.8 states this as a limitation and no contrast is
+reported anywhere in this thesis.
 
 **The replay arm is a yoked control, and the lineage matters.** Crutchfield
 (1955) placed participants in separate booths and showed each what purported to
