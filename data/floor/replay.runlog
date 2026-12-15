@@ -1,0 +1,10 @@
+items: 6 fermi, 6 lorenz
+replay yoked to floor-pilot.jsonl: 600 cell-item-rounds, ring lattice degree 8
+round 0: 2604 calls
+    batch msgbatch_01S5kDHp9zsHVeQUVwawyMKt submitted (2604 requests)
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight

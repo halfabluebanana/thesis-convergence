@@ -1,0 +1,7 @@
+items: 6 fermi, 6 lorenz
+live: ring lattice degree 8, agent 6 starts holding the seeded claim
+injected 120 seed rows for agent 6 at round 0
+round 0: 2760 calls
+    batch msgbatch_01CXzbV6nqUE8AF73aKeQZbJ submitted (2760 requests)
+    in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight

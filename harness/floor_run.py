@@ -6,6 +6,10 @@
            Two rounds. Across the severed pilot no agent was ever shown a
            number, so the floor cannot say whether these agents move when
            given one; this measures that directly.
+  live     the agent is wired to its lattice neighbours. Each round it reads
+           what they said and what it says reaches them next round; the traffic
+           goes both ways. One agent starts out holding the seeded claim, and
+           the run watches whether it spreads.
   replay   lattice neighbours' recorded answers reach an agent and nothing it
            writes reaches anyone. Yoked to a finished run named by
            --replay-source. Yoked to a severed run the feed carries no seeded
@@ -86,7 +90,14 @@ def build_round_requests(args, round_index, previous, done):
             # trajectories. It is the cell that tells you the study is
             # impossible as specified, so it is run deliberately — but one
             # agent is enough to establish it.
-            degenerate = temperature == 0.0 and heterogeneity == tasks.IDENTICAL
+            # Collapsing to one agent is a determinism check for the arms that
+            # have no network. In live the network is the point, and identical
+            # agents stop being identical the moment their neighbours differ.
+            degenerate = (
+                temperature == 0.0
+                and heterogeneity == tasks.IDENTICAL
+                and args.arm in ("severed", "probe")
+            )
             agent_count = 1 if (degenerate and not args.keep_degenerate) else args.agents
 
             for agent in range(agent_count):
@@ -105,6 +116,17 @@ def build_round_requests(args, round_index, previous, done):
                     if round_index >= 1:
                         if args.arm == "probe":
                             advice = item.seed_value
+                        elif args.arm == "live":
+                            # Neighbours' answers from this run's last round.
+                            # The only difference from replay: what this agent
+                            # said last round is in their prompts too.
+                            peer_values = [
+                                previous[k] for k in (
+                                    row_key(temperature, heterogeneity, j,
+                                            item.id, round_index - 1)
+                                    for j in args.lattice.get(agent, [])
+                                ) if k in previous
+                            ]
                         elif args.arm == "replay":
                             peer_values = peers.neighbour_estimates(
                                 args.recordings, args.lattice, temperature,
@@ -203,7 +225,7 @@ def main() -> int:
         help="item families to run; sanity is excluded by default and never scored",
     )
     parser.add_argument(
-        "--arm", choices=["severed", "probe", "replay"], default="severed",
+        "--arm", choices=["severed", "probe", "replay", "live"], default="severed",
         help="severed shows an agent only its own previous answer; probe adds "
              "the seeded claim as another participant's; replay adds the "
              "recorded answers of lattice neighbours",
@@ -215,6 +237,8 @@ def main() -> int:
              "yoked to a live run it does. Required for --arm replay.",
     )
     parser.add_argument("--degree", type=int, default=8, help="ring lattice degree")
+    parser.add_argument("--seed-agent", type=int, default=6,
+                        help="which agent starts out holding the seeded claim (live only)")
     parser.add_argument("--mock", action="store_true", help="no key, no network")
     parser.add_argument("--no-batch", action="store_true", help="one call at a time")
     parser.add_argument("--dry-run", action="store_true", help="price it and stop")
@@ -264,6 +288,10 @@ def main() -> int:
             f"replay yoked to {source.name}: {len(args.recordings)} cell-item-rounds, "
             f"ring lattice degree {args.degree}"
         )
+    if args.arm == "live":
+        args.lattice = peers.ring_lattice(args.agents, args.degree)
+        print(f"live: ring lattice degree {args.degree}, "
+              f"agent {args.seed_agent} starts holding the seeded claim")
     if args.arm == "probe" and args.rounds != 2:
         print(f"⚠️  probe is specified at two rounds; running {args.rounds}")
 
@@ -277,6 +305,43 @@ def main() -> int:
         print(f"resuming {path.name}: {len(done)} rows already present")
 
     previous = {k: r["estimate"] for k, r in done.items() if r.get("estimate") is not None}
+
+    if args.arm == "live" and not args.dry_run:
+        # "One agent starts out holding a particular answer - the seeded claim."
+        # Written straight to the log rather than asked for, so round 0 is the
+        # claim itself and not the model's paraphrase of it. These rows are
+        # marked injected and carry no tokens; WOA for this agent is undefined
+        # by construction and the existing rule drops it.
+        injected = 0
+        with path.open("a") as handle:
+            for temperature in args.temperatures:
+                for heterogeneity in args.heterogeneity:
+                    for item in args.items:
+                        key = row_key(temperature, heterogeneity,
+                                      args.seed_agent, item.id, 0)
+                        if key in done:
+                            continue
+                        row = {
+                            "key": key, "arm": "live", "injected": True,
+                            "advice_value": None, "peers_shown": 0,
+                            "replay_source": None,
+                            "model": args.model, "provider": "injected",
+                            "temperature": temperature,
+                            "heterogeneity": heterogeneity,
+                            "persona": tasks.persona_for(args.seed_agent, heterogeneity),
+                            "agent": args.seed_agent, "item_id": item.id,
+                            "family": item.family, "round": 0, "previous": None,
+                            "estimate": item.seed_value, "choice": None,
+                            "truth": item.truth, "seed_value": item.seed_value,
+                            "raw_text": None, "input_tokens": 0,
+                            "output_tokens": 0, "error": None,
+                        }
+                        handle.write(json.dumps(row) + "\n")
+                        previous[key] = item.seed_value
+                        done[key] = {"key": key, "estimate": item.seed_value}
+                        injected += 1
+        if injected:
+            print(f"injected {injected} seed rows for agent {args.seed_agent} at round 0")
 
     if args.dry_run:
         requests = build_round_requests(args, 0, previous, done)
