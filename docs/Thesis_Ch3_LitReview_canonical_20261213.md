@@ -180,14 +180,62 @@ another name, which is worth stating plainly: the idea of measuring what agents
 produce before they interact is not new, and this thesis does not present it as
 new.
 
-*Social Networks of LLM Agents* (arXiv:2607.03695) establishes an independent
-baseline for a population of conversing agents. The distinction this thesis
-draws is that their baseline is a round-zero or pre-discussion measurement
-rather than a sustained multi-round severed arm, so it does not measure whether
-disconnected agents drift over repeated rounds. **That distinction has not yet
-been verified against the paper, and the remaining gap claimed in §3.6 rests on
-it.** It is recorded as an open decision at the highest tier and must be
-resolved before this chapter is submitted.
+*Social Networks of LLM Agents* (arXiv:2607.03695) is the closest structural
+comparator and warrants engagement at length, because the separation it performs
+sounds like the one performed here and is not.
+
+Its subject is the gap between what an agent is shown and what an agent uses.
+Classical opinion dynamics — DeGroot (1974), Friedkin and Johnsen (1990), and
+the wisdom condition Golub and Jackson (2010) derive for them — treats the
+communication graph and the influence graph as identical, on the reasonable
+assumption that a reader who attends to a neighbour aggregates that neighbour.
+A finite context window breaks the assumption. The paper therefore carries two
+graphs: an exposure graph recording who has been shown whose messages, and a
+realized-influence graph recording who actually moves whom, with the second
+contained in the first. The operator mapping one to the other is a softmax of
+width β over exposure weighted by source centrality, so that β → 0 concentrates
+a reader's whole budget on its single most-exposed source and β → ∞ spreads it
+uniformly. The classical model is the special case where attention is
+unselective and social power uniform.
+
+Their result is a transition: narrow attention produces herding, with the
+effective sample size of the population bounded however large the population
+grows, while wide attention recovers wisdom-of-crowds behaviour, and then only
+when the exposure graph is undirected and degree-regular. The mechanism is
+implemented in prompt construction rather than in the model — β decides which
+peers' messages enter a reader's context at all, and the backbone never sees it.
+
+Three features of that design separate it from the present one, and the first is
+the most consequential. **Every environment the paper uses requires
+communication by construction.** Its hidden-profile tasks distribute "unshared
+clues round-robin across the n agents so that no agent can answer alone and only
+pooling recovers the correct option"; its social-deduction and graph-colouring
+environments have the same property, and even its controlled estimation testbed
+distributes a private noisy signal per agent so that followers "pool the
+distributed noisy signals". An agent cut off from its peers in any of these
+fails for want of information rather than for want of responsiveness. A floor
+is therefore not measurable in them, and the paper does not attempt one: its
+baseline is explicitly "the round-0 majority over the distributed beliefs", a
+single pre-discussion measurement rather than a disconnected condition sustained
+across rounds. Nor does its attention parameter supply one at its lower limit,
+since the narrow setting concentrates a reader on one source rather than on
+none.
+
+Second, its agents differ by construction — by "persona, private information,
+and position" — so the condition in which a population is homogeneous by design
+does not arise, and the dispersion of identically prompted instances is not a
+quantity the paper can report. Third, its outcome is collective accuracy
+evaluated at the point of agreement, a single scalar per run. That measure is
+well matched to its question and structurally unable to answer the one asked
+here: a group-level score at the final round cannot distinguish a population
+that revised extensively toward a common answer from one that never revised at
+all.
+
+The convergence worth recording is that the paper finds its transition is not an
+artifact of deterministic decoding, contrasting greedy generation against
+sampling at 0.7. Its mechanism is structural and the one reported in §5.5 is
+dispositional, and both conclude that sampling randomness is not where the
+variation comes from.
 
 *Coherence-Driven Belief* (arXiv:2610.02654) compares network shapes at matched
 degree and reports clustered networks at 0.67 against random at 0.43. Shape
@@ -329,12 +377,30 @@ the same average degree (arXiv:2610.02654). Decomposing an observed effect into
 a baseline component and a channel component is a standard move and not a
 novelty.
 
+The nearest approach to the combination is SNLA (arXiv:2607.03695), which
+separates exposure from realized influence. That separation is not this one, and
+the difference is worth stating precisely because the vocabulary is shared. Theirs
+is a property of the receiver: an agent is shown many sources and attends to few,
+so influence is the part of exposure that a finite context admits. The separation
+here is a property of the sender: content reaches an agent either from a peer who
+can hear it in return or from a recording that cannot, so exposure is held
+identical and reciprocity is removed. A population can be at wide attention and
+still be unable to respond to anyone, and the two manipulations are therefore
+orthogonal rather than competing.
+
 What the reviewed work does not contain is the combination: a population of
 agents that converse over multiple rounds, run under a condition that holds
 exposure to the content fixed while removing the ability of that content to be
-responded to, with the disconnected baseline sustained across the same number of
-rounds as the connected conditions rather than measured once before interaction
-begins.
+responded to, on a task each agent could complete alone, with the disconnected
+baseline sustained across the same number of rounds as the connected conditions
+rather than measured once before interaction begins.
+
+The clause about the task is load-bearing. On the hidden-profile,
+social-deduction and coordination environments this literature has standardised
+on, a disconnected agent fails for want of information, so disconnecting it
+measures the difficulty of the task rather than the disposition of the agent.
+Estimation from an agent's own knowledge removes that confound, and is the
+reason a floor is measurable here at all.
 
 Three things are therefore not claimed. It is not claimed that no one runs a
 disconnected baseline; several studies do, and they are cited above. It is not
@@ -358,12 +424,17 @@ checked, so that nothing here reaches the examiner unverified.
 
 **Tier 0 — a claim in the chapter depends on it.**
 
-1. **arXiv:2607.03695, *Social Networks of LLM Agents*.** §3.3 states that its
-   independent baseline is round-zero or pre-discussion rather than a sustained
-   multi-round severed arm, and §3.6's gap rests on that distinction. The
-   outline records this as unverified since 22 November and as decision 12. If
-   their baseline runs across rounds, the gap as written in §3.6 closes and the
-   section needs rewriting, not editing.
+1. ~~**arXiv:2607.03695, *Social Networks of LLM Agents*.**~~ **RESOLVED
+   2026-12-15 — decision 12 closed.** Read §12.4 and §13.1 directly. The
+   baseline is "the round-0 majority over the distributed beliefs", single-shot
+   and pre-discussion, with no sustained disconnected condition anywhere in the
+   paper, and the narrow end of the attention grid concentrates a reader on one
+   source rather than none. The gap survives, and now rests on four distinctions
+   rather than on the round count alone — the task-structure one is the
+   strongest and is the one §3.6 leads with. Quotes used in §3.3 and §3.6 are
+   verbatim from §12.4 and §13.1; **check them against the PDF once more before
+   submission**, since they were transcribed from a reading rather than copied
+   from the file.
 
 2. **arXiv:2610.35930, *Who Convinced Whom*.** Flagged unread in the outline and
    described there as a second floor precedent. It is **not cited in this draft
@@ -424,27 +495,28 @@ Dodds & Watts (2006); Butts (2008); Stadtfeld & Block (2017); Steglich, Snijders
 
 ## C. Budget
 
-Body is **3,396 words ≈ 13.6 pages** against a 3,750-word, 15-page target.
+Body is **4,079 words ≈ 16.3 pages** against a 3,750-word, 15-page target —
+**1.3 pages over**, after the 15 December revision.
 
 | § | Words | Pages | Target | Gap |
 |---|---:|---:|---:|---:|
 | 3.1 Identification | 725 | 2.9 | 750 | −25 |
 | 3.2 Wisdom of crowds | 760 | 3.0 | 750 | +10 |
-| 3.3 Multi-agent LLM work | 644 | 2.6 | 1,000 | **−356** |
+| 3.3 Multi-agent LLM work | 1,131 | 4.5 | 1,000 | +131 |
 | 3.4 Structure and unit | 539 | 2.2 | 500 | +39 |
 | 3.5 Estimation | 489 | 2.0 | 500 | −11 |
-| 3.6 The gap | 239 | 1.0 | 250 | −11 |
+| 3.6 The gap | 435 | 1.7 | 250 | **+185** |
 
-**The entire shortfall is §3.3**, and it is the one section that cannot honestly
-be lengthened yet. Everything it still owes depends on reading
-arXiv:2607.03695 and arXiv:2610.35930 (items A.1 and A.2): the first determines
-whether the gap in §3.6 survives in its current form, and the second has no
-claim attached to it at all. Kong and Chen are also held to a short paragraph
-pending full citations. Resolving those three adds the remaining page and a half
-with verified content rather than padding.
+It was 1.4 pages short on 13 December and the entire shortfall was §3.3,
+pending the SNLA read. That read is done and both sections grew. The overage is
+argued content rather than padding, so trimming it means cutting an argument —
+which is a decision to take in the final pass, not now.
 
-§3.6 is at budget and should stay short regardless. Its claim is deliberately
-bounded and length would read as hedging.
+If it has to come down, §3.6 is where. It carries two things the 13 December
+version did not: the exposure/responsiveness against exposure/realized-influence
+distinction, which cannot be cut, and the task-structure qualification, which is
+already stated concretely in §3.3 and is repeated in §3.6 only in summary. Cut
+the summary and the section returns to roughly 1.2 pages.
 
 ## D. Two things to decide
 
