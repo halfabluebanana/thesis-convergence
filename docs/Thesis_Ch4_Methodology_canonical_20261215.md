@@ -81,18 +81,69 @@ injected. That quantity is measured directly.
 
 ## 4.2 Task and item set
 
-*To draft. Two scored families, twelve items; why estimation rather than a
-coding or classification task; why a second family with no published answer
-exists as a contamination control and a boundary. Source: deck 10, Lorenz et al.
-(2011), item table in Appendix C.*
+The task is numeric estimation in the style of Lorenz et al. (2011): an agent is
+asked a factual quantity question, gives a number, and may revise it on later
+rounds. Two properties of that choice are load-bearing rather than incidental.
+
+The answer is continuous, which the outcome measure requires — a classification
+or coding task gives a judgement that either changes or does not, and §4.4 sets
+out why a binary rule carries no information here. And every agent can answer
+every item alone, drawing on what the model already knows. That is what makes a
+disconnected condition interpretable: where a task distributes information so
+that pooling is required, an isolated agent fails for want of input and the
+measurement describes the task rather than the agent (§3.6).
+
+Twelve items are scored, in two families. The **lorenz** family is six quantity
+items carrying both a published true value and published aggregates of 144
+human participants' first estimates, taken from the source study's own table;
+those aggregates supply the comparison in §5.6 at no additional cost. The
+**fermi** family is six items with no published answer.
+
+The second family is a contamination control. If agents are recalling a figure
+rather than estimating one, the two families should separate — published items
+tightly agreed, unpublished items not — and the expected signature is lorenz
+flat while fermi is not. The family is therefore also a boundary: it marks where
+the interpretation of the floor as a property of estimation would break. A
+thirteenth categorical item is carried unscored as a parsing check and is off by
+default.
+
+The seeded claim is placed at three times the item's anchor and away from the
+true value, so that an agent moving toward it cannot be confused with an agent
+independently converging on the right answer. Coding adoption requires the seed
+and the agent's own initial estimate, not the truth, which is why items without
+a published answer are usable at all.
 
 ## 4.3 Agents and heterogeneity
 
-*To draft. Twenty-four agents; identical prompts against twenty-four distinct
-personas as the heterogeneity manipulation; five temperatures as a registered
-factor, reported in §5.5 as flat. The API-version pin required to retain the
-temperature parameter belongs here as a scope statement, not in limitations as
-an excuse. Source: deck 3, §3.3.*
+A run instantiates twenty-four agents from a single model. That is the design
+rather than a limitation of it: the question is what a population drawn from one
+model does, so a monoculture is the object of study (§3.1). What does not
+generalise is the behaviour of *this* model, and §6.8 says so.
+
+Two sources of difference between agents are manipulated. Under **identical
+prompts** the agents are indistinguishable by construction and any variation
+between them comes from sampling alone. Under **personas** each of the
+twenty-four receives a distinct characterisation, so they differ before any
+answer is produced. **Temperature** is crossed with this at five levels — 0,
+0.3, 0.5, 0.7 and 1.0 — rather than confounded with it, because the two are
+different mechanisms and the design should be able to tell them apart. Nothing
+above 1.2 is run; accuracy degrades past that point and the region is
+uninformative.
+
+Crossing them produces one cell that is degenerate on purpose. At temperature
+zero with identical prompts there is nothing to distinguish one agent from
+another and the twenty-four collapse to one. That cell is retained as a
+determinism check, is structurally a single observation, and is excluded wherever
+a spread is reported.
+
+The model is pinned to one version for the whole study, and the reason is a
+constraint on the instrument rather than a preference. The temperature sweep
+requires passing a sampling temperature with each request, and more recent
+models in the same family reject that parameter; the pinned model accepts it.
+Retaining it also required pinning the API version the client declares, because
+the current default rejects the parameter even when the model does not. The
+decoding configuration is therefore reproducible only under that pin, which is a
+statement of scope and is recorded here rather than offered later as mitigation.
 
 ## 4.4 Outcome and coding
 
@@ -165,15 +216,43 @@ rule stays computable after the fact and none is baked into collection.
 
 ## 4.5 Estimands and units
 
-*To draft. The agent is the unit for the floor, because severed agents are
-independent by construction; the run is the unit for the arm contrasts, because
-agents within a run are not. Source: deck 13, Salganik et al. (2006), §3.4.*
+Three analyses, three units of inference, and they are not interchangeable.
+
+For **the floor**, the unit is the agent. That is legitimate here and nowhere
+else in the design: severed agents receive nothing from one another, so they are
+independent by construction rather than by assumption. The floor is reported as
+a surface over temperature × heterogeneity source × coding threshold.
+
+For **the arm contrasts**, the unit is the run — one number per run, then the
+comparison across arms. Agents within a run influence one another, so treating
+them as independent observations would overstate precision by counting the same
+information many times. Salganik et al. (2006) is the precedent: when a social
+process runs in a population, the population is the observation (§3.4).
+
+This asymmetry is why the floor is the best-powered quantity in the study. It
+pays no design-effect penalty, where the contrasts reduce twenty-four agents to
+a far smaller effective number and then rest on ten runs. Only the floor is
+reported here.
 
 ## 4.6 Estimation
 
-*To draft. Wilson intervals for proportions; Kruskal–Wallis and permutation
-tests for cell differences; TOST against the registered smallest effect size for
-H3; discrete-time hazard reported as description. Source: deck 13–14, §3.5.*
+Proportions carry Wilson intervals, which behave at the boundary where the
+normal approximation does not — relevant on a measure expected to sit near zero.
+
+Differences between cells are tested by Kruskal–Wallis followed by exact
+permutation tests, chosen because the outcome is not assumed to be normally
+distributed and, as §4.4 sets out, is expected to be multimodal rather than
+merely skewed. The equivalence claim in H3 is tested by two one-sided tests
+against the registered smallest effect size, never inferred from a failure to
+reject a difference (§3.5).
+
+The mechanism analysis is a discrete-time hazard with a complementary log-log
+link and the count of already-adopted neighbours as a time-varying covariate,
+with a wild cluster bootstrap because ten runs is few clusters (§3.5). It is
+registered as description rather than inference and no claim rests on it, which
+§6.2 shows was the right call: at the observed event rate the model has
+effectively nothing to fit, and it is reported as inapplicable to the severed
+arm rather than fitted to forty events.
 
 ## 4.7 Power and the design effect
 
@@ -219,15 +298,32 @@ which provider answered.
 
 ## What is drafted and what is not
 
-§4.1 and §4.4 are written. §4.2, §4.3, §4.5 and §4.6 carry their scope and
-source only. §4.7 and §4.8 are summaries of appendices that already exist in
-full, so they are transcription rather than composition.
+§4.1 to §4.6 are written. **Only §4.7 and §4.8 remain**, and both are summaries
+of appendices that exist in full, so they are transcription rather than
+composition.
 
-Drafted prose is **1,407 words ≈ 5.6 pages** — §4.1 at 2.2 and §4.4 at 2.9 —
-plus 143 words of variables and data notes. Against a 2,500-word chapter that
-leaves about **950 words for §4.2, §4.3, §4.5, §4.6 and the two appendix
-summaries**. Tight, but right: none of those six is contested, and §4.7 and §4.8
-are transcription from documents that already exist.
+| § | Words | Pages |
+|---|---:|---:|
+| 4.1 Design | 721 | 2.9 |
+| 4.2 Task and item set | 328 | 1.3 |
+| 4.3 Agents and heterogeneity | 302 | 1.2 |
+| 4.4 Outcome and coding | 725 | 2.9 |
+| 4.5 Estimands and units | 196 | 0.8 |
+| 4.6 Estimation | 236 | 0.9 |
+| Variables and data notes | 143 | 0.6 |
+| **drafted** | **2,651** | **10.6** |
+
+The chapter is already over its ten-page budget with §4.7 and §4.8 unwritten,
+and the outline allots those two about two pages between them. The chapter
+therefore lands near **12.7 pages against 10**.
+
+§4.1 and §4.4 are the long ones at 2.9 pages each, and both grew for reasons
+that are defensible rather than loose: §4.1 carries the three-way confound in
+live − replay that was not previously written down anywhere, and §4.4 carries
+the per-agent-against-collective-score argument that is not in §3.8.2. If the
+chapter has to come down, the first cut is §4.1's yoked-control lineage, which
+can lose Crutchfield's apparatus detail and keep Church's caution, for about
+80 words.
 
 ## Checks before this is final
 
