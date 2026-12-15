@@ -67,12 +67,16 @@ model, one task family, 24 agents. Source: deck 16.*
 
 ## Budget
 
-§7.1 is 290 words ≈ 1.2 pages, against a 500-word chapter. That is a large share
-for one point, and it is deliberate: §7.1 is the only place the thesis argues
-that its null has value to someone else's model, and the spec asks first for
-findings against existing knowledge. §7.2 and §7.3 have ~210 words between them
-and both are short by nature — §7.2 points at §3.1 and §6.8 rather than
-restating them, and §7.3 is a list.
+§7.1 is 242 words ≈ 1.0 page, §7.3 is 151 and effectively drafted, §7.2 is 46
+and is scope only. That is 439 of a 500-word chapter with one section still to
+write, so §7.2 has about 60 words — too few. Either it borrows from §7.3, which
+is a list and compresses well, or the chapter runs slightly over, which is the
+better option given §3 is already 1.3 pages over and the total still lands near
+budget.
+
+§7.1 taking a fifth of the chapter is deliberate: it is the only place the
+thesis argues that its null has value to someone else's model, and the spec asks
+first for findings against existing knowledge.
 
 If the chapter has to come down, cut the third paragraph of §7.1 to a single
 sentence. It is a qualification, not an argument, and §6.8 carries the same point.
