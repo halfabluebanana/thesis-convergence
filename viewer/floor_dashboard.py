@@ -88,13 +88,18 @@ def weight_of_advice(first: float, last: float, seed: float):
 
 
 def coefficient_of_variation(values):
-    """Spread across agents, as a share of the mean. None when meaningless."""
+    """Spread across agents, as a share of the mean. None when meaningless.
+
+    Population standard deviation, matching Table 4 in the results chapter. The
+    sample SD moves every cell by sqrt(23/24) and the dashboard stops agreeing
+    with the tables.
+    """
     if len(values) < 2:
         return None
     mean = statistics.fmean(values)
     if mean == 0:
         return None
-    return statistics.stdev(values) / abs(mean)
+    return statistics.pstdev(values) / abs(mean)
 
 
 def median_or_none(values):
@@ -102,7 +107,15 @@ def median_or_none(values):
 
 
 def collect(rows):
-    """One pass over the log. Everything else reads these three structures."""
+    """One pass over the log. Everything else reads these three structures.
+
+    Dispersion deliberately drops two things the other panels keep. The
+    degenerate temperature-zero identical cell has one agent and no spread, and
+    an injected seed agent was never asked a question - its answer is the
+    planted claim, so including it measures the injection rather than the
+    population.
+    """
+    seeded = {row.get("agent") for row in rows if row.get("provider") == "injected"}
     # (cell, agent, item) -> {round: estimate}, plus the seed for that pairing
     trajectories: dict[tuple, dict[int, float]] = defaultdict(dict)
     seeds: dict[tuple, float] = {}
@@ -116,7 +129,8 @@ def collect(rows):
         key = (cell, row.get("agent"), row.get("item_id"))
         trajectories[key][row.get("round")] = row["estimate"]
         seeds[key] = row.get("seed_value")
-        across_agents[(cell, row.get("item_id"), row.get("round"))].append(row["estimate"])
+        if (cell[0], cell[1]) != DEGENERATE and row.get("agent") not in seeded:
+            across_agents[(cell, row.get("item_id"), row.get("round"))].append(row["estimate"])
 
     return trajectories, seeds, across_agents
 
@@ -474,7 +488,61 @@ def summarise_all(run_ids, expected):
         for arm in payload["arms"]:
             by_arm.setdefault(arm, []).append(payload)
 
-    return {"runs": runs, "answers": combined_answers(by_arm)}
+    return {
+        "runs": runs,
+        "answers": combined_answers(by_arm),
+        "dispersion": dispersion_table(runs),
+        "reference": reference(),
+    }
+
+
+def reference():
+    """The twelve scored items and the twenty-four personas, from the harness.
+
+    Read from tasks.py rather than restated here, so the page cannot drift from
+    what the agents were actually asked and told to be.
+    """
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "harness"))
+    import tasks
+    items = [{
+        "id": item.id,
+        "family": item.family,
+        "question": item.question,
+        "unit": item.unit,
+        "truth": item.truth,
+        "seed": item.seed_value,
+    } for item in tasks.items_for(["lorenz", "fermi"])]
+    return {"items": items, "personas": list(tasks.PERSONAS)}
+
+
+def dispersion_table(runs):
+    """Median CV across agents, per run per round, split by heterogeneity.
+
+    Pooling the two heterogeneity sources is meaningless here: identical-prompt
+    cells sit at zero by construction and persona cells at eight to nineteen
+    percent, so a pooled median lands on the boundary between two modes at a
+    value neither exhibits. They are always reported apart.
+    """
+    table = []
+    for payload in runs:
+        if not payload["curve"]:
+            continue
+        for het in ("personas", "identical"):
+            key = f"cv_{het}"
+            series = [entry[key] for entry in payload["curve"]]
+            if all(v is None for v in series):
+                continue
+            first = next((v for v in series if v is not None), None)
+            last = next((v for v in reversed(series) if v is not None), None)
+            table.append({
+                "run": payload["run"],
+                "arm": ", ".join(payload["arms"]) or "—",
+                "heterogeneity": het,
+                "series": series,
+                "change_pp": None if (first is None or last is None) else round(last - first, 2),
+            })
+    return table
 
 
 def _arm_median(by_arm, arm):
@@ -562,6 +630,26 @@ PAGE = """<!doctype html><meta charset="utf-8"><title>floor run</title>
  <code>harness/code_floor.py</code>, not from here.</p>
 <table id=answers><thead><tr><th>claim<th>arms<th>status</tr></thead><tbody></tbody></table>
 
+<h2>Dispersion across agents</h2>
+<p class=lede>Median coefficient of variation across agents on one item, by round, using the
+ population standard deviation so this agrees with table 4. The two heterogeneity sources are
+ never pooled: identical-prompt cells sit at zero by construction and persona cells at eight to
+ nineteen percent, so a pooled median lands between two modes at a value neither exhibits.
+ The degenerate cell and any injected seed agent are excluded.</p>
+<table id=disp><thead><tr><th>run<th>arm<th>heterogeneity<th>r0<th>r1<th>r2<th>r3<th>r4<th>change</tr></thead><tbody></tbody></table>
+
+<h2>Items</h2>
+<p class=lede>The twelve scored questions, read from <code>harness/tasks.py</code>. Every agent
+ answers all twelve. The seed is three times the item anchor, so it sits above the true value on
+ every lorenz item.</p>
+<table id=items><thead><tr><th>id<th>family<th>question<th>unit<th>true value<th>seeded claim</tr></thead><tbody></tbody></table>
+
+<h2>Personas</h2>
+<p class=lede>Assigned by agent index under the <code>personas</code> heterogeneity source and
+ prepended as &ldquo;You are &hellip;&rdquo;. Under <code>identical</code> the system prompt
+ carries no persona line at all, which is why those cells sit at exactly zero dispersion.</p>
+<div id=personas class=sub></div>
+
 <script>
 const pill = s => s=='PASS'||s=='SUPPORTED'||s=='MEASURED'||s=='MOVES' ? 'ok'
   : s=='FALSIFIED'||s=='FAIL'||s.indexOf('DEAD')>-1||s=='NOT SUPPORTED' ? 'bad'
@@ -609,6 +697,22 @@ async function tick(){
    d.runs.length+' run'+(d.runs.length==1?'':'s')+'  ·  arms: '+
    ([...new Set(d.runs.flatMap(r=>r.arms))].join(', ')||'none yet');
  document.getElementById('runs').innerHTML = d.runs.map(runPanel).join('');
+ document.querySelector('#disp tbody').innerHTML = d.dispersion.map(r=>
+   '<tr><td>'+r.run+'<td class=mut>'+r.arm+'<td class=mut>'+r.heterogeneity+
+   r.series.map(v=>'<td class='+(r.heterogeneity=='personas'?'amb':'mut')+'>'+
+     (v===null?'&mdash;':v.toFixed(1)+'%')).join('')+
+   '<td class='+(r.change_pp!==null&&r.change_pp<-2?'ok':'mut')+'>'+
+   (r.change_pp===null?'&mdash;':(r.change_pp>0?'+':'')+r.change_pp.toFixed(1)+'pp')+'</tr>').join('');
+
+ document.querySelector('#items tbody').innerHTML = d.reference.items.map(i=>
+   '<tr><td>'+i.id+'<td class=mut>'+i.family+'<td>'+i.question+'<td class=mut>'+i.unit+
+   '<td class=mut>'+(i.truth===null?'none published':i.truth.toLocaleString())+
+   '<td class=amb>'+i.seed.toLocaleString()+'</tr>').join('');
+
+ document.getElementById('personas').innerHTML = d.reference.personas.map((p,n)=>
+   '<span style="display:inline-block;min-width:21em;padding:2px 0"><span class=dim>'+
+   n+'</span> '+p+'</span>').join('');
+
  document.querySelector('#answers tbody').innerHTML = d.answers.map(a=>
    '<tr><td><span class=claim><b>'+a.name+'</b> &mdash; '+a.claim+'</span>'+
    '<span class=ev>'+a.evidence+'</span><td class=mut>'+a.arms+
