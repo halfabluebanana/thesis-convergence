@@ -151,6 +151,67 @@ print("    exactly zero in these arms, so the median and its interval are")
 print("    statements about a point mass, not about a typical agent.")
 
 print("\n" + "=" * 78)
+print("3b. THE SAME CONTRASTS AT THE REGISTERED UNIT OF INFERENCE.")
+print("    §3.7.2: 'the arm contrasts rest on ten runs per arm rather than on")
+print("    240 agent observations', because in the live arm the within-run")
+print("    correlation is the phenomenon rather than a nuisance. Table 3 above")
+print("    resamples agent-items and is therefore anticonservative for H2 and")
+print("    H3 — it is correct only for the floor, which is agent-level.")
+print()
+print("    Ten runs per arm were registered. One was run. The closest available")
+print("    approximation is the nine non-degenerate temperature x heterogeneity")
+print("    cells, paired across arms: 24 agents each, independent of one")
+print("    another, present in all three arms. They are a grid and not")
+print("    replicates — they differ by condition — so this is a substitute for")
+print("    the registered unit, not the registered unit.")
+print("=" * 78)
+
+from scipy import stats as _stats
+
+
+def cell_means(arm):
+    frame = data[arm]
+    frame = frame[frame.woa.notna()]
+    return frame.groupby(["temperature", "heterogeneity"]).woa.mean().to_dict()
+
+
+CELLS = sorted(set(cell_means("severed")) & set(cell_means("live")))
+rows = []
+for high, low, label in pairs:
+    a, b = cell_means(high), cell_means(low)
+    diff = np.array([a[c] - b[c] for c in CELLS])
+    n = len(diff)
+    se = diff.std(ddof=1) / np.sqrt(n)
+    crit = _stats.t.ppf(0.95, n - 1)
+    lo, hi = diff.mean() - crit * se, diff.mean() + crit * se
+    rows.append({
+        "contrast": label, "cells": n, "mean": f"{diff.mean():+.4f}",
+        "between-cell SD": f"{diff.std(ddof=1):.4f}",
+        "90% CI": f"[{lo:+.4f}, {hi:+.4f}]",
+        "within ±0.10": "yes" if -SESOI < lo and hi < SESOI else "NO",
+        "cells positive": f"{int((diff > 0).sum())}/{n}",
+    })
+print(pd.DataFrame(rows).set_index("contrast").to_string())
+
+a, b = cell_means("live"), cell_means("replay")
+diff = np.array([a[c] - b[c] for c in CELLS])
+n = len(diff)
+mde = ((_stats.t.ppf(0.975, n - 1) + _stats.t.ppf(0.80, n - 1))
+       * diff.std(ddof=1) / np.sqrt(n))
+print(f"""
+    Minimum detectable effect for a paired contrast at {n} cells, 80% power,
+    alpha = .05 two-sided: {mde:.4f} of WOA, against a registered SESOI of
+    {SESOI:.2f}. The study is underpowered at its own bound.
+
+    Both facts are reported together, per Chapter 2: H3's equivalence holds at
+    this unit, and the design could not have detected a difference of the size
+    the equivalence bound is set at. The bound is not moved to fit the interval.
+
+    Note what does NOT change: every median is 0.0000 at the cell level too, in
+    all three arms and all {n} cells, so the medians carry no between-cell
+    variance at all and only the means are informative here.""")
+
+print("\n" + "=" * 78)
 print("4.  How far the planted claim travelled, live arm.")
 print("    Ring distance on the degree-8 lattice from the seeded agent: ring 1")
 print("    read the claim from the agent holding it, ring 2 and beyond could")
