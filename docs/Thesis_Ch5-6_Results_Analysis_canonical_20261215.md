@@ -80,14 +80,45 @@ of agent-items. A 90% interval is what two one-sided tests at α = .05 read.
 interval.** The interval is degenerate because the median is a point mass: with
 66–99% of agent-items at exactly zero, every bootstrap resample returns zero.
 
-**H3's equivalence test is satisfied.** The 90% interval for live − replay lies
-inside ±0.10 of WOA on the median, [+0.0000, +0.0000], and on the mean,
-[−0.0340, +0.0513]. Equivalence is established on the registered bound.
-
 **H2 cannot be evaluated as written.** It asks what share of live − severed is
 accounted for by replay − severed, and on the median both terms are zero, so the
 share is 0/0. On the mean the share is 30%, but both terms sit inside intervals
 that include zero, so the quantity is not estimated with useful precision.
+
+### 5.3.1 The same contrasts at the registered unit of inference
+
+Table 3 resamples agent-items. **That is the wrong unit for the arm contrasts**,
+and the pre-registration says so in advance: §3.7.2 fixes the arm contrasts on
+"ten runs per arm rather than on 240 agent observations", because in the live
+arm the within-run correlation is the phenomenon rather than a nuisance to be
+corrected away. Table 3 is correct for the floor, which is agent-level by
+construction, and anticonservative for H2 and H3.
+
+**Ten runs per arm were registered. One was run** (Appendix B, deviation 9). The
+closest available substitute is the nine non-degenerate temperature ×
+heterogeneity cells, each 24 agents, present in all three arms and paired across
+them. They are a grid rather than replicates — they differ by condition — so
+this approximates the registered unit without being it.
+
+**Table 3a — Arm contrasts on cell means, nine paired cells.**
+
+| Contrast | Mean | Between-cell SD | 90% CI | Within ±0.10 | Cells positive |
+|---|---:|---:|---|---|---:|
+| **H2**: replay − severed | +0.0036 | 0.0730 | [−0.0416, +0.0489] | yes | 4/9 |
+| live − severed | +0.0121 | 0.1202 | [−0.0624, +0.0866] | yes | 7/9 |
+| **H3**: live − replay | +0.0085 | 0.1099 | [−0.0596, +0.0766] | yes | 7/9 |
+
+Every median is 0.0000 at the cell level too, in all three arms and all nine
+cells, so the medians carry no between-cell variance whatever and only the means
+are informative here.
+
+**H3's equivalence test is satisfied at this unit**, with the interval
+[−0.0596, +0.0766] inside ±0.10, and the intervals are three to four times wider
+than the agent-item bootstrap implied. **The design is also underpowered at its
+own bound**: the minimum detectable effect for a paired contrast at nine cells,
+80% power, α = .05 two-sided, is **0.117 of WOA against a registered SESOI of
+0.10.** Both facts are reported together, as Chapter 2 requires. The bound is not
+moved to fit the interval.
 
 ## 5.4 Robustness: the threshold surface
 
@@ -359,12 +390,21 @@ point mass, not a failure to collect the data. It is reported as not evaluated
 rather than as rejected, and §7.2 records the re-specification it needs.
 
 **H3's equivalence claim is satisfied**, and carries much less information than
-it appears to. Live − replay lies inside ±10 points of WOA. But both arms sit at
-a median of exactly zero, so the equivalence is between two point masses, and
-would have been satisfied by any pair of arms in which nothing happened. The
-registered test is passed; the question it was written to answer — whether being
-able to reply adds anything over being read to — is addressed on dispersion in
-§6.5 and on mechanism in §6.6, not here.
+it appears to, for three separate reasons.
+
+Both arms sit at a median of exactly zero, so the equivalence is between two
+point masses and would have been satisfied by any pair of arms in which nothing
+happened. At the registered unit of inference the interval is [−0.0596, +0.0766]
+rather than the [−0.0340, +0.0513] an agent-item bootstrap suggests (§5.3.1).
+And the design is underpowered at its own bound: the minimum detectable effect
+is 0.117 of WOA against a SESOI of 0.10, so a difference of exactly the size the
+bound is set at would more likely than not have been missed.
+
+Chapter 2 anticipated this case and fixed the response in advance — report the
+observed interval, do not move the bound. The registered test is passed; the
+question it was written to answer, whether being able to reply adds anything
+over being read to, is addressed on dispersion in §6.5 and on mechanism in §6.6,
+not here.
 
 ## 6.5 The dispersion collapse does not clear the averaging null
 

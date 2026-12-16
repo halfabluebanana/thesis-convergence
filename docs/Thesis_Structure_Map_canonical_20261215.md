@@ -20,7 +20,7 @@ and include the review appendices, which are not part of the chapters.*
 | 7 | Discussion | 2 pp | 1,079 | §7.1 only |
 | 8 | Conclusion | 1 pp | — | **Does not exist** |
 | A | Power and the design effect | — | 2,018 | Drafted |
-| B | Pre-registration and deviations | — | 1,611 | **Created 15 Dec** |
+| B | Pre-registration and deviations | — | 2,000 | **Created 15 Dec** |
 
 **Chapter 1 — `Thesis_Ch1_OpenQuestions_canonical_20261211.md`.** Not a chapter.
 It is a list sorting the field's open questions into three groups: *directly
@@ -71,7 +71,7 @@ a measured value where the literature carries an assumption. §7.2 (what the
 control buys and what it does not) and §7.3 (future directions) are stubs.
 
 **Appendix B — `Thesis_AppendixB_Deviations_canonical_20261215.md`.** What was
-registered on 5 December, then eight deviations in date order, each marked for
+registered on 5 December, then nine deviations in date order, each marked for
 whether data existed when it was made. Then two readings taken on 15 December
 and withdrawn the same day.
 

@@ -151,6 +151,46 @@ published truths.
 
 **How it is reported.** Exploratory, with the date. No entry in Chapter 2.
 
+### 9. One run per arm instead of ten — the confirmatory stage was not run
+
+**The largest deviation in this log. Reported in §5.3.1 and §6.4.**
+
+The registration fixes **"Replicates: ten runs per arm, run as the unit of
+inference for the arm contrasts"**, with ten as a minimum rather than a target:
+§3.7.3a sets the confirmatory number by a rule, the smallest N not fewer than
+ten whose minimum detectable effect for the arm contrasts falls at or below ten
+points of WOA, computed from the between-run standard deviation measured in the
+pilot.
+
+**What ran is one sweep per arm.** Each sweep covers the full temperature ×
+heterogeneity grid, so there are nine non-degenerate cells of 24 agents in each
+arm — but those cells differ by condition and are a grid, not replicates of one
+condition. There is one realisation of each arm.
+
+**Consequences, all of which are reported rather than worked around.**
+
+- The confirmatory stage of the study was never run. What exists is the pilot.
+- §3.7.3a's rule cannot be evaluated: with one run per arm the between-run
+  standard deviation it is keyed to does not exist.
+- The arm contrasts are reported at the cell level, nine paired cells, as the
+  closest available substitute for the registered unit (§5.3.1). Agent-item
+  intervals are also reported, marked as anticonservative for H2 and H3, and are
+  correct only for the agent-level floor.
+- **The study is underpowered at its own bound.** The minimum detectable effect
+  for a paired contrast at nine cells is 0.117 of WOA against a SESOI of 0.10.
+  Chapter 2 fixed the response to this case in advance: report the observed
+  interval, do not move the bound.
+
+**Why.** Budget. §3.7.4 costs ten runs per arm at five rounds at 43,200 calls
+per arm; the four runs that exist total 45,648 rows across all arms, at $43.08.
+The registered replication is roughly a ten-fold increase on what was spent.
+
+**What this does not affect.** The floor is an agent-level quantity by
+construction and is not subject to this (§3.7.2); the dispersion and mechanism
+results in §6.5–§6.7 are computed per cell and reported per cell, and the
+averaging null is yoked cell by cell to the same data, so none of them rests on
+treating one run as ten.
+
 ## B.3 Two readings withdrawn after being recorded
 
 Both were taken on 15 December and corrected the same day, before either reached
