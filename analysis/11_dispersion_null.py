@@ -116,12 +116,22 @@ def cv(values):
 
 
 # ------------------------------------------------------------- the observed
-def observed_cv(rows, run_id):
-    """(temperature, item) -> array of CV by round, persona cells only."""
+def observed_cv(rows, run_id, family=None):
+    """(temperature, item) -> array of CV by round, persona cells only.
+
+    family splits lorenz from fermi. §5.5 reports the two separately and never
+    pools them: they sit either side of a gap, so a pooled median lands between
+    two modes at a value neither family exhibits. The probe is the cautionary
+    case — pooled it reads 11.6% to 11.7%, apparently immovable, while both
+    families underneath it fall.
+    """
     pos, seeds = positions(rows), seeded_agents(rows)
+    families = {row["item_id"]: row["family"] for row in rows}
     table = {}
     for (temperature, het, item, rnd), said in pos.items():
         if het != "personas" or (temperature, het) == DEGENERATE:
+            continue
+        if family is not None and families.get(item) != family:
             continue
         values = [v for agent, v in said.items() if agent not in seeds]
         table.setdefault((temperature, item), np.full(ROUNDS, np.nan))[rnd] = cv(values)
@@ -518,22 +528,31 @@ print("    rate, and they skip the middle column that averaging has to pass")
 print("    through. The severed arm, shown nothing, does it never.")
 
 # ----------------------------------------------------------------- figure 14
-fig, axes = plt.subplots(1, 3, figsize=(13, 3.9))
+fig, axes = plt.subplots(2, 2, figsize=(11, 7.6))
+axes = axes.ravel()
 rounds = np.arange(ROUNDS)
 
-axA = axes[0]
-for arm in ("severed", "replay", "live", "probe"):
-    med = median_by_round(observed[arm])
-    axA.plot(rounds, 100 * med, color=ARM_C[arm], marker="o", ms=5, label=arm,
-             markeredgecolor=style.SURFACE, markeredgewidth=1.5)
-axA.set_xticks(rounds)
-axA.set_xlabel("round")
-axA.set_ylabel("median CV across agents (%)")
-axA.set_title("A.  Observed, the four arms")
-axA.legend(loc="upper right")
-axA.grid(axis="y", alpha=0.6)
+by_family = {fam: {arm: observed_cv(load(run), run, fam)
+                   for arm, run in RUNS.items()}
+             for fam in ("lorenz", "fermi")}
 
-axB = axes[1]
+for panel, (fam, letter, note) in enumerate([
+        ("lorenz", "A", "published answers"),
+        ("fermi", "B", "no published answer")]):
+    ax = axes[panel]
+    for arm in ("severed", "replay", "live", "probe"):
+        med = median_by_round(by_family[fam][arm])
+        ax.plot(rounds, 100 * med, color=ARM_C[arm], marker="o", ms=5, label=arm,
+                markeredgecolor=style.SURFACE, markeredgewidth=1.5)
+    ax.set_xticks(rounds)
+    ax.set_ylim(0, 18)
+    ax.set_xlabel("round")
+    ax.set_ylabel("median CV across agents (%)")
+    ax.set_title(f"{letter}.  The six {fam} items — {note}")
+    ax.legend(loc="upper right")
+    ax.grid(axis="y", alpha=0.6)
+
+axB = axes[2]
 # The live null is shown seed-free. With the planted 552 in the feed the null
 # rises in round 1 and the observed result looks better than it is.
 null_shown = {"replay": nulls["replay"], "live": live_noseed}
@@ -550,13 +569,13 @@ axB.annotate("the null gets there too,\na round or two later",
 axB.set_xticks(rounds)
 axB.set_xlabel("round")
 axB.set_ylabel("median CV across agents (%)")
-axB.set_title("B.  Against total deference (w = 1)")
+axB.set_title("C.  Against total deference (w = 1)")
 axB.legend(loc="upper right")
 axB.grid(axis="y", alpha=0.6)
 
 # C. the mechanism — what the dissenting minority does, which is where the
 # observed arms and the null genuinely differ.
-axC = axes[2]
+axC = axes[3]
 fates = pd.DataFrame(rows).set_index("arm")
 order = ["severed", "replay", "live", "replay — null (w=1)", "live — null (w=1)"]
 order = [o for o in order if o in fates.index]
@@ -571,13 +590,13 @@ for col, colour in zip(cols, colours):
             label=col if col != cols[0] else "landed exactly on it")
     bottom += heights
 axC.set_ylabel("dissenting agents at round 0 (%)")
-axC.set_title("C.  What the minority does")
+axC.set_title("D.  What the minority does")
 axC.legend(loc="lower left", fontsize=7)
 axC.grid(axis="y", alpha=0.6)
 axC.tick_params(axis="x", labelsize=7)
 
 fig.suptitle("The averaging null in dispersion units — observed against plain "
-             "averaging over the same wiring", y=1.04, fontsize=11.5,
+             "averaging over the same wiring", y=1.00, fontsize=11.5,
              color=style.INK)
 fig.tight_layout()
 out = ROOT / "figures" / "fig14_dispersion_null.png"
