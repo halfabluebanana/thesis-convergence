@@ -96,7 +96,7 @@ def build_round_requests(args, round_index, previous, done):
             degenerate = (
                 temperature == 0.0
                 and heterogeneity == tasks.IDENTICAL
-                and args.arm in ("severed", "probe")
+                and args.arm != "live"
             )
             agent_count = 1 if (degenerate and not args.keep_degenerate) else args.agents
 

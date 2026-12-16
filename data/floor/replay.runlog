@@ -8,3 +8,198 @@ round 0: 2604 calls
     in_progress · 0 done, 2604 in flight
     in_progress · 0 done, 2604 in flight
     in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+  2604 parsed, 0 unparsed · 2604 calls · 287,451 in / 118,150 out · $2.20 (batch rate)
+round 1: 2604 calls
+    batch msgbatch_01KPjwjACrZzuU1Xde8K9yhn submitted (2604 requests)
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+  2604 parsed, 0 unparsed · 5208 calls · 771,699 in / 229,691 out · $4.80 (batch rate)
+round 2: 2604 calls
+    batch msgbatch_01XBYxB2dpccXy3RAksjTsDY submitted (2604 requests)
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+  2604 parsed, 0 unparsed · 7812 calls · 1,255,905 in / 340,157 out · $7.39 (batch rate)
+round 3: 2604 calls
+    batch msgbatch_017GY55cnr9owYteNrn4cRnk submitted (2604 requests)
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+  2604 parsed, 0 unparsed · 10416 calls · 1,740,152 in / 450,908 out · $9.99 (batch rate)
+round 4: 2604 calls
+    batch msgbatch_017UpzeShmVy8GLK4fqesXnS submitted (2604 requests)
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore2/_exceptions.py", line 13, in map_exceptions
+    yield
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore2/_backends/sync.py", line 127, in read
+    return self._sock.recv(max_bytes)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/ssl.py", line 1285, in recv
+    return self.read(buflen)
+           ~~~~~~~~~^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/ssl.py", line 1140, in read
+    return self._sslobj.read(len)
+           ~~~~~~~~~~~~~~~~~^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx2/_transports/default.py", line 98, in map_httpcore_exceptions
+    yield
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx2/_transports/default.py", line 124, in __iter__
+    yield from self._httpcore_stream
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore2/_sync/connection_pool.py", line 426, in __iter__
+    for chunk in iterator:
+                 ^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore2/_sync/http11.py", line 320, in __iter__
+    raise exc
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore2/_sync/http11.py", line 312, in __iter__
+    for chunk in iterator:
+                 ^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore2/_sync/http11.py", line 188, in _receive_response_body
+    event = self._receive_event(timeout=timeout)
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore2/_sync/http11.py", line 200, in _receive_event
+    data = self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore2/_backends/sync.py", line 125, in read
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore2/_exceptions.py", line 17, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ReadError: [Errno 54] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.13/site-packages/anthropic/_streaming.py", line 495, in _reading
+    yield
+  File "/opt/anaconda3/lib/python3.13/site-packages/anthropic/_streaming.py", line 515, in __iter__
+    yield from cast(httpx2.SyncByteStream, self._body)
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx2/_client.py", line 143, in __iter__
+    yield from self._stream
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx2/_transports/default.py", line 123, in __iter__
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx2/_transports/default.py", line 115, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ReadError: [Errno 54] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/adelinesetiawan/Documents/Columbia Classes/003_Columbia Fall 2026/Masters Thesis/current/thesis-convergence/harness/floor_run.py", line 333, in <module>
+    "family": item.family, "round": 0, "previous": None,
+    
+  File "/Users/adelinesetiawan/Documents/Columbia Classes/003_Columbia Fall 2026/Masters Thesis/current/thesis-convergence/harness/floor_run.py", line 306, in main
+  File "/Users/adelinesetiawan/Documents/Columbia Classes/003_Columbia Fall 2026/Masters Thesis/current/thesis-convergence/harness/provider.py", line 389, in run
+    return self._run_batch(requests, cap_usd)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/adelinesetiawan/Documents/Columbia Classes/003_Columbia Fall 2026/Masters Thesis/current/thesis-convergence/harness/provider.py", line 368, in _run_batch
+    for result in self.client.messages.batches.results(batch.id):
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/anthropic/_decoders/jsonl.py", line 73, in __iter__
+    for item in self._iterator:
+                ^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/anthropic/_decoders/jsonl.py", line 52, in __decode__
+    for chunk in self._raw_iterator:
+                 ^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/anthropic/_streaming.py", line 539, in iter_response_bytes
+    chunk = next(chunks, None)
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx2/_models.py", line 893, in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx2/_models.py", line 948, in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/anthropic/_streaming.py", line 514, in __iter__
+    with self._reading():
+         ~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/anthropic/_streaming.py", line 501, in _reading
+    raise self._make_error(err) from err
+anthropic.APIConnectionError: Connection to api.anthropic.com failed: [Errno 54] Connection reset by peer
+items: 6 fermi, 6 lorenz
+replay yoked to floor-pilot.jsonl: 600 cell-item-rounds, ring lattice degree 8
+resuming replay.jsonl: 10416 rows already present
+round 0: 276 calls
+    batch msgbatch_01HpLpzPn2S4pizBhWiKkgRm submitted (276 requests)
+    in_progress · 0 done, 276 in flight
+    in_progress · 0 done, 276 in flight
+items: 6 fermi, 6 lorenz
+replay yoked to floor-pilot.jsonl: 600 cell-item-rounds, ring lattice degree 8
+resuming replay.jsonl: 10416 rows already present
+round 0: nothing to do
+round 1: nothing to do
+round 2: nothing to do
+round 3: nothing to do
+round 4: 2604 calls
+    batch msgbatch_01C6V9SZQDX4ReH7xUVDCgX1 submitted (2604 requests)
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+    in_progress · 0 done, 2604 in flight
+  2604 parsed, 0 unparsed · 2604 calls · 484,233 in / 110,748 out · $2.59 (batch rate)
+
+wrote /Users/adelinesetiawan/Documents/Columbia Classes/003_Columbia Fall 2026/Masters Thesis/current/thesis-convergence/data/floor/replay.jsonl
+2604 calls · 484,233 in / 110,748 out · $2.59 (batch rate)
+Next: python code_floor.py --run-id replay

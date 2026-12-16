@@ -5,3 +5,73 @@ round 0: 2760 calls
     batch msgbatch_01CXzbV6nqUE8AF73aKeQZbJ submitted (2760 requests)
     in_progress · 0 done, 2760 in flight
     in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight
+    in_progress · 0 done, 2760 in flight
+  2760 parsed, 0 unparsed · 2760 calls · 303,390 in / 125,258 out · $2.32 (batch rate)
+round 1: 2880 calls
+    batch msgbatch_01UJLkHBRGPMiUVVwt62sdiB submitted (2880 requests)
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+  2880 parsed, 0 unparsed · 5640 calls · 838,320 in / 249,712 out · $5.22 (batch rate)
+round 2: 2880 calls
+    batch msgbatch_011qMNK3nACX9hZ6xibSgJip submitted (2880 requests)
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+  2880 parsed, 0 unparsed · 8520 calls · 1,371,261 in / 371,066 out · $8.07 (batch rate)
+round 3: 2880 calls
+    batch msgbatch_013tVJHKYrmTsL6YUZLShRqe submitted (2880 requests)
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+  2880 parsed, 0 unparsed · 11400 calls · 1,904,238 in / 491,831 out · $10.91 (batch rate)
+round 4: 2880 calls
+    batch msgbatch_01Ug4oXtuCwexDkDKTnK9SAM submitted (2880 requests)
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+    in_progress · 0 done, 2880 in flight
+  2880 parsed, 0 unparsed · 14280 calls · 2,437,908 in / 612,435 out · $13.75 (batch rate)
+
+wrote /Users/adelinesetiawan/Documents/Columbia Classes/003_Columbia Fall 2026/Masters Thesis/current/thesis-convergence/data/floor/live.jsonl
+14280 calls · 2,437,908 in / 612,435 out · $13.75 (batch rate)
+Next: python code_floor.py --run-id live
