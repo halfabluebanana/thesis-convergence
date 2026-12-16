@@ -592,7 +592,7 @@ function runPanel(d){
     (r.delta_pp===null?'&mdash;':(r.delta_pp>0?'+':'')+r.delta_pp.toFixed(1))+
     '<td>'+num(r.moved_pct,2)+'%<td class=mut>'+num(r.cv_identical,1)+'%<td class=mut>'+
     num(r.cv_personas,1)+'%<td class=note>'+r.note+'</tr>').join('')+'</tbody></table>'+
-  '<p class=lede style=margin-top:14px>Cells &mdash; median WOA from each agent-item\'s first and latest round.</p>'+
+  '<p class=lede style=margin-top:14px>Cells &mdash; median WOA from the first and latest round of each agent-item.</p>'+
   '<table><thead><tr><th>temperature<th>heterogeneity<th>family<th>rows<th>agent-items<th>median WOA</tr></thead><tbody>'+
    d.grid.map(r=>'<tr><td>'+r.temperature+'<td class=mut>'+r.heterogeneity+'<td class=mut>'+r.family+
     '<td>'+r.rows+'<td class=mut>'+r.n+'<td class='+(r.degenerate?'dim':'amb')+'>'+num(r.median_woa,3)+
