@@ -8,10 +8,21 @@ at the end is **not part of the chapter**.*
 ---
 
 Three hypotheses were registered on 5 December 2026, before any model call. Each
-is paired with the null it is tested against. The smallest effect size of
-interest throughout is **ten percentage points of Weight of Advice**, anchored to
-the 20–30% band the human advice-taking literature reports (§3.2) and fixed in
-advance because the bound has to be expressed in the units of the outcome.
+is paired with the null it is tested against.
+
+One of the three is an equivalence claim, and an equivalence claim needs a
+threshold below which a difference counts as no difference, since two arms
+never return exactly the same number. That threshold is the **smallest effect
+size of interest**, or SESOI. It has to be fixed before the data arrive,
+because a threshold chosen afterwards can always be put wherever the result
+happens to fall.
+
+The SESOI throughout is **ten percentage points of Weight of Advice**, anchored
+to the 20–30% band the human advice-taking literature reports for movement
+toward advice (§3.2). Ten points is the width of that band, so a difference
+smaller than the bound is smaller than the spread of ordinary human
+advice-taking. It is stated in points of Weight of Advice because a bound has
+to be in the units of the outcome it bounds.
 
 | | Alternative | Null |
 |---|---|---|
@@ -31,8 +42,7 @@ talk to one another and the planted claim is somewhere in what they read. In
 the replay arm, agents are read to, and the claim is nowhere in the feed. Three
 things differ at once: whether an agent can be answered, whether the messages
 sound like part of a conversation, and whether the claim is in what it reads
-(§4.1). The ten-point bound covers all three together, not being answerable on
-its own. Measuring that would need another run of the replay arm, fed from the
+(§4.1). The SESOI covers all three together, not being answerable on its own. Measuring that would need another run of the replay arm, fed from the
 live arm instead of the severed one — the harness flag already takes either.
 §7.3 lists it as the first thing to fix.
 
