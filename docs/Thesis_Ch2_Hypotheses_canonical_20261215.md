@@ -10,19 +10,11 @@ at the end is **not part of the chapter**.*
 Three hypotheses were registered on 5 December 2026, before any model call. Each
 is paired with the null it is tested against.
 
-One of the three is an equivalence claim, and an equivalence claim needs a
-threshold below which a difference counts as no difference, since two arms
-never return exactly the same number. That threshold is the **smallest effect
-size of interest**, or SESOI. It has to be fixed before the data arrive,
-because a threshold chosen afterwards can always be put wherever the result
-happens to fall.
-
-The SESOI throughout is **ten percentage points of Weight of Advice**, anchored
-to the 20–30% band the human advice-taking literature reports for movement
-toward advice (§3.2). Ten points is the width of that band, so a difference
-smaller than the bound is smaller than the spread of ordinary human
-advice-taking. It is stated in points of Weight of Advice because a bound has
-to be in the units of the outcome it bounds.
+One of the three is an equivalence claim, which needs a threshold below which a
+difference counts as no difference. That threshold is the smallest effect size
+of interest (SESOI), fixed before the data at **ten percentage points of Weight
+of Advice (WOA)** — the width of the 20–30% band human advice-taking shows
+(§3.2), and in the units of the outcome because a bound has to be.
 
 | | Alternative | Null |
 |---|---|---|
