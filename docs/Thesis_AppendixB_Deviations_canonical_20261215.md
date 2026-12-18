@@ -149,7 +149,10 @@ conformity — and they are different claims. The test separating them is
 computable from data already collected, on the six lorenz items that carry
 published truths.
 
-**How it is reported.** Exploratory, with the date. No entry in Chapter 2.
+**How it is reported.** Exploratory, with the date. No entry in Chapter 2. The
+test separates the two readings only weakly, and §5.7 reports the intervals: the
+gap carries the same sign in all three arms but is distinguishable from zero
+only in the probe.
 
 ### 9. One run per arm instead of ten — the confirmatory stage was not run
 

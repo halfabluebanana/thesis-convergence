@@ -243,7 +243,14 @@ to 93.8–95.8% in replay, while the severed arm stays at 75% and the null reach
 
 **So the convergence is discrete adoption of a focal value, not averaging toward
 a centre.** This is the claim the chapter can defend, and it is a claim about
-behaviour rather than about a summary statistic. It is also what reconciles the
+behaviour rather than about a summary statistic.
+
+The behaviour itself is not new. Soll and Larrick (2009) report it in human
+judges as the *adopt* strategy, and the conformity literature from Crutchfield
+(1955) onward is built on it. What is new here is narrower: that an LLM agent
+population converges this way rather than by averaging, measured against a null
+constructed from its own network feed, and that the registered instrument
+cannot see it. It is also what reconciles the
 two outcomes. A population in which most agents never move and the movers switch
 wholesale produces exactly what §6.2 and §6.6 report together: a median Weight
 of Advice pinned at zero, because the modal agent does nothing, and a dispersion
@@ -279,23 +286,35 @@ separates the two readings.
 **Table 3 — Capitulation rate, split by whether the majority value was closer
 to the truth than the agent's own answer.**
 
-| Arm | Majority closer to truth | Majority further from truth | Gap |
-|---|---:|---:|---:|
-| replay | 43.5% (n = 131) | 58.6% (n = 58) | −15.1pp |
-| live | 70.8% (n = 89) | **76.9%** (n = 91) | −6.1pp |
-| *probe* | *11.7%* (n = 77) | *40.4%* (n = 109) | *−28.7pp* |
+| Arm | Majority closer to truth | Majority further from truth | Gap | 95% CI | p |
+|---|---:|---:|---:|---:|---:|
+| replay | 43.5% (n = 131) | 58.6% (n = 58) | −15.1pp | [−30.4, +0.2] | 0.052 |
+| live | 70.8% (n = 89) | **76.9%** (n = 91) | −6.1pp | [−18.9, +6.7] | 0.351 |
+| *probe* | *11.7%* (n = 77) | *40.4%* (n = 109) | *−28.7pp* | *[−40.4, −17.0]* | *<0.001* |
 
 Correction predicts a large positive gap. The measured gap is negative in every
 arm: **agents whose own answer was better than the consensus abandon it slightly
-more readily, not less.** Distance does not rescue the correction reading
-either — dissenters furthest from the consensus, who have most to give up,
-capitulate most: 84% at 0.4–1.0 log units out, 100% beyond 1.0.
+more readily, not less.**
 
-So the population accuracy gain above is a **by-product of where the consensus
-happened to sit**, not evidence of error correction. The consensus on these items
-is decent, so joining it helps on average. The same process joined to a worse
-consensus would converge on worse with the same enthusiasm, and the 76.9% column
-is direct evidence of that inside this dataset.
+**The strength of that evidence is uneven, and the unevenness belongs with the
+claim.** Only the probe's gap is clearly distinguishable from zero. Replay is
+marginal, and live — the arm this thesis otherwise leads on — sits well inside
+sampling error at these cell sizes. What the three arms give is a consistent
+sign across three samples rather than three significant results, and the claim
+is made at that strength.
+
+The distance pattern does not settle it either. Dissenters furthest from the
+consensus capitulate most: 84% at 0.4–1.0 log units out, and all of them beyond
+1.0. But the majority value sits at 0.409 error and does not move, so distance
+from the consensus is largely distance from the truth, and correction predicts
+that gradient as readily as conformity does. It is reported here as description,
+not as evidence for either reading.
+
+So the population accuracy gain above is most likely a **by-product of where the
+consensus happened to sit** rather than evidence of error correction. The
+consensus on these items is decent, so joining it helps on average, and nothing
+in the selection of who capitulates tracks accuracy. On this evidence the same
+process joined to a worse consensus would converge on worse.
 
 ![What the capitulating agents land on](../thesis-convergence/figures/fig15_capitulation_target.png)
 

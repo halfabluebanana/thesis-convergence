@@ -11,3 +11,4 @@ __pycache__/
 # Derived reading copies, rebuilt from docs/. The script is tracked.
 build/*
 !build/build_reading_copy.py
+!build/build_submission_estimate.py
