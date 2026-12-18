@@ -31,10 +31,10 @@ conversation and never contain the planted claim.
 
 Live − replay therefore compares two unlike things. In the live arm, agents
 talk to one another and the planted claim is somewhere in what they read. In
-the replay arm, agents are read to, and the claim is nowhere in the feed. Three
-things differ at once: whether an agent can be answered, whether the messages
-sound like part of a conversation, and whether the claim is in what it reads
-(§4.1). The SESOI covers all three together, not being answerable on its own. Measuring that would need another run of the replay arm, fed from the
+the replay arm, agents are read to, and the claim is nowhere in the feed.
+Passing the test says that being answerable, how the messages sound, and
+whether the claim is in the feed move WOA by less than ten points between them
+(§4.1). It does not say that being answerable does so on its own. Measuring that would need another run of the replay arm, fed from the
 live arm instead of the severed one — the harness flag already takes either.
 §7.3 lists it as the first thing to fix.
 
