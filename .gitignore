@@ -8,5 +8,6 @@ __pycache__/
 # Word lock files
 ~$*
 
-# Derived reading copies, rebuilt from docs/
-build/
+# Derived reading copies, rebuilt from docs/. The script is tracked.
+build/*
+!build/build_reading_copy.py

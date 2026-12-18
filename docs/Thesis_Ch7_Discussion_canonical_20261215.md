@@ -2,7 +2,7 @@
 
 *Draft, 15 December 2026. Target ~500 words ≈ 2 pages — the spec asks for
 findings against existing knowledge, limitations, and future directions. §7.1 is
-drafted; the rest carry scope and source. Limitations are stated in §6.8 and are
+drafted; the rest carry scope and source. Limitations are stated in §5.8 and are
 referenced here rather than repeated. A review appendix at the end is **not part
 of the chapter**.*
 
@@ -18,7 +18,7 @@ setting, fixed by the experimenter — a representative study assigns followers 
 self-reliance of 0.8 and its pinned source 1.0, neither value derived from
 measurement (§3.3).
 
-The floor reported in §5.4 is a measurement of what that parameter stands in
+The floor reported in §6.4 is a measurement of what that parameter stands in
 for, taken under the one condition in which it is identifiable. With no peer
 input at all, self-reliance cannot be confounded with influence, because there
 is no influence to confound it with. The measured value sits at the extreme of
@@ -49,8 +49,9 @@ The limits are narrow and should be stated with the result. One round of
 revision, one planted value shown to every agent rather than a peer's genuine
 answer, no network, and no reciprocity. What this establishes is that the floor
 is a floor and not an artefact of agents incapable of revision; it does not
-establish what these agents do inside a conversation, which is what the
-unexecuted arms were for.
+establish what these agents do inside a conversation. The live arm does, and
+§5.6 and §5.7 report it: inside a conversation these agents do not weight a
+peer's answer at all, they adopt its exact value.
 
 ## 7.2 What the control buys, and what it does not
 
@@ -97,7 +98,7 @@ thesis argues that its null has value to someone else's model, and the spec asks
 first for findings against existing knowledge.
 
 If the chapter has to come down, cut the third paragraph of §7.1 to a single
-sentence. It is a qualification, not an argument, and §6.8 carries the same point.
+sentence. It is a qualification, not an argument, and §5.8 carries the same point.
 
 ## Checks
 
@@ -119,6 +120,6 @@ sentence. It is a qualification, not an argument, and §6.8 carries the same poi
    probably flip: §3.3 engages the paper directly, so §7 naming it is normal
    discussion practice rather than argument.
 
-4. **The 2,604 denominator** is agent-items including the degenerate cell. §5.4
+4. **The 2,604 denominator** is agent-items including the degenerate cell. §6.4
    uses the same figure, so the two agree; confirm that is still true after any
-   revision to §5.4.
+   revision to §6.4.

@@ -41,15 +41,19 @@ therefore exposed to a reciprocal channel carrying a claim, and a replay agent t
 a non-reciprocal channel carrying none. The difference between them is
 responsiveness plus conversational texture plus the presence of the claim, and
 H3 should be read as bounding the three together rather than isolating the
-first. §7 returns to this as the first thing to fix before the arms are built.
+first. §7.3 returns to this as the first thing to fix, since the harness flag
+that sets the replay source takes a live run as readily as a severed one.
 
 The severed arm is the floor. Recent work on agent populations distinguishes the
 content an agent is exposed to from the part of it that finite attention allows
 to matter (§3.3); in those terms the severed arm sets exposure to zero, so what
 remains to be measured is the disposition of the agent rather than any property
-of the channel. It is the baseline the other two are read against, and it is the
-only arm the pilot executed; §6.8 states this as a limitation and no contrast is
-reported anywhere in this thesis.
+of the channel. It is the baseline the other two are read against. All three
+arms ran on the full grid, and the contrasts are reported in §6.3. What the
+pilot did not deliver is the registered number of runs — one sweep per arm
+against the ten the pre-registration fixes as the unit of inference for the arm
+contrasts — which §5.13 states as a limitation and Appendix B records as
+deviation 9.
 
 **The replay arm is a yoked control, and the lineage matters.** Crutchfield
 (1955) placed participants in separate booths and showed each what purported to
@@ -96,7 +100,7 @@ measurement describes the task rather than the agent (§3.6).
 Twelve items are scored, in two families. The **lorenz** family is six quantity
 items carrying both a published true value and published aggregates of 144
 human participants' first estimates, taken from the source study's own table;
-those aggregates supply the comparison in §5.6 at no additional cost. The
+those aggregates supply the comparison in §6.6 at no additional cost. The
 **fermi** family is six items with no published answer.
 
 The second family is a contamination control. If agents are recalling a figure
@@ -118,7 +122,7 @@ a published answer are usable at all.
 A run instantiates twenty-four agents from a single model. That is the design
 rather than a limitation of it: the question is what a population drawn from one
 model does, so a monoculture is the object of study (§3.1). What does not
-generalise is the behaviour of *this* model, and §6.8 says so.
+generalise is the behaviour of *this* model, and §5.8 says so.
 
 Two sources of difference between agents are manipulated. Under **identical
 prompts** the agents are indistinguishable by construction and any variation
@@ -184,7 +188,7 @@ the mean is reported alongside for comparability with the human benchmark, and
 the full distribution is shown rather than summarised. Trimodality is a finding
 about people, and whether agents reproduce it is a question this study answers
 rather than an assumption it makes; §3.8.2 registered that contingency in advance
-and §5.2 reports what was observed.
+and §6.2 reports what was observed.
 
 **Three edge cases, all declared before the data.** The formula is undefined when
 the seeded claim equals an agent's own initial estimate, because the denominator
@@ -207,7 +211,7 @@ population in which every agent revised repeatedly before converging and a
 population in which no agent revised at all can produce an identical collective
 score. Weight of Advice is computed per agent per item and preserves the
 distribution, so revision and agreement are separable in the data rather than
-collapsed in the measure. §5.4 reports a result that is invisible to a
+collapsed in the measure. §6.4 reports a result that is invisible to a
 collective-accuracy instrument.
 
 **Adoption is not coded in the harness.** The log records the raw estimate, the
@@ -250,7 +254,7 @@ The mechanism analysis is a discrete-time hazard with a complementary log-log
 link and the count of already-adopted neighbours as a time-varying covariate,
 with a wild cluster bootstrap because ten runs is few clusters (§3.5). It is
 registered as description rather than inference and no claim rests on it, which
-§6.2 shows was the right call: at the observed event rate the model has
+§5.2 shows was the right call: at the observed event rate the model has
 effectively nothing to fit, and it is reported as inapplicable to the severed
 arm rather than fitted to forty events.
 
@@ -419,7 +423,7 @@ can lose Crutchfield's apparatus detail and keep Church's caution, for about
    exactly the dependence Church warns about. That is a design decision with a
    literature-backed default, and it belongs in §7 rather than in a revision now.
 
-4. **§4.4 forward-references §5.2 and §5.4.** Methodology that cites results
+4. **§4.4 forward-references §6.2 and §6.4.** Methodology that cites results
    reads oddly. Both are load-bearing — the trimodality contingency and the
    collective-score argument are both better with the outcome named — but if the
    examiner objects, the fix is to state the contingency and drop the pointer.

@@ -95,7 +95,7 @@ participants' confidence in answers that had not become more correct. Their
 result names the mechanism this thesis is built to decompose — convergence
 without accuracy gain — and their published table supplies the six items, the
 true values, and the aggregates of participants' first estimates that appear in
-the comparison reported in §5.6.
+the comparison reported in §6.6.
 
 The outcome variable comes from the advice-taking literature, which has
 developed an instrument for exactly the quantity at issue. Harvey and Fischer
@@ -233,7 +233,7 @@ all.
 
 The convergence worth recording is that the paper finds its transition is not an
 artifact of deterministic decoding, contrasting greedy generation against
-sampling at 0.7. Its mechanism is structural and the one reported in §5.5 is
+sampling at 0.7. Its mechanism is structural and the one reported in §6.5 is
 dispositional, and both conclude that sampling randomness is not where the
 variation comes from.
 
@@ -251,7 +251,7 @@ Findings of ACL, attribute diversity collapse to network topology rather than to
 the identity labels given to agents. Both point away from the idea that surface
 wording diversifies before conclusions do, and both should be engaged rather
 than cited past: a finding that no intervention restores diversity is consistent
-with the monoculture result reported in §5.5, and strengthens rather than
+with the monoculture result reported in §6.5, and strengthens rather than
 threatens it.
 
 Finally, the temperature literature. Wang et al. (2023) and Renze and Guven
@@ -261,7 +261,7 @@ stated: they measure accuracy, not dispersion across independent instances. A
 flat accuracy profile across the temperature range bounds what a temperature
 sweep can be expected to do to correctness; it says nothing about whether
 raising temperature causes separately instantiated agents to give different
-answers. The present study measures that second quantity directly, and §5.5
+answers. The present study measures that second quantity directly, and §6.5
 reports that it does not.
 
 One paper that would otherwise belong in this section is excluded. An
@@ -335,7 +335,7 @@ but massively tied, because every event in a round shares a time. The
 discrete-time formulation treats the period as the unit and so represents ties
 exactly rather than approximately, and it accommodates time-varying covariates —
 exposure, in Valente's sense — without further machinery. The present study
-registers a discrete-time hazard for these reasons. §6.2 reports that the
+registers a discrete-time hazard for these reasons. §5.2 reports that the
 pilot's event rate leaves it with almost nothing to model, which is a finding
 about the agents rather than a defect in the choice of estimator.
 
@@ -521,7 +521,7 @@ the summary and the section returns to roughly 1.2 pages.
 ## D. Two things to decide
 
 1. **Whether §3.3 should state the pilot result.** It currently forward-
-   references §5.5 twice. A literature review that already knows its own answer
+   references §6.5 twice. A literature review that already knows its own answer
    reads oddly, but hiding it reads worse. The draft chooses the forward
    reference. The alternative is to strip both and let §6 do the work.
 2. **Whether the H3 equivalence argument belongs in §3.5 or §2.** The outline

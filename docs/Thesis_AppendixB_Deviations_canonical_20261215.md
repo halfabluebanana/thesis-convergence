@@ -40,7 +40,7 @@ a social process, so "the connected arm converged" would have been a finding
 that averaging satisfies on its own.
 
 **State of the data.** None existed. This is a design decision, not a deviation,
-and it is recorded here because dispersion is reported again in §5.6 and §6.5
+and it is recorded here because dispersion is reported again in §6.6 and §5.5
 and the reader is entitled to the sequence.
 
 ### 2. §3.8.1a's rising-floor claim withdrawn — 7 December 2026, before any data
@@ -66,7 +66,7 @@ never reached would sit at the floor by construction.
 
 ### 4. The probe condition — specified 15 December 2026, AFTER the floor result
 
-**Exploratory. Not registered. Reported in §6.3a.**
+**Exploratory. Not registered. Reported in §5.3a.**
 
 Each agent answers, then sees the seeded claim once, presented as another
 participant's answer. No network. Two rounds, 5,208 calls, $4.84.
@@ -100,7 +100,7 @@ test, and the sequence is recorded here so that can be checked.
 
 ### 6. The dispersion null re-run in dispersion units — 15 December 2026, AFTER all arms
 
-**Reported in §6.5. `analysis/11_dispersion_null.py`.**
+**Reported in §5.5. `analysis/11_dispersion_null.py`.**
 
 Deviation 1 retired dispersion on an averaging null stated in dispersion units.
 When all three arms came back null on Weight of Advice while dispersion
@@ -112,7 +112,7 @@ re-examined was retired by a decision recorded before data existed, and it is
 being revisited because the registered primary came back null. That is the
 circumstance in which outcome-switching happens, so the order of reporting is
 fixed against it: Weight of Advice stays primary, is reported first and in full
-in §5.2–§5.3, and dispersion appears afterwards as a secondary carrying its
+in §6.2–§6.3, and dispersion appears afterwards as a secondary carrying its
 history in the sentence that introduces it.
 
 **Result.** The collapse does not clear the null. Plain averaging over the same
@@ -123,7 +123,7 @@ claim in the thesis rests on its magnitude.
 
 ### 7. The mechanism statistic — specified 15 December 2026, AFTER all arms
 
-**Exploratory. Reported in §6.6.**
+**Exploratory. Reported in §5.6.**
 
 The share of round-0 dissenters whose final answer is the cell's modal final
 answer, to the digit, against the same quantity computed on the averaging null.
@@ -139,7 +139,7 @@ in Chapter 2.
 
 ### 8. The capitulation target — specified 15 December 2026, AFTER all arms
 
-**Exploratory. Reported in §6.7. `analysis/12_capitulation_target.py`.**
+**Exploratory. Reported in §5.7. `analysis/12_capitulation_target.py`.**
 
 Whether the value adopted in deviation 7 is closer to the published truth than
 the answer the agent gave it up for, and whether that predicts who capitulates.
@@ -153,7 +153,7 @@ published truths.
 
 ### 9. One run per arm instead of ten — the confirmatory stage was not run
 
-**The largest deviation in this log. Reported in §5.3.1 and §6.4.**
+**The largest deviation in this log. Reported in §6.3.1 and §5.4.**
 
 The registration fixes **"Replicates: ten runs per arm, run as the unit of
 inference for the arm contrasts"**, with ten as a minimum rather than a target:
@@ -173,7 +173,7 @@ condition. There is one realisation of each arm.
 - §3.7.3a's rule cannot be evaluated: with one run per arm the between-run
   standard deviation it is keyed to does not exist.
 - The arm contrasts are reported at the cell level, nine paired cells, as the
-  closest available substitute for the registered unit (§5.3.1). Agent-item
+  closest available substitute for the registered unit (§6.3.1). Agent-item
   intervals are also reported, marked as anticonservative for H2 and H3, and are
   correct only for the agent-level floor.
 - **The study is underpowered at its own bound.** The minimum detectable effect
@@ -187,7 +187,7 @@ The registered replication is roughly a ten-fold increase on what was spent.
 
 **What this does not affect.** The floor is an agent-level quantity by
 construction and is not subject to this (§3.7.2); the dispersion and mechanism
-results in §6.5–§6.7 are computed per cell and reported per cell, and the
+results in §5.5–§5.7 are computed per cell and reported per cell, and the
 averaging null is yoked cell by cell to the same data, so none of them rests on
 treating one run as ten.
 
@@ -201,7 +201,7 @@ planted value exactly, and this was briefly read as transmission reaching a
 minority and stopping. The severed arm, where the claim is shown to nobody,
 produces the same thing at the same rate — 1,060 rows, 8.1% — and the rate is
 already 8.1–8.2% at round 0, before any agent has read anything. The seed is
-three times a round anchor, so it is a number agents reach unaided. §5.7 reports
+three times a round anchor, so it is a number agents reach unaided. §6.7 reports
 it as a base rate.
 
 **The probe's dispersion does move.** Pooled across item families the probe reads
@@ -209,7 +209,7 @@ it as a base rate.
 producing no convergence without mutual exposure. Split by family, both families
 fall — lorenz 9.1% → 7.0%, fermi 16.4% → 11.9%. The pooled median sits in a dense
 band that is stable while everything around it moves, which is precisely the
-artefact the no-pooling rule exists to prevent. §5.6.1 reports it.
+artefact the no-pooling rule exists to prevent. §6.6.1 reports it.
 
 ## B.4 Standing rules that were not deviated from
 
@@ -226,5 +226,5 @@ Recorded so that the absence of an entry is informative rather than ambiguous.
 - **Temperature was swept and came back flat.** This is a measured null, not an
   open question, and it is reported as one.
 - **No hypothesis was deleted.** H2 could not be computed as worded and is
-  reported in Chapter 2 and §6.4 as not evaluated, with the re-specification it
+  reported in Chapter 2 and §5.4 as not evaluated, with the re-specification it
   needs recorded in §7.2.

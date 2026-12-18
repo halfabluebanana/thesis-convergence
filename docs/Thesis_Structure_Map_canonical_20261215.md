@@ -11,22 +11,27 @@ and include the review appendices, which are not part of the chapters.*
 
 | Ch | Title | Target | Words | State |
 |---|---|---:|---:|---|
-| 1 | Introduction and research question | 2 pp | 807 | **Framing doc only** |
+| 1 | Introduction and research question | 2 pp | 878 | **Drafted 17 Dec, long by ~1.5 pp** |
 | 2 | Hypotheses | 0.5 pp | 1,065 | Drafted, outcomes added |
 | 3 | Literature review | 15 pp | 5,196 | Drafted |
 | 4 | Data collection and methodology | 10 pp | 4,099 | Complete |
-| 5 | Results | — | — | Rewritten 15 Dec |
-| 6 | Analysis | — | 6,319 (5 and 6 together) | Rewritten 15 Dec |
+| 5 | Analysis | 10 pp | 4,206 | Rewritten 15 Dec, renumbered 17 Dec |
+| 6 | Results | 2 pp | 2,435 | Rewritten 15 Dec, renumbered 17 Dec |
 | 7 | Discussion | 2 pp | 1,079 | §7.1 only |
 | 8 | Conclusion | 1 pp | — | **Does not exist** |
 | A | Power and the design effect | — | 2,018 | Drafted |
 | B | Pre-registration and deviations | — | 2,000 | **Created 15 Dec** |
 
-**Chapter 1 — `Thesis_Ch1_OpenQuestions_canonical_20261211.md`.** Not a chapter.
-It is a list sorting the field's open questions into three groups: *directly
-answered*, *partially informs*, and *not touched — leave out of the
-introduction*, followed by where each lands in the deck. The content for a
-two-page introduction is in there; it has never been written as prose.
+**Chapter 1 — `Thesis_Ch1_Introduction_canonical_20261217.md`.** Drafted as
+prose on 17 December, framed on convergence without adoption rather than on
+monoculture: the memo's recommended lead assumed a high floor, and the floor
+came in at zero. 878 words against a 500-word target, with the cut list in its
+review appendix. The decision on the opening anecdote is still open.
+
+`Thesis_Ch1_OpenQuestions_canonical_20261211.md` remains as the scoping memo it
+always was — which of the field's open questions this thesis may claim. It is
+not a chapter and two of its statements are now stale. Keep it for the
+*not touched* list, which is still the right discipline.
 
 **Chapter 2 — `Thesis_Ch2_Hypotheses_canonical_20261215.md`.** H1, H2 and H3,
 each paired with the null it is tested against, plus the qualification that H3
@@ -48,23 +53,33 @@ heterogeneity · 4.4 outcome and coding · 4.5 estimands and units · 4.6
 estimation · 4.7 power · 4.8 pre-registration and kill criterion, plus Variables
 and Data sections for the spec's "explain your terms".
 
-**Chapters 5 and 6 — `Thesis_Ch5-6_Results_Analysis_canonical_20261215.md`.**
+**Chapters 5 and 6 — `Thesis_Ch5-6_Analysis_Results_canonical_20261217.md`.**
 One file, two chapters. Rewritten on 15 December around all four arms; the
 previous draft reported the severed arm alone and said no contrast was
-available.
+available. **Reordered on 17 December** to the GR5999 sequence — Analysis,
+Results, Discussion — which reversed the two chapters, so sections, tables and
+figures were all renumbered.
 
-*Chapter 5, Results.* The four runs · Weight of Advice by arm · the registered
-contrasts · the threshold surface · revision · dispersion across agents, split
-by item family · a pooled figure that should not be reported · how far the
-planted claim travelled · accuracy against the human benchmark · kill criteria.
-
-*Chapter 6, Analysis.* Two outcomes and the order they are reported in · the
-floor is zero · agents do not revise unprompted · 6.3a the probe · the
+*Chapter 5, Analysis.* Two outcomes and the order they are reported in · the
+floor is zero · agents do not revise unprompted · 5.3a the probe · the
 hypotheses · the dispersion collapse does not clear the averaging null · what
 does clear the null is the mechanism · what the capitulating agents land on ·
 temperature versus disposition · monoculture · the contamination control, which
 has become load-bearing · simulation against reality · what the results cost the
 design · limits.
+
+*Chapter 6, Results.* The four runs · Weight of Advice by arm · the registered
+contrasts · the threshold surface · revision · dispersion across agents, split
+by item family · a pooled figure that should not be reported · how far the
+planted claim travelled · accuracy against the human benchmark · kill criteria.
+
+**Analysis now runs ahead of the results it cites**, which the ordering forces:
+Chapter 5 points forward into Chapter 6 thirteen times and quotes four of its
+tables. Tables are numbered in reading order, so Analysis holds Tables 1–3 and
+Results holds 4–12. The thesis's four figures were renumbered 1–4 at the same
+time — they previously began at Figure 12, because the numbering followed the
+analysis scripts rather than the document. Image filenames still carry the old
+numbers and were deliberately not renamed.
 
 **Chapter 7 — `Thesis_Ch7_Discussion_canonical_20261215.md`.** §7.1 is written —
 a measured value where the literature carries an assumption. §7.2 (what the
@@ -77,13 +92,11 @@ and withdrawn the same day.
 
 ---
 
-## Two inconsistencies to settle before assembly
+## One inconsistency to settle before assembly
 
-**The order of 5 and 6.** `Thesis_Draft_v0` has **5 = Analysis (10 pp)** and
-**6 = Results (2 pp)**. The chapter file has them the other way round — 5 =
-Results, 6 = Analysis — and its header says "Results ≈ 3 pages, Analysis ≈ 12".
-The substance is the same either way, but the numbering has to match whatever
-GR5999 actually asks for, and it currently does not match the plan.
+**The order of 5 and 6 is settled** — 17 December, Analysis then Results then
+Discussion, which is what `Thesis_Draft_v0` had planned before it was retired.
+The chapter file has been reordered to match.
 
 **The review appendices.** Chapters 2, 3, 4 and 7 each end with a block headed
 `NOT PART OF THE CHAPTER — review appendix`: notes on what still needs checking,
@@ -96,7 +109,8 @@ point for the references section rather than something to delete unread.
 
 ## What is left to write
 
-1. **Chapter 1**, two pages, from the framing doc. Mostly transcription.
+1. ~~**Chapter 1**~~ — drafted 17 Dec. What remains is a 378-word cut and the
+   decision on the opening anecdote.
 2. **Chapter 8** and the **abstract**, about 1.5 pages.
 3. **§7.2 and §7.3**, about 300 words.
 4. **References**, roughly 28 sources. Six are cited from standing rather than

@@ -41,7 +41,7 @@ the observed interval is reported and the bound is not moved to fit it.
 
 All three arms ran on 12 and 15 December 2026. The outcomes are recorded here so
 that this chapter states what was predicted and what happened in one place;
-§5.3 and §6.4 carry the numbers and the reasoning.
+§6.3 and §5.4 carry the numbers and the reasoning.
 
 | | Outcome |
 |---|---|
@@ -79,7 +79,7 @@ visible.
 ## The probe is deliberately absent
 
 An exploratory condition was run on 15 December, after the floor result was
-known, and it is reported in §6.2a. It has no entry in this chapter and should
+known, and it is reported in §5.3a. It has no entry in this chapter and should
 not acquire one. Writing a hypothesis for a condition specified after its result
 is known is the thing pre-registration exists to prevent, and a chapter dated
 before the data that quietly contains a post-hoc prediction is worse than no
@@ -88,8 +88,8 @@ pre-registration at all.
 ## The probe is not the only exploratory condition any more
 
 Two further results were specified on 15 December, after the arms had run: the
-mechanism statistic in §6.6 (what the dissenting minority does) and the
-capitulation target in §6.7 (whether the value they adopt is the right answer).
+mechanism statistic in §5.6 (what the dissenting minority does) and the
+capitulation target in §5.7 (whether the value they adopt is the right answer).
 Both are reported as exploratory, both are logged in Appendix B, and like the
 probe **neither has an entry in this chapter and neither should acquire one.**
 
@@ -100,5 +100,5 @@ probe **neither has an entry in this chapter and neither should acquire one.**
    above.
 2. **H1's "binary grid" wording** commits the hypothesis to the adoption
    threshold surface, where §4.4 makes the median primary. That mismatch is in
-   the registered text and is left as registered; §5.3 reports the grid and §5.2
+   the registered text and is left as registered; §6.3 reports the grid and §6.2
    the median, so both are available and neither is privileged after the fact.
