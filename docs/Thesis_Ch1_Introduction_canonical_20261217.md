@@ -2,7 +2,9 @@
 
 *Draft, 17 December 2026; cut 18 December from 1,066 words to 598, then the
 monoculture finding and the standing of the three findings folded back in,
-and the conformity claim hedged to what the intervals support, taking it to 794 — about 3.2 double-spaced pages against the guidance's 2.0. Written from
+and the conformity claim hedged to what the intervals support, taking it to 794.
+Rewritten plainly on 18 December and the averaging null added, taking it to 966 —
+about 3.9 double-spaced pages against the guidance's 2.0. Written from
 `Thesis_Ch1_OpenQuestions_canonical_20261211.md`
 (scoping only), §3.1, §4.1, §4.4, §5.1–5.2, §6.1–6.4 and §7.1. A review appendix
 at the end is **not part of the chapter**.*
@@ -32,38 +34,51 @@ estimation items over five rounds. Sampling temperature is crossed at five
 levels with the source of difference between agents: identical prompts, under
 which they vary only by sampling, or twenty-four personas, under which they
 differ before they answer. A claim is planted off the true value. The
-registered outcome is Weight of Advice, the share of the distance to that claim
-an agent travelled.
+registered outcome is Weight of Advice, borrowed from research on how people
+take advice: the share of the distance to that claim an agent travelled. People
+move about twenty to thirty percent of the way toward advice they are given.
 
-The baseline contributes nothing. Alone, agents do not move toward a claim they
-were never shown: Weight of Advice is zero in every cell of the severed arm,
-and fewer than two percent revise at all. There is no correlated-effects term
-to subtract, so any convergence in the connected arms is caused by
-communication. The identification problem is settled by measurement rather than
-by a model.
+Agents on their own move none of it. Weight of Advice is zero in every cell of
+the severed arm, and fewer than two percent change their answer at all. They do
+not move toward a claim they were never shown. Nothing in the baseline needs
+subtracting, so whatever convergence appears in the connected arms was caused
+by communication. The identification problem is settled by measurement rather
+than by a model.
 
-Read the other way, the same measurement is less comfortable. At temperature
-0.3 and 0.5 with identical prompts, twenty-four separately instantiated agents
-answering alone produce the same number on the same question; raising the
-temperature does not break it. Even under personas, three quarters already
-share one value before any exchange. The monoculture is not only what these
-agents converge to. It is how little there was to converge from.
+The same result is less comfortable read as a fact about the agents. At
+temperature 0.3 and 0.5 with identical prompts, twenty-four separately
+instantiated agents answering alone give the same number to the same question,
+and raising the temperature does not break it. Even under personas, three
+quarters share one value before any exchange. The monoculture is not only what
+they converge to. It is how little there was to converge from.
 
-Weight of Advice is also null in the connected arms. Yet under personas the
-spread between agents collapses within a round or two in replay and live, and
-stays flat in severed. The two measures point at different targets. Weight of
-Advice measures distance to the planted claim; dispersion measures distance to
-the other agents. The population converged on itself and ignored the outsider.
+Weight of Advice is also zero in the connected arms. Yet under personas the
+agents' answers draw together within a round or two in replay and live, while
+severed stays spread out. The two measures are pointed at different things.
+Weight of Advice measures how far an agent moved toward the planted claim;
+dispersion measures how far the agents sit from each other.
 
-It converged by discrete adoption rather than by averaging. Averaging eight
-distinct neighbours produces a ninth distinct number; these agents land on one
-that already exists. In the live arm 57.4 percent of dissenters end on the
-majority's exact value, against 10 percent under a null that grants total
-deference, and none in severed. Whether that adoption is conformity or error
-correction is a separate question and the evidence is thinner: dissenters give
-way slightly more readily when their own answer was the better one, with the
-same sign in all three arms, but the margin is distinguishable from zero only
-in the exploratory probe.
+On its own the collapse proves less than it looks. Plain averaging among the
+same agents over the same wiring arrives at the same place one or two rounds
+later, accounting for seventy to eighty-three percent of the drop. What the
+agents did to get closer matters more than how much closer they got.
+
+Averaging leaves a mark. Take the mean of eight neighbours holding different
+numbers and the result is a ninth number none of them held, so a population
+that averages scatters onto values that did not exist before — which is what
+the averaging model does 83 to 90 percent of the time. These agents do the
+opposite. In the live arm 57.4 percent of dissenters finish on the majority's
+exact value, digit for digit, against 10 percent for the averaging model and
+none at all in severed. They converge by adopting a value already in the room.
+
+That is what squares the two measures. Most agents never move, so the median
+Weight of Advice stays at zero; the dissenting minority the spread was made of
+switches over wholesale, so dispersion collapses. The population converged on
+itself and ignored the outsider. Whether it adopted the majority value because
+it was the majority value is a further question, and the evidence is thinner:
+dissenters give way slightly more readily when their own answer was the better
+one, with the same sign in all three arms, but the margin is distinguishable
+from zero only in the exploratory probe.
 
 Two implications follow. Weight of Advice is calibrated on human advice-taking,
 where movement is partial; these agents do not move partially, so the measure
