@@ -19,19 +19,22 @@ advance because the bound has to be expressed in the units of the outcome.
 | **H2** | Most of the channel effect is exposure — simply being shown other answers. Replay − severed is a large share of live − severed. | Exposure, being shown answers, adds nothing. Replay − severed is zero. |
 | **H3** | The remaining difference is small: live − replay lies within 10 percentage points of Weight of Advice. That difference covers three things live has and replay lacks — being answerable, the texture of a real conversation, and the planted claim in the feed. | Live − replay lies outside 10 percentage points. |
 
-**H3 does not isolate responsiveness, meaning whether an agent can be
-answered.** The replay feed is harvested from severed runs, so replayed
-messages were never written in a conversation and never contain the planted
-claim. Live − replay therefore compares two unlike things. In the live arm,
-agents talk to one another and the planted claim is somewhere in what they
-read. In the replay arm, agents are read to, and the claim is nowhere in the
-feed. Three things differ at once: whether an agent can be answered, whether
-the messages sound like part of a conversation, and whether the claim is in
-what it reads (§4.1). The ten-point bound covers all three together. It does
-not say that being answerable, on its own, makes little difference. Measuring
-that would need another run of the replay arm, fed from the live arm instead of
-the severed one — the harness flag already takes either. §7.3 lists it as the
-first thing to fix.
+**H3 does not isolate responsiveness.** Each arm adds one capability, so each
+subtraction names one quantity. Live − severed is the whole channel effect.
+Replay − severed is exposure, what peer content does when it cannot respond.
+Live − replay was meant to be the ability to be answered, but the replay feed
+is harvested from severed runs, so replayed messages were never written in a
+conversation and never contain the planted claim.
+
+Live − replay therefore compares two unlike things. In the live arm, agents
+talk to one another and the planted claim is somewhere in what they read. In
+the replay arm, agents are read to, and the claim is nowhere in the feed. Three
+things differ at once: whether an agent can be answered, whether the messages
+sound like part of a conversation, and whether the claim is in what it reads
+(§4.1). The ten-point bound covers all three together, not being answerable on
+its own. Measuring that would need another run of the replay arm, fed from the
+live arm instead of the severed one — the harness flag already takes either.
+§7.3 lists it as the first thing to fix.
 
 **H3 is tested as an equivalence claim and never inferred from a failure to
 reject.** Two one-sided tests against the registered bound, because a
