@@ -7,8 +7,7 @@ at the end is **not part of the chapter**.*
 
 ---
 
-The three hypotheses ask, in order, what agents do with no channel at all, what
-being shown other answers adds, and what being able to answer back adds on top.
+The three hypotheses take the arms in order and ask what each capability adds.
 All three were registered on 5 December 2026, before any model call, and each is
 paired with the null it is tested against.
 
@@ -20,9 +19,9 @@ of Advice (WOA)** — the width of the 20–30% band human advice-taking shows
 
 | | Alternative | Null |
 |---|---|---|
-| **H1** | Severed agents write the planted claim some of the time even though they never saw it: 10% to 45%, depending on temperature and on where the binary grid's threshold sits. Large enough to matter, small enough to leave the channel something to explain. | Severed agents do not move toward the planted claim beyond chance. |
-| **H2** | Most of the channel effect is exposure — simply being shown other answers. Replay − severed is a large share of live − severed. | Exposure, being shown answers, adds nothing. Replay − severed is zero. |
-| **H3** | The remaining difference is small: live − replay lies within 10 percentage points of Weight of Advice. That difference covers three things live has and replay lacks — being answerable, the texture of a real conversation, and the planted claim in the feed. | Live − replay lies outside 10 percentage points. |
+| **H1 — the floor.** What agents do with no channel at all. | Severed agents write the planted claim some of the time even though they never saw it: 10% to 45%, depending on temperature and on where the binary grid's threshold sits. Large enough to matter, small enough to leave the channel something to explain. | Severed agents do not move toward the planted claim beyond chance. |
+| **H2 — exposure.** What being shown other answers adds. | Most of the channel effect is exposure — simply being shown other answers. Replay − severed is a large share of live − severed. | Exposure, being shown answers, adds nothing. Replay − severed is zero. |
+| **H3 — responsiveness, bounded with two other differences.** What the live arm adds over replay. | The remaining difference is small: live − replay lies within 10 percentage points of Weight of Advice. That difference covers three things live has and replay lacks — being answerable, the texture of a real conversation, and the planted claim in the feed. | Live − replay lies outside 10 percentage points. |
 
 **H3 bounds responsiveness together with two other differences.** Each arm adds
 one capability, so each subtraction names one quantity. Live − severed is the
@@ -43,9 +42,9 @@ fix.
 
 **H3 is tested for sameness directly.** A non-significant result looks the same
 whether the two arms really are alike or the study was too small to tell them
-apart (§3.5). So the difference is tested
-from both sides against ten points — two one-sided tests, both of which have to
-pass. If the study turns out too small to settle it, the interval that was
+apart (§3.5). So the difference is tested from both sides against ten points —
+two one-sided tests, both of which have to pass. If the study turns out too
+small to settle it, the interval that was
 observed is reported as it stands, and the bound is not widened afterwards to
 fit the result.
 
