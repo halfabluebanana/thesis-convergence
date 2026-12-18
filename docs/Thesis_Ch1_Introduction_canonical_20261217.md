@@ -89,12 +89,12 @@ that agent models fix by hand is not a property of the agent: with nothing to
 attend to these agents are almost immovable, and shown a claim directly, 51.7
 percent revise at a mean weight of 0.274, inside the human band.
 
-These three findings do not carry equal weight. The measurement result is
+These three findings do not rest on the same evidence. The measurement result is
 the registered one: Weight of Advice was the pre-specified primary
 outcome and the threshold surface was pre-specified with it. The monoculture
 and the dispersion collapse are secondary. Dispersion was the original primary
 outcome, was superseded on 6 December for reasons recorded before any data
-existed, and returns here carrying that history. The capitulation mechanism is
+existed, and is reported here with that history stated. The capitulation mechanism is
 exploratory, specified on 15 December after the arms had run. The most striking
 of the three therefore rests on the least registered evidence, and Appendix B
 records the sequence.

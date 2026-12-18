@@ -18,29 +18,30 @@ of Advice (WOA)** — the width of the 20–30% band human advice-taking shows
 
 | | Alternative | Null |
 |---|---|---|
-| **H1** | Severed agents write the planted claim some of the time even though they never saw it: 10% to 45%, depending on temperature and on where the binary grid's threshold sits. Enough to matter, but not enough to leave the channel nothing to explain. | Severed agents do not move toward the planted claim beyond chance. |
+| **H1** | Severed agents write the planted claim some of the time even though they never saw it: 10% to 45%, depending on temperature and on where the binary grid's threshold sits. Large enough to matter, small enough to leave the channel something to explain. | Severed agents do not move toward the planted claim beyond chance. |
 | **H2** | Most of the channel effect is exposure — simply being shown other answers. Replay − severed is a large share of live − severed. | Exposure, being shown answers, adds nothing. Replay − severed is zero. |
 | **H3** | The remaining difference is small: live − replay lies within 10 percentage points of Weight of Advice. That difference covers three things live has and replay lacks — being answerable, the texture of a real conversation, and the planted claim in the feed. | Live − replay lies outside 10 percentage points. |
 
-**H3 does not isolate responsiveness.** Each arm adds one capability, so each
-subtraction names one quantity. Live − severed is the whole channel effect.
-Replay − severed is exposure, what peer content does when it cannot respond.
-Live − replay was meant to be the ability to be answered, but the replay feed
-is harvested from severed runs, so replayed messages were never written in a
-conversation and never contain the planted claim.
+**H3 bounds responsiveness together with two other differences.** Each arm adds
+one capability, so each subtraction names one quantity. Live − severed is the
+whole channel effect. Replay − severed is exposure, what peer content does when
+it cannot respond. Live − replay was meant to be the ability to be answered,
+but the replay feed is harvested from severed runs, so replayed messages come
+from agents working alone, in runs where the planted claim was absent.
 
 Live − replay therefore compares two unlike things. In the live arm, agents
 talk to one another and the planted claim is somewhere in what they read. In
 the replay arm, agents are read to, and the claim is nowhere in the feed.
 Passing the test says that being answerable, how the messages sound, and
 whether the claim is in the feed move WOA by less than ten points between them
-(§4.1). It does not say that being answerable does so on its own. Measuring that would need another run of the replay arm, fed from the
-live arm instead of the severed one — the harness flag already takes either.
-§7.3 lists it as the first thing to fix.
+(§4.1). Being answerable on its own stays unmeasured. Measuring that would need
+another run of the replay arm, fed from the live arm instead of the severed one
+— the harness flag already takes either. §7.3 lists it as the first thing to
+fix.
 
-**H3 is tested for sameness directly, not by failing to find a difference.** A
-non-significant result looks the same whether the two arms really are alike or
-the study was too small to tell them apart (§3.5). So the difference is tested
+**H3 is tested for sameness directly.** A non-significant result looks the same
+whether the two arms really are alike or the study was too small to tell them
+apart (§3.5). So the difference is tested
 from both sides against ten points — two one-sided tests, both of which have to
 pass. If the study turns out too small to settle it, the interval that was
 observed is reported as it stands, and the bound is not widened afterwards to
@@ -50,7 +51,7 @@ fit the result.
 
 All three arms ran on 12 and 15 December 2026. The outcomes are recorded here so
 that this chapter states what was predicted and what happened in one place;
-§6.3 and §5.4 carry the numbers and the reasoning.
+§6.3 and §5.4 give the numbers and the reasoning.
 
 | | Outcome |
 |---|---|
@@ -73,7 +74,7 @@ registration exists to prevent.
 
 ## What changed, and when
 
-The nulls are new here — the registered document carried alternatives only, and
+The nulls are new here — the registered document listed alternatives only, and
 the specification asks for both.
 
 **The alternatives are restated in plain language, and none of them has changed
@@ -83,7 +84,7 @@ being shown other answers. H3 names the three things the contrast bounds
 together rather than calling them "the remaining difference", which is the same
 correction the paragraph below the table makes. The registered wording is
 preserved verbatim in `Thesis_Design_LOCKED_canonical_20261205.docx`, which
-still carries H3 in its superseded "responsiveness adds little" form.
+still states H3 in its superseded "responsiveness adds little" form.
 
 **H3's wording changed on 15 December**; its *content* did not. The registered
 test is unchanged: live − replay, two one-sided tests, ±10 points. What changed
