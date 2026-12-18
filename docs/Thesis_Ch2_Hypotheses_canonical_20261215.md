@@ -7,8 +7,10 @@ at the end is **not part of the chapter**.*
 
 ---
 
-Three hypotheses were registered on 5 December 2026, before any model call. Each
-is paired with the null it is tested against.
+The three hypotheses ask, in order, what agents do with no channel at all, what
+being shown other answers adds, and what being able to answer back adds on top.
+All three were registered on 5 December 2026, before any model call, and each is
+paired with the null it is tested against.
 
 One of the three is an equivalence claim, which needs a threshold below which a
 difference counts as no difference. That threshold is the smallest effect size
