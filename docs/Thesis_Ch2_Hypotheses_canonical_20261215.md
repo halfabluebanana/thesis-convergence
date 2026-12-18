@@ -15,9 +15,9 @@ advance because the bound has to be expressed in the units of the outcome.
 
 | | Alternative | Null |
 |---|---|---|
-| **H1** | The floor is substantial but not saturated: severed adoption falls between 10% and 45% on the binary grid, varying with temperature and coding rule. | Severed agents do not move toward the planted claim beyond chance. |
-| **H2** | Most of the channel effect is exposure: replay − severed is a large share of live − severed. | Exposure adds nothing over the floor — replay − severed is zero. |
-| **H3** | The remaining difference is small: live − replay lies within ±10 points of Weight of Advice. | *Stated as equivalence, not as a null to fail to reject.* The difference lies outside ±10 points. |
+| **H1** | Severed agents write the planted claim some of the time even though they never saw it: 10% to 45%, depending on temperature and on where the binary grid's threshold sits. Enough to matter, but not enough to leave the channel nothing to explain. | Severed agents do not move toward the planted claim beyond chance. |
+| **H2** | Most of the channel effect is exposure — simply being shown other answers. Replay − severed is a large share of live − severed. | Exposure, being shown answers, adds nothing. Replay − severed is zero. |
+| **H3** | The remaining difference is small: live − replay lies within 10 percentage points of Weight of Advice. That difference covers three things live has and replay lacks — being answerable, the texture of a real conversation, and the planted claim in the feed. | Live − replay lies outside 10 percentage points. |
 
 **H3 does not isolate responsiveness, and is not written as though it does.**
 An earlier formulation read "responsiveness adds little". On this design the
@@ -65,7 +65,16 @@ registration exists to prevent.
 ## What changed, and when
 
 The nulls are new here — the registered document carried alternatives only, and
-the specification asks for both. Nothing in the alternatives has been altered.
+the specification asks for both.
+
+**The alternatives are restated in plain language, and none of them has changed
+in content.** H1's "the floor is substantial but not saturated" is written out
+as what it asserts, and its two bounds are unchanged. H2 glosses exposure as
+being shown other answers. H3 names the three things the contrast bounds
+together rather than calling them "the remaining difference", which is the same
+correction the paragraph above the table makes. The registered wording is
+preserved verbatim in `Thesis_Design_LOCKED_canonical_20261205.docx`, which
+still carries H3 in its superseded "responsiveness adds little" form.
 
 **H3's wording changed on 15 December**; its *content* did not. The registered
 test is unchanged: live − replay, two one-sided tests, ±10 points. What changed
