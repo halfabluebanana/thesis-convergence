@@ -19,17 +19,19 @@ advance because the bound has to be expressed in the units of the outcome.
 | **H2** | Most of the channel effect is exposure — simply being shown other answers. Replay − severed is a large share of live − severed. | Exposure, being shown answers, adds nothing. Replay − severed is zero. |
 | **H3** | The remaining difference is small: live − replay lies within 10 percentage points of Weight of Advice. That difference covers three things live has and replay lacks — being answerable, the texture of a real conversation, and the planted claim in the feed. | Live − replay lies outside 10 percentage points. |
 
-**H3 does not isolate responsiveness, and is not written as though it does.**
-An earlier formulation read "responsiveness adds little". On this design the
-replay feed is harvested from severed runs, which makes it cold and seedless at
-once, so the contrast separates a reciprocal channel carrying the planted claim
-from a non-reciprocal channel carrying none (§4.1). Three differences are
-bounded together: the ability to be answered, the conversational texture of
-messages produced in a conversation, and the presence of the claim in what is
-read. The equivalence bound applies to that composite. Isolating the first term
-requires a replay feed yoked to the live arm rather than to the severed one,
-which is a change to the design and not to its description; §7.3 records it as
-the first thing to fix.
+**H3 does not isolate responsiveness, meaning whether an agent can be
+answered.** The replay feed is harvested from severed runs, so replayed
+messages were never written in a conversation and never contain the planted
+claim. Live − replay therefore compares two unlike things. In the live arm,
+agents talk to one another and the planted claim is somewhere in what they
+read. In the replay arm, agents are read to, and the claim is nowhere in the
+feed. Three things differ at once: whether an agent can be answered, whether
+the messages sound like part of a conversation, and whether the claim is in
+what it reads (§4.1). The ten-point bound covers all three together. It does
+not say that being answerable, on its own, makes little difference. Measuring
+that would need another run of the replay arm, fed from the live arm instead of
+the severed one — the harness flag already takes either. §7.3 lists it as the
+first thing to fix.
 
 **H3 is tested as an equivalence claim and never inferred from a failure to
 reject.** Two one-sided tests against the registered bound, because a
@@ -72,7 +74,7 @@ in content.** H1's "the floor is substantial but not saturated" is written out
 as what it asserts, and its two bounds are unchanged. H2 glosses exposure as
 being shown other answers. H3 names the three things the contrast bounds
 together rather than calling them "the remaining difference", which is the same
-correction the paragraph above the table makes. The registered wording is
+correction the paragraph below the table makes. The registered wording is
 preserved verbatim in `Thesis_Design_LOCKED_canonical_20261205.docx`, which
 still carries H3 in its superseded "responsiveness adds little" form.
 

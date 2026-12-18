@@ -286,7 +286,10 @@ is heterogeneous in responsiveness even when it is homogeneous in exposure.
 Exposure and responsiveness are therefore separable in principle, and the
 replay arm separates them in practice: it supplies the same content to the same
 agents at the same points in time while removing the possibility that any of it
-was produced in response to them.
+was produced in response to them. What the replay arm removes is a property of
+the channel rather than of the agent. Valente's responsiveness is the agent's
+own threshold, and it is the severed arm that measures that directly, with
+exposure set to zero.
 
 Salganik, Dodds and Watts (2006) is the precedent for the unit of analysis.
 Their artificial cultural market ran eight parallel independent worlds, each
