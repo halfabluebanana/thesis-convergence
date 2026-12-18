@@ -38,11 +38,13 @@ whether the claim is in the feed move WOA by less than ten points between them
 live arm instead of the severed one — the harness flag already takes either.
 §7.3 lists it as the first thing to fix.
 
-**H3 is tested as an equivalence claim and never inferred from a failure to
-reject.** Two one-sided tests against the registered bound, because a
-non-significant test of difference is produced equally by a true null and by an
-underpowered study (§3.5). If the test is underpowered at the registered bound,
-the observed interval is reported and the bound is not moved to fit it.
+**H3 is tested for sameness directly, not by failing to find a difference.** A
+non-significant result looks the same whether the two arms really are alike or
+the study was too small to tell them apart (§3.5). So the difference is tested
+from both sides against ten points — two one-sided tests, both of which have to
+pass. If the study turns out too small to settle it, the interval that was
+observed is reported as it stands, and the bound is not widened afterwards to
+fit the result.
 
 ## Outcomes
 
