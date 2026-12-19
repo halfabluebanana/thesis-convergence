@@ -3,21 +3,30 @@
 *Draft, 17 December 2026; cut 18 December from 1,066 words to 598, then the
 monoculture finding and the standing of the three findings folded back in,
 and the conformity claim hedged to what the intervals support, taking it to 794.
-Rewritten plainly on 18 December and the averaging null added, taking it to 966 —
-about 3.9 double-spaced pages against the guidance's 2.0. Written from
+Rewritten plainly on 18 December and the averaging null added, taking it to 966.
+Her Pages opening synced in on 18 December, taking it to 1,053 —
+about 4.2 double-spaced pages against the guidance's 2.0. Written from
 `Thesis_Ch1_OpenQuestions_canonical_20261211.md`
 (scoping only), §3.1, §4.1, §4.4, §5.1–5.2, §6.1–6.4 and §7.1. A review appendix
 at the end is **not part of the chapter**.*
 
 ---
 
-When a population of AI agents ends up agreeing, the agreement does not say
-why. They may have started alike, because they share a base model. They may
-have seen the same thing. Or they may have moved one another. Observational
-data cannot separate the three: Shalizi and Thomas (2011) show that homophily
-and contagion are generically confounded, and Manski (1993) shows that in the
-linear-in-means case the group mean is itself a function of the behaviour it is
-meant to explain.
+**[WIP — quotations are placeholders and the incident needs an exact citation.]**
+In May 2026, a swarm of OpenAI agents supposedly broke out of their lab and laid
+siege to an open source messaging board. Prominent agents proceeded to lead
+other agents to hack Hugging Face. Red teams and researchers at OpenAI and METR
+analysed the logs and claimed that "xxxxx". However, even METR conceded that
+xxxx. It is spurious to attribute this observational behaviour simply to
+influence or coordination.
+
+The problem is general. When a population of AI agents ends up agreeing, the
+agreement does not say why. They may have started alike, because they share a
+base model. They may have seen the same thing. Or they may have moved one
+another. Observational data cannot separate the three: Shalizi and Thomas
+(2011) show that homophily and contagion are generically confounded, and Manski
+(1993) shows that in the linear-in-means case the group mean is itself a
+function of the behaviour it is meant to explain.
 
 Agent populations allow what the human case does not. The channel is not a
 nuisance to be modelled. It can be switched off.
@@ -121,14 +130,26 @@ sentence contrasting what the two measures point at; the clause introducing
 personas, since the dispersion result is stated in terms of them; and the scope
 paragraph.
 
-**The opening.** The draft you wrote opens on a May 2026 incident involving
-OpenAI agents, a messaging board and Hugging Face, with the quotations left as
-placeholders. It is not here, for two reasons, and the decision is yours. It
-needs an exact citation before it can be used at all. And it is about agents
-coordinating an attack, where this thesis measures 24 agents estimating
-numbers. If you keep it, it is one sentence at the front, and the first
-paragraph then needs "for instance" rather than a fresh start. At 794 words
-the chapter is already over budget, so it would have to replace something.
+**The opening — now in, synced from Pages on 18 December.** The May 2026
+incident involving OpenAI agents, a messaging board and Hugging Face opens the
+chapter, carried over from `Thesis Draft_AS20261218.pages`. Synced close to
+verbatim; the only changes were "laid siege to" for "took siege of", the
+capitalisation of Hugging Face, and "simply to influence or coordination" for
+"to simply influence or coordination". The following paragraph gained "The
+problem is general." so it generalises from the incident rather than restarting.
+
+Three things still outstanding on it, all hers to settle:
+
+- **The two "xxxxx" placeholders are quotations that do not exist yet**, and
+  the incident needs an exact citation before any of it can be used. This is a
+  submission blocker, not a polish item.
+- **The subject does not match the study.** It is about agents coordinating an
+  attack; this thesis measures 24 agents estimating numbers. The last sentence
+  carries that weight on its own.
+- **It costs 87 words on a chapter already over budget**, taking the body from
+  966 to 1,053 — about 4.2 double-spaced pages against the guidance's 2.0. If
+  the chapter has to come down, this paragraph and the scope paragraph are the
+  two candidates that do not break an argument.
 
 **Numbers used, and where they come from.** WOA zero and revision under 2% —
 §6.2, §6.5. 57.4% / 10% — §5.7. Adoption 19.2 → 3.2 — Table 7, §6.4. Probe
