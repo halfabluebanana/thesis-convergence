@@ -62,18 +62,24 @@ model, one task family, 24 agents. Source: deck 16.*
 
 ## 7.3 Future directions
 
-*To draft, ~150 words. Three, in order of what each would cost.*
+*To draft, ~150 words. Four, in order of what each would cost.*
 
-1. **Fix the replay arm's source before building it.** The feed is yoked to
+1. **Re-specify H2 so that it survives a floor of zero.** The hypothesis is a
+   ratio, replay − severed as a share of live − severed, and both terms came
+   back at exactly zero, so it cannot be computed as worded (§2). A difference
+   rather than a share would have been evaluable on this data. Any future
+   registration of this contrast should state the estimand in a form a point
+   mass does not destroy. This one costs a wording decision and nothing else.
+2. **Fix the replay arm's source before building it.** The feed is yoked to
    severed runs, which makes it cold and seedless at once, so live − replay
    bounds three differences rather than one (§4.1). A yoked control is
    conventionally yoked to the experimental condition; harvesting from a live
    run removes both wrinkles, at the cost of the run-to-run dependence Church
    (1964) warns about.
-2. **Self-reliance under exposure.** A two-round condition in which agents are
+3. **Self-reliance under exposure.** A two-round condition in which agents are
    shown a peer's estimate would measure the quantity §7.1 brackets, and would
    cost a fraction of the pilot.
-3. **Capability and position.** Agent populations are now studied with the
+4. **Capability and position.** Agent populations are now studied with the
    central agent's capability varied against the periphery's. That design
    attributes herding to position rather than to capability, and it assumes a
    baseline it does not run; the floor reported here is that baseline.

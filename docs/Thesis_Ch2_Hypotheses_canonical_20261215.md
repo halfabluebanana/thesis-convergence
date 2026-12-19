@@ -60,12 +60,10 @@ that this chapter states what was predicted and what happened in one place;
 | **H2** | **Not evaluated.** The hypothesis is a ratio — replay − severed as a share of live − severed — and on the registered estimand both terms are exactly zero. A ratio of two zeros is undefined. The data were collected; the hypothesis cannot be computed as worded. |
 | **H3** | **Equivalence established, and uninformative.** Live − replay lies inside ±10 points of Weight of Advice on both the median, [0.0000, 0.0000], and the mean, [−0.0340, +0.0513]. Both arms sit at a median of exactly zero, so the test compares two point masses and would have been satisfied by any pair of arms in which nothing happened. |
 
-**H2 is reported as not evaluated rather than as rejected**, and is not rewritten
-to fit what the data can support. The failure is in the wording — a ratio
-estimand against an outcome that turned out to be a point mass — and §7.2
-records the re-specification it needs. Deleting it, or quietly replacing it with
-a hypothesis about dispersion, is the selective-reporting failure the
-registration exists to prevent.
+**H2 is left as worded rather than rewritten to fit what the data can
+support.** Replacing it with a hypothesis about dispersion would be the
+selective reporting the registration exists to prevent. §7.3 sets out the
+re-specification it needs.
 
 ---
 
