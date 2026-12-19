@@ -180,6 +180,21 @@ another name, which is worth stating plainly: the idea of measuring what agents
 produce before they interact is not new, and this thesis does not present it as
 new.
 
+*Who Convinced Whom* (arXiv:2610.35930) runs the strongest disconnected control
+in this literature. Three agents, all copies of one model, answer across three
+rounds, and twelve in a long-horizon analysis. Every debate effect is reported
+as a difference from a matched reflection condition in which "each agent
+receives the same round message with the other agents' responses removed, for
+the same number of rounds on the same questions". That is a severed baseline
+sustained across rounds rather than a pre-interaction measurement, and it
+settles whether such a control is new. It is not. The paper reports that debate
+raises the rate of unanimous wrong answers by 3.1 to 7.4 points over reflection
+depending on the model, and that peer influence is often fixed before the
+reading agent writes any reasoning of its own. Its questions are
+multiple-choice, so what it measures is whether an answer changed; on a forced
+choice the question of whether agents converge by averaging or by adoption does
+not arise.
+
 *Social Networks of LLM Agents* (arXiv:2607.03695) is the closest structural
 comparator and warrants engagement at length, because the separation it performs
 sounds like the one performed here and is not.
@@ -391,22 +406,31 @@ identical and reciprocity is removed. A population can be at wide attention and
 still be unable to respond to anyone, and the two manipulations are therefore
 orthogonal rather than competing.
 
-What the reviewed work does not contain is the combination: a population of
-agents that converse over multiple rounds, run under a condition that holds
-exposure to the content fixed while removing the ability of that content to be
-responded to, on a task each agent could complete alone, with the disconnected
-baseline sustained across the same number of rounds as the connected conditions
-rather than measured once before interaction begins.
+What the reviewed work does not contain is the middle arm. *Who Convinced Whom*
+(arXiv:2610.35930) already runs a disconnected baseline sustained across
+matched rounds, so the floor condition is theirs rather than new here. What its
+two conditions cannot separate is exposure from reciprocity: an agent either
+reads its peers and is read by them, or neither. The replay arm holds exposure
+to the content fixed and removes only the possibility that what is read was
+produced in response to the reader, which takes a third condition and a feed
+harvested from a prior run. Measuring on a continuous estimate rather than a
+forced choice then makes a further question askable — whether a population
+converges by averaging toward a centre or by adopting a value already held —
+which a multiple-choice outcome cannot distinguish.
 
 The clause about the task is load-bearing. On the hidden-profile,
 social-deduction and coordination environments this literature has standardised
 on, a disconnected agent fails for want of information, so disconnecting it
 measures the difficulty of the task rather than the disposition of the agent.
 Estimation from an agent's own knowledge removes that confound, and is the
-reason a floor is measurable here at all.
+reason a floor is measurable here at all. That separates this design from the
+hidden-profile literature rather than from the nearest work, whose questions
+are answerable alone too.
 
-Three things are therefore not claimed. It is not claimed that no one runs a
+Four things are therefore not claimed. It is not claimed that no one runs a
 disconnected baseline; several studies do, and they are cited above. It is not
+claimed that a sustained, round-matched disconnected baseline is new;
+arXiv:2610.35930 runs one and reports every effect against it. It is not
 claimed that the effect of network shape is an open question; it is not. It is
 not claimed that a two-part decomposition is methodologically new. The claim is
 narrower, and is stated in §1 and tested in §5: that the baseline component in a
@@ -439,11 +463,19 @@ checked, so that nothing here reaches the examiner unverified.
    submission**, since they were transcribed from a reading rather than copied
    from the file.
 
-2. **arXiv:2610.35930, *Who Convinced Whom*.** Flagged unread in the outline and
-   described there as a second floor precedent. It is **not cited in this draft
-   at all**, because I have no verified claim to attach to it. If it is a floor
-   precedent it belongs in §3.3 beside *Not All Flips*, and its absence from
-   §3.6 would make that section overclaim.
+2. ~~**arXiv:2610.35930, *Who Convinced Whom*.**~~ **READ 2026-12-18.** Batra,
+   Khandelwal, Khemani, Thukral, Gumber, Lim, Kumar & Tan, submitted 18 October
+   2026. It is a floor precedent and is now cited in §3.3 and §3.6. Its matched
+   reflection condition — "each agent receives the same round message with the
+   other agents' responses removed, for the same number of rounds on the same
+   questions" — is a sustained round-matched severed baseline, so §3.6 no longer
+   claims one as new. Three agents, copies of one model, three rounds and twelve
+   in the long-horizon analysis. **No yoked, replay or non-reciprocal condition
+   appears anywhere in the paper**, so the middle arm survives as the gap.
+   Its questions are multiple-choice, which also keeps §5.6 out of its reach.
+   The quoted control sentence and the 3.1–7.4 point unanimity figures were
+   taken from the PDF text; **check them against the published version before
+   submission**, and get the full reference.
 
 3. **Cameron, Gelbach & Miller (2008).** §3.5 states plainly that it is unread.
    The procedure is correctly described at the level of its reputation. Confirm
