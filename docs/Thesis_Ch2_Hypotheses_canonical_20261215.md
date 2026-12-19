@@ -118,5 +118,5 @@ probe **neither has an entry in this chapter and neither should acquire one.**
    above.
 2. **H1's "binary grid" wording** commits the hypothesis to the adoption
    threshold surface, where §4.4 makes the median primary. That mismatch is in
-   the registered text and is left as registered; §6.3 reports the grid and §6.2
+   the registered text and is left as registered; §6.4 reports the grid and §6.2
    the median, so both are available and neither is privileged after the fact.
