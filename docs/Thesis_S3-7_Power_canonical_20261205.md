@@ -217,3 +217,35 @@ the distribution and not about whether the arms are separable. Two cells with th
 same median can differ in how much of their mass sits near 1.0. Worth a sentence
 in §3.7.5 once the pilot shows what the distributions actually look like — I have
 not added one, because writing it now would mean guessing.
+
+
+---
+
+## 3.7.5 Post-pilot: the stand-in power calculation for H3
+
+*Added 20 December 2026, after the pilot. Not part of the 5 December
+registration.*
+
+The registered power quantities need ten runs per arm and could not be computed
+(Appendix B, deviation 9). The substitute reported in §6.3.1 treats the nine
+non-degenerate temperature × heterogeneity cells as stand-in clusters and asks
+what paired difference that design could detect.
+
+The between-cell standard deviation of the live − replay difference is 0.1099
+across the nine cells (Table 6a). For a paired comparison at 80% power and
+α = .05 two-sided, with eight degrees of freedom:
+
+> MDE = (t₍.₉₇₅, ₈₎ + t₍.₈₀, ₈₎) × SD / √n
+> = (2.306 + 0.889) × 0.1099 / 3
+> = **0.117 of Weight of Advice**
+
+against a registered smallest effect size of interest of 0.10. The pilot
+therefore could not reliably distinguish a difference at the bound from no
+difference.
+
+Two caveats attach to the figure. It is computed from variation between
+experimental conditions, not between independent repetitions of one condition,
+which is the quantity the registration asks for; and the nine cells are not
+independent, since they share agents and a single run per arm. It is reported as
+an indication of the pilot's precision rather than as the registered power
+analysis.
