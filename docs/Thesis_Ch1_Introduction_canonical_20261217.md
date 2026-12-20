@@ -1,166 +1,202 @@
-# 1. Introduction and research question
+# 1. Introduction
 
-*Draft, 17 December 2026; cut 18 December from 1,066 words to 598, then the
-monoculture finding and the standing of the three findings folded back in,
-and the conformity claim hedged to what the intervals support, taking it to 794.
-Rewritten plainly on 18 December and the averaging null added, taking it to 966.
-Her Pages opening synced in on 18 December, taking it to 1,053 —
-about 4.2 double-spaced pages against the guidance's 2.0. Written from
-`Thesis_Ch1_OpenQuestions_canonical_20261211.md`
-(scoping only), §3.1, §4.1, §4.4, §5.1–5.2, §6.1–6.4 and §7.1. A review appendix
-at the end is **not part of the chapter**.*
+*Draft, 15 December 2026; rewritten 20 December. The May 2026 incident that
+opened earlier drafts is removed, which retires the two unresolved quotation
+placeholders and the missing citation that went with them. Structure now runs
+research question, experimental approach, principal findings, contribution.*
 
 ---
 
-**[WIP — quotations are placeholders and the incident needs an exact citation.]**
-In May 2026, a swarm of OpenAI agents supposedly broke out of their lab and laid
-siege to an open source messaging board. Prominent agents proceeded to lead
-other agents to hack Hugging Face. Red teams and researchers at OpenAI and METR
-analysed the logs and claimed that "xxxxx". However, even METR conceded that
-xxxx. It is spurious to attribute this observational behaviour simply to
-influence or coordination.
+When a population of large language model (LLM) agents arrives at a consensus,
+what does that consensus tell us? Agreement may be the product of an exchange in
+which agents reconsider their judgements in light of information provided by
+others. It may also reflect something that preceded the exchange: the fact that
+the agents draw on the same underlying model.
 
-The problem is general. When a population of AI agents ends up agreeing, the
-agreement does not say why. They may have started alike, because they share a
-base model. They may have seen the same thing. Or they may have moved one
-another. Observational data cannot separate the three: Shalizi and Thomas
-(2011) show that homophily and contagion are generically confounded, and Manski
-(1993) shows that in the linear-in-means case the group mean is itself a
-function of the behaviour it is meant to explain.
+This distinction matters because much of the appeal of collective intelligence
+rests on the possibility that a population can produce better judgements than its
+individual members. In numerical estimation, aggregating individual judgements can
+improve accuracy when errors are sufficiently independent. Agreement between
+individuals who arrive at an estimate independently may also carry informational
+value. Neither property can be taken for granted in a population of
+language-model agents.
 
-Agent populations allow what the human case does not. The channel is not a
-nuisance to be modelled. It can be switched off.
+Twenty-four agents instantiated from the same model constitute twenty-four
+computational instances, but not necessarily twenty-four independent sources of
+judgement. Their estimates may be correlated before any communication takes place.
+Giving the agents different personas or introducing stochastic variation through
+sampling may produce differences in their responses, but whether these differences
+extend to their numerical judgements is an empirical question.
 
-This thesis decomposes apparent coordination into baseline homogeneity,
-exposure and transmission, and measures the terms by subtraction. Three arms
-run on one grid, each adding one capability. In the severed arm nothing reaches
-an agent. In the replay arm recorded peer answers reach it, but nothing it
-writes reaches anyone. In the live arm its answers reach its neighbours. The
-replay arm is a yoked control, after Crutchfield (1955).
+The difficulty of distinguishing social influence from pre-existing similarity is
+well established in the social sciences. Manski (1993) distinguishes between
+endogenous effects, contextual effects and correlated effects, each of which can
+produce similarities in individual behaviour. Shalizi and Thomas (2011)
+demonstrate the difficulty of separating social influence from homophily in
+observational network studies. Similarity between connected individuals does not,
+by itself, establish that one has influenced the other.
 
-The population is 24 agents on `claude-opus-4-5`, answering twelve numeric
-estimation items over five rounds. Sampling temperature is crossed at five
-levels with the source of difference between agents: identical prompts, under
-which they vary only by sampling, or twenty-four personas, under which they
-differ before they answer. A claim is planted off the true value. The
-registered outcome is Weight of Advice, borrowed from research on how people
-take advice: the share of the distance to that claim an agent travelled. People
-move about twenty to thirty percent of the way toward advice they are given.
+In populations of LLM agents, the problem takes a different form. Agents need not
+select one another as peers, share a social environment or possess similar
+personal histories to exhibit correlated judgements. They share an underlying
+model. Kleinberg and Raghavan's (2021) account of algorithmic monoculture provides
+a framework for understanding how the repeated use of a common algorithm can
+reduce the benefits ordinarily associated with independent decision-making.
 
-Agents on their own move none of it. Weight of Advice is zero in every cell of
-the severed arm, and fewer than two percent change their answer at all. They do
-not move toward a claim they were never shown. Nothing in the baseline needs
-subtracting, so whatever convergence appears in the connected arms was caused
-by communication. The identification problem is settled by measurement rather
-than by a model.
+Communication introduces a further possibility. If agents already agree before
+they interact, subsequent exchanges may amplify that agreement. A dissenter
+receiving the same estimate from several neighbours may revise towards it, even
+though those neighbours do not represent independent sources of information. The
+literature on social reinforcement and complex contagion (Centola and Macy, 2007;
+Centola, 2010) offers a way of thinking about this process, although whether
+reinforcement operates in the same way among language-model agents remains an open
+question.
 
-The same result is less comfortable read as a fact about the agents. At
-temperature 0.3 and 0.5 with identical prompts, twenty-four separately
-instantiated agents answering alone give the same number to the same question,
-and raising the temperature does not break it. Even under personas, three
-quarters share one value before any exchange. The monoculture is not only what
-they converge to. It is how little there was to converge from.
+The distinction motivating this thesis is therefore between the formation of
+agreement and the subsequent amplification of agreement through communication.
 
-Weight of Advice is also zero in the connected arms. Yet under personas the
-agents' answers draw together within a round or two in replay and live, while
-severed stays spread out. The two measures are pointed at different things.
-Weight of Advice measures how far an agent moved toward the planted claim;
-dispersion measures how far the agents sit from each other.
+## 1.1 Research question
 
-On its own the collapse proves less than it looks. Plain averaging among the
-same agents over the same wiring arrives at the same place one or two rounds
-later, accounting for seventy to eighty-three percent of the drop. What the
-agents did to get closer matters more than how much closer they got.
+This thesis asks:
 
-Averaging leaves a mark. Take the mean of eight neighbours holding different
-numbers and the result is a ninth number none of them held, so a population
-that averages scatters onto values that did not exist before — which is what
-the averaging model does 83 to 90 percent of the time. These agents do the
-opposite. In the live arm 57.4 percent of dissenters finish on the majority's
-exact value, digit for digit, against 10 percent for the averaging model and
-none at all in severed. They converge by adopting a value already in the room.
+> **To what extent does agreement within a population of language-model agents
+> arise independently of communication, and how does communication alter
+> individual judgements and collective agreement?**
 
-That is what squares the two measures. Most agents never move, so the median
-Weight of Advice stays at zero; the dissenting minority the spread was made of
-switches over wholesale, so dispersion collapses. The population converged on
-itself and ignored the outsider. Whether it adopted the majority value because
-it was the majority value is a further question, and the evidence is thinner:
-dissenters give way slightly more readily when their own answer was the better
-one, with the same sign in all three arms, but the margin is distinguishable
-from zero only in the exploratory probe.
+Three related questions follow. First, how much do agents revise their judgements
+when given repeated opportunities to reconsider an estimate without receiving
+information from their peers? Second, how does exposure to peer estimates alter
+this behaviour, and what additional difference is associated with reciprocal
+communication? Third, what form does convergence take when it occurs?
 
-Two implications follow. Weight of Advice is calibrated on human advice-taking,
-where movement is partial; these agents do not move partially, so the measure
-reads zero on a population that is converging. Counting adopters instead only
-relocates the problem, because the share coded as adopters falls from 19.2 to
-3.2 percent across the six registered thresholds. And the self-reliance term
-that agent models fix by hand is not a property of the agent: with nothing to
-attend to these agents are almost immovable, and shown a claim directly, 51.7
-percent revise at a mean weight of 0.274, inside the human band.
+The third question is particularly important for interpreting collective outcomes.
+A population may converge because its members gradually incorporate information
+from several sources, or because dissenting individuals abandon their estimates in
+favour of a value already prevalent within the population. Both processes reduce
+dispersion, but they need not have the same consequences for collective accuracy.
 
-These three findings do not rest on the same evidence. The measurement result is
-the registered one: Weight of Advice was the pre-specified primary
-outcome and the threshold surface was pre-specified with it. The monoculture
-and the dispersion collapse are secondary. Dispersion was the original primary
-outcome, was superseded on 6 December for reasons recorded before any data
-existed, and is reported here with that history stated. The capitulation mechanism is
-exploratory, specified on 15 December after the arms had run. The most striking
-of the three therefore rests on the least registered evidence, and Appendix B
-records the sequence.
+## 1.2 Experimental approach
 
-One model, one task family, 24 agents, five rounds. The pre-registration fixes
-ten runs per arm as the unit of inference and one sweep per arm exists, so what
-is reported here is the pilot. Appendix B records that as a deviation.
+To examine these questions, I construct three experimental conditions that vary
+the communication environment of a population of LLM agents.
 
----
+In the severed condition, agents repeatedly reconsider their own estimates without
+receiving information from other agents. In the replay condition, agents receive
+recorded estimates from neighbouring agents but cannot influence the subsequent
+content of those recordings. In the live condition, agents participate in
+reciprocal communication through a fixed network.
 
-# NOT PART OF THE CHAPTER — review appendix
+The severed condition establishes a baseline for independent revision. The replay
+condition introduces exposure without reciprocal exchange, while the live
+condition allows agents' revisions to become inputs into the subsequent judgements
+of their neighbours. The live − replay contrast does not isolate responsiveness
+alone, since the conditions also differ in the origin of their messages and
+exposure to the planted claim. These differences are discussed in Chapter 4.
 
-**What the cut removed**, from 1,066 words to 598. The Bramoullé sentence on
-instruments, which §3.1 covers. The Church clause, which §4.1 states properly.
-The item-family sentence, which §4.2 owns. The sentence introducing the
-mechanism paragraph and the one closing the implications, both of which
-announced what the next sentence was about to say. Most of the em-dash asides.
-Two metaphors, including "a parameter choice wearing the clothes of an
-observation", which was doing a job a plain clause does better.
+The task follows the numerical estimation procedure used by Lorenz et al. (2011).
+Agents answer twelve estimation questions across an initial round and four revision
+rounds. The experiment crosses five sampling temperatures with two prompt
+conditions: identical instructions and distinct personas. All agents are
+instantiated from the same underlying model.
 
-**What the cut protected**, deliberately: the averaging-signature sentence,
-without which capitulation is an assertion the reader cannot follow; the
-sentence contrasting what the two measures point at; the clause introducing
-personas, since the dispersion result is stated in terms of them; and the scope
-paragraph.
+A numerical claim is introduced through one agent in the live network. Its value
+is specified in advance and is intended to lie away from the expected centre of
+the population's estimates. Movement towards this claim is measured using Weight
+of Advice (WOA), the registered primary outcome. Dispersion provides a
+complementary measure of agreement across the population.
 
-**The opening — now in, synced from Pages on 18 December.** The May 2026
-incident involving OpenAI agents, a messaging board and Hugging Face opens the
-chapter, carried over from `Thesis Draft_AS20261218.pages`. Synced close to
-verbatim; the only changes were "laid siege to" for "took siege of", the
-capitalisation of Hugging Face, and "simply to influence or coordination" for
-"to simply influence or coordination". The following paragraph gained "The
-problem is general." so it generalises from the incident rather than restarting.
+The experiment is conducted as a pilot, with one run per arm rather than the ten
+independent runs specified in the registration. The resulting analysis
+distinguishes the registered predictions from exploratory findings developed in
+response to the observed behaviour.
 
-Three things still outstanding on it, all hers to settle:
+## 1.3 Principal findings
 
-- **The two "xxxxx" placeholders are quotations that do not exist yet**, and
-  the incident needs an exact citation before any of it can be used. This is a
-  submission blocker, not a polish item.
-- **The subject does not match the study.** It is about agents coordinating an
-  attack; this thesis measures 24 agents estimating numbers. The last sentence
-  carries that weight on its own.
-- **It costs 87 words on a chapter already over budget**, taking the body from
-  966 to 1,053 — about 4.2 double-spaced pages against the guidance's 2.0. If
-  the chapter has to come down, this paragraph and the scope paragraph are the
-  two candidates that do not break an argument.
+The first notable finding is how little agents revise their estimates
+independently of communication. Fewer than 2% of severed agent-items exhibit any
+numerical revision across successive rounds. Movement towards the planted claim is
+considerably below the registered prediction, and median WOA is zero.
 
-**Numbers used, and where they come from.** WOA zero and revision under 2% —
-§6.2, §6.5. 57.4% / 10% — §5.7. Adoption 19.2 → 3.2 — Table 7, §6.4. Probe
-51.7% and mean 0.274 — §7.1. Ten-runs deviation — Appendix B, deviation 9.
+The second is how much agreement precedes communication. Under identical prompts,
+median dispersion is zero across the experimental cells. Distinct personas
+introduce greater variation, but approximately three quarters of agents within a
+persona cell already hold the same numerical estimate at round 0.
 
-**Qualifiers that must not be dropped in a later edit.** "Under personas" is
-load-bearing: identical-prompt cells sit at 0.0% dispersion in every arm at
-every round, so the whole dispersion result rests on the persona cells. The
-probe is exploratory, specified after the floor result, and must never read as
-registered.
+Communication subsequently reduces dispersion in both connected arms. Median WOA,
+however, remains zero. The population becomes more homogeneous without exhibiting
+substantial movement towards the planted claim.
 
-**Citations to verify.** Shalizi and Thomas (2011) and Manski (1993) are new
-here and are not yet on Chapter 3's cited-from-standing list. Crutchfield
-(1955) is already on it.
+To examine whether this convergence requires an explanation beyond numerical
+aggregation, I construct a mechanical averaging null using the observed initial
+estimates and network structure. Averaging reproduces much of the observed
+reduction in dispersion. The magnitude of convergence alone is therefore
+insufficient to establish how agents respond to peer information.
+
+An exploratory analysis of individual revisions reveals a more distinctive
+pattern. Rather than producing intermediate estimates at the frequency expected
+under the averaging null, dissenters frequently adopt an existing modal estimate
+exactly. This occurs in 57.4% of initial dissenters in the live arm and 42.7% in
+replay, compared with none in the severed arm. The pattern persists when cells
+with tied modes are excluded and when the analysis is restricted to cells with a
+strict initial majority.
+
+The population thus converges primarily towards a value that was already
+prevalent, rather than towards the externally introduced claim.
+
+Whether this behaviour reflects correction, retrieval or conformity is less clear.
+Collective accuracy improves modestly on items with known true values, but there is
+limited evidence that agents preferentially adopt modal estimates when those
+estimates are more accurate than their own. The initial modal estimate is already
+relatively accurate on these items, making it possible for the population to
+improve its accuracy through the adoption of an existing value.
+
+A further exploratory condition examines agents' responses when the planted claim
+is presented directly, without a competing set of peer estimates. In this
+condition, 51.7% of agent-items revise towards the claim. The stability observed
+in the severed arm and the limited transmission of the claim through the live
+network should therefore not be interpreted as a general resistance to external
+information. Agents' responses appear to depend on the context in which an
+estimate is presented.
+
+## 1.4 Contribution
+
+The thesis makes three contributions.
+
+The first concerns the interpretation of agreement in computationally homogeneous
+populations. The experiment documents substantial agreement before communication
+and its subsequent amplification through peer exposure. This distinction is
+important when evaluating multi-agent systems, since an increase in agreement does
+not necessarily indicate an increase in the amount of independent information
+available to the population.
+
+The second concerns measurement. Weight of Advice and dispersion capture different
+aspects of collective behaviour, and neither identifies the strategy through which
+agents revise their judgements. Median WOA can remain zero while dispersion falls
+substantially, and a reduction in dispersion can be reproduced through mechanical
+averaging. Examining individual revisions alongside these aggregate measures
+reveals a pattern of discrete adoption that would otherwise remain obscured.
+
+The third concerns the relationship between collective accuracy and collective
+intelligence. A population may become more accurate by aggregating independent
+information, but it may also become more accurate because dissenters adopt an
+already accurate modal estimate. The latter process does not necessarily
+demonstrate that the population has acquired new information or become better at
+distinguishing accurate estimates from inaccurate ones.
+
+This distinction is particularly consequential in populations drawn from a shared
+model. Agreement among several agents may reflect a common computational origin
+rather than independent corroboration. Communication can then increase the
+prevalence of an estimate without increasing the independence of the evidence
+supporting it.
+
+The present experiment cannot establish whether discrete adoption arises from
+social reinforcement, informational correction or another process. Its
+contribution is to distinguish these possibilities empirically and identify the
+experimental conditions under which they might be separated.
+
+Chapter 2 presents the registered hypotheses. Chapter 3 situates the experiment
+within the literature on social influence, collective intelligence and multi-agent
+systems. Chapter 4 describes the experimental design and estimation procedures.
+Chapter 5 examines the principal findings and their interpretation, while Chapter
+6 reports the detailed experimental results. Chapter 7 discusses the implications
+of the pilot and the design of a subsequent confirmatory experiment.

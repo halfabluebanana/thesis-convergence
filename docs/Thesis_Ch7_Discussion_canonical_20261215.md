@@ -72,7 +72,7 @@ model, one task family, 24 agents. Source: deck 16.*
    mass does not destroy. This one costs a wording decision and nothing else.
 2. **Fix the replay arm's source before building it.** The feed is yoked to
    severed runs, which makes it cold and seedless at once, so live − replay
-   bounds three differences rather than one (§4.1). A yoked control is
+   covers three differences rather than one (§4.1). A yoked control is
    conventionally yoked to the experimental condition; harvesting from a live
    run removes both wrinkles, at the cost of the run-to-run dependence Church
    (1964) warns about.
