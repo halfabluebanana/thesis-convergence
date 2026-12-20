@@ -18,7 +18,7 @@ and include the review appendices, which are not part of the chapters.*
 | 5 | Analysis | 10 pp | 4,206 | Rewritten 15 Dec, renumbered 17 Dec |
 | 6 | Results | 2 pp | 2,435 | Rewritten 15 Dec, renumbered 17 Dec |
 | 7 | Discussion | 2 pp | 1,079 | §7.1 only |
-| 8 | Conclusion | 1 pp | — | **Does not exist** |
+| ~~8~~ | ~~Conclusion~~ | — | — | **Dropped 20 December — the thesis ends at Chapter 7** |
 | A | Power and the design effect | — | 2,018 | Drafted |
 | B | Pre-registration and deviations | — | 2,000 | **Created 15 Dec** |
 
@@ -111,7 +111,7 @@ point for the references section rather than something to delete unread.
 
 1. ~~**Chapter 1**~~ — drafted 17 Dec. What remains is a 378-word cut and the
    decision on the opening anecdote.
-2. **Chapter 8** and the **abstract**, about 1.5 pages.
+2. The **abstract**. Chapter 8 was dropped on 20 December; Chapter 7 closes the thesis.
 3. **§7.2 and §7.3**, about 300 words.
 4. **References**, roughly 28 sources. Six are cited from standing rather than
    from reading — Golub & Jackson (2010), DeGroot (1974), Friedkin & Johnsen

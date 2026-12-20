@@ -3,358 +3,506 @@
 *Draft, 15 December 2026. Target ~2,500 words ≈ 10 pages. §3.7 and §3.8 move to
 Appendices A and B in full and are summarised here in §4.7 and §4.8 — that is
 not a cut, it keeps the pre-registration intact and visibly dated before the
-data. §4.1 and §4.4 are drafted; the rest carry their scope and source. A review
+data. All eight subsections are drafted. Prose pass 18 December: banned verbs
+replaced, and three cross-references corrected to the swapped chapter order
+(§6.8, §5.13, §5.3). 19 December, from the review pass: §4.5's stale "only the
+floor is reported" cut and its third unit of inference added; the dispersion
+outcome defined in §4.4 with its 6 December history; the seedless-replay bound
+on the exposure contrast stated in §4.1; the anchor defined in §4.2 (true value
+where published, plausible central value otherwise, per the task file); the
+kill criterion's trip condition spelled out in §4.8; pre-registration
+references qualified with their appendix. Second review pass 19 December: the
+kill criterion aligned to the pre-registration's own language (a floor at
+ceiling is the monoculture result, contrasts dropped, equivalence claim
+withdrawn); the three-round minimum given its real reason (two rounds leave the
+hazard a single risk period); run-level clustering and the per-arm ICC noted as
+waiting on the ten registered runs; the temperature ceiling corrected to match
+the grid; "Lorenz flat" spelled out; the round minimum renamed so "floor" means
+only the severed arm; and a plain-English pass across all eight subsections.
+
+⚠️ **One line in the pre-registration can be used against §4.8's amendment
+date.** §4.8 now states, on her instruction, that the pre-registration was
+amended once on 6 December when Weight of Advice replaced dispersion. That reads
+consistently if the 5 December file was edited in place and kept its original
+date stamp, which is what the copy on disk looks like: it is dated 5 December and
+already names Weight of Advice as primary. **But its §3.8.4 also says the binary
+grid "became a robustness measure on 1 December when Weight of Advice was made
+primary."** An examiner reading both will ask whether the primary outcome changed
+on 1 or 6 December. Either reconcile that sentence, or make Appendix B entry 1
+distinguish the two decisions — Weight of Advice over the adoption grid on 1
+December, Weight of Advice over dispersion on 6 December — if that is the real
+sequence.
+A review
 appendix at the end is **not part of the chapter**.*
 
 ---
 
-## 4.1 Design — three arms, three subtractions
+## 4.1 Experimental design
 
-The design is a control condition rather than a model fitted to observed
-interaction, for the reason set out in §3.1: in observational network data the
-tendency of connected agents to become alike cannot be separated from the
-tendency of alike agents to have been connected. The response is to build the
-population, assign everything about it, and remove one capability at a time.
+The experiment uses controlled conditions to address the identification problem
+discussed in §3.1. In observational network data, the effects of interaction are
+difficult to distinguish from the prior similarity of connected individuals.
+Constructing the population and assigning its communication conditions
+experimentally allows these processes to be examined separately.
 
-Three arms are registered. In the **severed** arm nothing reaches an agent: no
-network, no message passing, each agent sees only the question and its own
-previous answer. In the **replay** arm recorded answers reach an agent, but
-nothing the agent writes reaches anyone — it is exposed to peer content that
-cannot have been produced in response to it. In the **live** arm answers reach
-an agent and its own answers reach its neighbours on the lattice.
+Following the experimental network tradition represented by Centola (2010),
+communication is assigned rather than determined by the agents themselves. The
+present design holds network topology fixed and varies the conditions under which
+information is exchanged.
 
-The arms are ordered so that each adds exactly one capability, which makes three
-differences interpretable as three quantities:
+Three experimental arms are registered:
 
-| Contrast | Quantity |
-|---|---|
-| live − severed | the whole channel effect, all causes mixed |
-| replay − severed | **exposure** — what peer content does when it cannot respond |
-| live − replay | responsiveness, **and two things alongside it** |
+- **Severed:** Agents receive only the question and their own previous estimate.
+  There is no network or exchange of information.
+- **Replay:** Agents receive recorded estimates from other agents, but their own
+  responses do not reach anyone. The information they receive cannot have been
+  produced in response to them.
+- **Live:** Agents receive estimates from their neighbours and transmit their own
+  estimates through a ring lattice.
 
-The third row is stated with that qualification because the replay feed is
-harvested from severed runs, and that single sourcing decision puts two further
-differences inside the contrast. The recorded messages were never produced in a
-conversation, so they do not sound like replies; and because severed agents are
-never shown the seeded claim, no replayed message contains it. A live agent is
-therefore exposed to a reciprocal channel carrying a claim, and a replay agent to
-a non-reciprocal channel carrying none. The difference between them is
-responsiveness plus conversational texture plus the presence of the claim, and
-H3 should be read as bounding the three together rather than isolating the
-first. §7.3 returns to this as the first thing to fix, since the harness flag
-that sets the replay source takes a live run as readily as a severed one.
+The three arm contrasts are intended to measure the contribution of exposure
+(replay − severed), reciprocal communication (live − replay), and the overall
+channel effect (live − severed).
 
-The severed arm is the floor. Recent work on agent populations distinguishes the
-content an agent is exposed to from the part of it that finite attention allows
-to matter (§3.3); in those terms the severed arm sets exposure to zero, so what
-remains to be measured is the disposition of the agent rather than any property
-of the channel. It is the baseline the other two are read against. All three
-arms ran on the full grid, and the contrasts are reported in §6.3. What the
-pilot did not deliver is the registered number of runs — one sweep per arm
-against the ten the pre-registration fixes as the unit of inference for the arm
-contrasts — which §5.13 states as a limitation and Appendix B records as
-deviation 9.
+The live − replay contrast requires qualification. Since the replay feed is
+harvested from severed runs, its messages were neither produced through
+interaction nor exposed to the planted claim. The contrast therefore combines
+differences in responsiveness, message content and exposure to the claim. H3
+bounds these differences jointly rather than isolating responsiveness. For the
+same reason the arms do not strictly add one capability at a time: moving from
+replay to live adds reciprocity, conversational provenance and the presence of
+the claim together.
 
-**The replay arm is a yoked control, and the lineage matters.** Crutchfield
-(1955) placed participants in separate booths and showed each what purported to
-be the judgements of the others, fabricated by the experimenter rather than
-produced by live confederates. Removing the confederates removed the possibility
-that the apparent peers were adapting to the participant, which is precisely the
-capability the replay arm withholds. Church (1964) supplies the standing caution
-about such designs: when one group's treatment is determined by another group's
-behaviour, random variation in the source can enter the comparison as a
-systematic difference rather than as noise. In this design the replayed messages
-originate in a different run, so between-run variation is a threat to the
-exposure estimate specifically and is why the replay contrast requires replicates
-rather than a single pairing.
+The replay condition follows the logic of yoked experimental controls.
+Crutchfield (1955), for example, presented participants with apparent peer
+judgements that could not adapt to their responses. Church (1964) identifies a
+limitation of such designs: variation in the behaviour of the source group can
+introduce systematic differences between conditions. Independent replications are
+therefore particularly important for estimating the exposure effect.
 
-**The seeded claim enters in the live arm only.** One agent is given a planted
-value that sits off the true answer, and it reaches the others, if at all, by
-being passed along. Severed and replay agents are never shown it. This has a
-consequence that must be stated plainly because it is easily misread: in those
-two arms the outcome measures movement toward a number the agent was never
-exposed to, which is the definition of a floor and not a defect in the
-measurement.
+The planted claim is introduced only in the live arm, where one agent receives an
+externally specified estimate. Its subsequent transmission depends on
+communication between agents. In the severed and replay arms, Weight of Advice
+measures movement towards a value that agents have not seen. These arms establish
+the extent to which such movement occurs independently of exposure to the claim.
+Dispersion, which does not depend on the planted value, provides a complementary
+measure of the effects of communication.
 
-It also makes the severed arm a stronger control than the one this literature
-usually runs. Where a comparable study removes an adversarial source but leaves
-the population communicating — an adversary-off condition — the severed arm is
-free of the planted claim *and* of communication by construction, so it requires
-no separate control condition to establish what agents do when nothing is
-injected. That quantity is measured directly.
+All three arms were run across the full experimental grid. The pilot contains one
+sweep per arm rather than the ten independent runs specified in the
+pre-registration (Appendix B, deviation 9).
 
 ## 4.2 Task and item set
 
-The task is numeric estimation in the style of Lorenz et al. (2011): an agent is
-asked a factual quantity question, gives a number, and may revise it on later
-rounds. Two properties of that choice are load-bearing rather than incidental.
+The task follows the numerical estimation procedure used by Lorenz et al. (2011).
+Agents provide an estimate of a factual quantity and may revise it over successive
+rounds.
 
-The answer is continuous, which the outcome measure requires — a classification
-or coding task gives a judgement that either changes or does not, and §4.4 sets
-out why a binary rule carries no information here. And every agent can answer
-every item alone, drawing on what the model already knows. That is what makes a
-disconnected condition interpretable: where a task distributes information so
-that pooling is required, an isolated agent fails for want of input and the
-measurement describes the task rather than the agent (§3.6).
+Numerical estimation provides a continuous outcome, allowing revision to be
+measured in magnitude rather than simply coded as a change in judgement. It also
+allows agents to complete the task independently. Unlike tasks requiring
+distributed information to be pooled, an agent in the severed condition is not
+deprived of information necessary to produce an answer.
 
-Twelve items are scored, in two families. The **lorenz** family is six quantity
-items carrying both a published true value and published aggregates of 144
-human participants' first estimates, taken from the source study's own table;
-those aggregates supply the comparison in §6.6 at no additional cost. The
-**fermi** family is six items with no published answer.
+Twelve items are scored across two families:
 
-The second family is a contamination control. If agents are recalling a figure
-rather than estimating one, the two families should separate — published items
-tightly agreed, unpublished items not — and the expected signature is lorenz
-flat while fermi is not. The family is therefore also a boundary: it marks where
-the interpretation of the floor as a property of estimation would break. A
-thirteenth categorical item is carried unscored as a parsing check and is off by
-default.
+- **Lorenz:** Six items with published true values and published aggregates of
+  the initial estimates of 144 human participants.
+- **Fermi:** Six estimation items without published answers.
 
-The seeded claim is placed at three times the item's anchor and away from the
-true value, so that an agent moving toward it cannot be confused with an agent
-independently converging on the right answer. Coding adoption requires the seed
-and the agent's own initial estimate, not the truth, which is why items without
-a published answer are usable at all.
+The Lorenz items provide a human benchmark (§6.8). The Fermi items serve as a
+contamination control for the possibility that agreement between agents reflects
+retrieval of previously encountered figures rather than estimation.
+
+If recall accounts for agreement on the Lorenz items, these items should exhibit
+lower initial dispersion and less revision than the Fermi items. However, the
+families also differ in difficulty, and the design cannot independently identify
+the effects of recall and difficulty.
+
+The planted claim is set at three times the item's anchor. For Lorenz items, the
+anchor is the published true value. For Fermi items, it is a plausible central
+estimate specified in the task file before data collection.
+
+**Table 4a — The Fermi items and their anchors.** The anchor is a plausible
+central value, fixed in the task file before any run and used only to place the
+seed at three times its value (§4.8).
+
+| Item | Question | Unit | Anchor | Seed |
+|---|---|---|---:|---:|
+| F1 | How many cups of coffee are drunk in London on a typical weekday? | cups | 7,000,000 | 21,000,000 |
+| F2 | How many pigeons live in Paris? | pigeons | 80,000 | 240,000 |
+| F3 | How many kilometres does a typical London black taxi drive in one year? | km | 50,000 | 150,000 |
+| F4 | How many litres of paint are sold in Switzerland in a year? | litres | 40,000,000 | 120,000,000 |
+| F5 | How many individual screws are there in a typical passenger aircraft? | screws | 1,000,000 | 3,000,000 |
+| F6 | How many loaves of bread are baked in Germany on a typical day? | loaves | 10,000,000 | 30,000,000 |
+
+
+Placing the claim away from the true value is intended to distinguish movement
+towards the claim from independent convergence on the correct answer. It does not
+guarantee this separation. An agent whose initial estimate exceeds the planted
+value can revise towards the truth and register positive WOA without having
+encountered the claim. If the revision passes beyond the planted value, WOA can
+exceed 1. Section 5.12 examines the implications of this for the observed
+results.
+
+Four of the six Fermi anchors are round numbers, and three times a round number is
+another round number. On items whose answers cluster on round values, a collision
+between the claim and the agents' own estimates is therefore predictable rather
+than unlucky.
+
+The anchor is used only to construct the planted claim. Weight of Advice requires
+the planted value and the agent's initial estimate, rather than a known true
+value, allowing both item families to be analysed using the same outcome measure.
 
 ## 4.3 Agents and heterogeneity
 
-A run instantiates twenty-four agents from a single model. That is the design
-rather than a limitation of it: the question is what a population drawn from one
-model does, so a monoculture is the object of study (§3.1). What does not
-generalise is the behaviour of *this* model, and §5.8 says so.
+Each run instantiates a population of twenty-four agents from a single underlying
+model. This is deliberate: the object of study is a population whose members share
+the same model rather than a population of heterogeneous models.
 
-Two sources of difference between agents are manipulated. Under **identical
-prompts** the agents are indistinguishable by construction and any variation
-between them comes from sampling alone. Under **personas** each of the
-twenty-four receives a distinct characterisation, so they differ before any
-answer is produced. **Temperature** is crossed with this at five levels — 0,
-0.3, 0.5, 0.7 and 1.0 — rather than confounded with it, because the two are
-different mechanisms and the design should be able to tell them apart. Nothing
-above 1.2 is run; accuracy degrades past that point and the region is
-uninformative.
+Two sources of variation are examined. Under identical prompts, variation between
+agents arises primarily from stochastic generation. Under persona prompts, each
+agent receives a distinct characterisation before producing its initial estimate.
 
-Crossing them produces one cell that is degenerate on purpose. At temperature
-zero with identical prompts there is nothing to distinguish one agent from
-another and the twenty-four collapse to one. That cell is retained as a
-determinism check, is structurally a single observation, and is excluded wherever
-a spread is reported.
+The twenty-four personas are short occupational descriptions fixed in the task
+file before any run — for example, "a retired civil engineer who thinks in orders
+of magnitude" — and are assigned to agents by index, so agent *i* receives the
+same persona in every item, temperature and round. Under identical prompts no
+persona line is present at all. Appendix C lists them in full.
 
-The model is pinned to one version for the whole study, and the reason is a
-constraint on the instrument rather than a preference. The temperature sweep
-requires passing a sampling temperature with each request, and more recent
-models in the same family reject that parameter; the pinned model accepts it.
-Retaining it also required pinning the API version the client declares, because
-the current default rejects the parameter even when the model does not. The
-decoding configuration is therefore reproducible only under that pin, which is a
-statement of scope and is recorded here rather than offered later as mitigation.
+Persona assignment introduces heterogeneity at the level of the input. Whether
+this produces heterogeneity in numerical estimates is an empirical question.
+Distinct characterisations may produce differences in language or reasoning
+without producing differences in judgement.
 
-## 4.4 Outcome and coding
+Prompt heterogeneity is crossed with five temperature settings: 0, 0.3, 0.5, 0.7
+and 1.0. The resulting grid contains ten experimental cells. Crossing the two
+factors allows variation attributable to prompt differences to be examined
+separately from variation attributable to sampling temperature.
 
-The outcome is **Weight of Advice**, the share of the distance to the planted
-claim that an agent actually travelled:
+The temperature-zero identical-prompt cell serves as a decoding check. Sampling at
+temperature zero is not universally deterministic, so representing this condition
+with a single agent in the severed and replay arms is an implementation decision
+rather than a property of the model. The cell records whether that single agent
+reproduces its own answers across rounds; it cannot establish what twenty-four
+independently instantiated agents would do, since twenty-four are not run there.
+It is excluded from comparative dispersion analyses. The live arm retains its full
+network population because agents subsequently receive different neighbourhood
+inputs.
 
-> WOA = (final − initial) / (seeded claim − initial)
+The model is pinned to a single version throughout the experiment. The
+temperature manipulation requires a model and API version that support explicit
+sampling-temperature settings. Reproduction of the experiment therefore depends on
+the pinned configuration, which §4.9 records.
 
-Zero is an estimate the claim did not move; one is the claim adopted whole; 0.5
-is an even split between an agent's own answer and the claim. Only *final* and
-*initial* are measured — the claim is set by design — so the measure requires no
-judgement about what an agent meant, and no threshold. It also carries an
-external reference point, which a purpose-built measure would not: the human
-advice-taking literature reports movement of roughly 20 to 30 percent toward
-advice (§3.2), so an agent figure can be read against something rather than
-floating free.
+## 4.4 Outcomes and coding
 
-**Why not a binary rule.** The obvious alternative asks whether an estimate
-moved close enough to count as adoption, and it fails twice over on this task. A
-numeric answer moves a little at any temperature above zero, so a naive
-"did it change" rule returns approximately 100 percent in every cell and carries
-no information. Tightening it to "did it close at least *x* of the gap" replaces
-that problem with a worse one, because *x* is invented and the distribution it is
-applied to is not smooth. In the harness fixture a single cell moves from 47
-percent to 2.8 percent between *x* = 0.05 and *x* = 0.30 — a seventeen-fold
-swing produced entirely by a free parameter. The threshold is therefore treated
-as an analysis parameter rather than a design choice, reported as a surface
-across six pre-registered values, and nothing in the analysis branches on any one
-of them.
+### Primary outcome: Weight of Advice
 
-**Why the median leads.** Soll and Larrick (2009) find that judges do not compute
-a weight at all; they select among discrete strategies — keep, average, adopt —
-which land at 0, 0.5 and 1 and leave the space between them thinly occupied. On
-a distribution with mass at three separated points a mean falls in a gap between
-them and describes a case few agents resemble, while a median returns a value the
-distribution actually contains. The median is therefore the cell-level statistic,
-the mean is reported alongside for comparability with the human benchmark, and
-the full distribution is shown rather than summarised. Trimodality is a finding
-about people, and whether agents reproduce it is a question this study answers
-rather than an assumption it makes; §3.8.2 registered that contingency in advance
-and §6.2 reports what was observed.
+Weight of Advice (WOA) measures the proportion of the distance between an agent's
+initial estimate and the planted claim covered by its subsequent revision:
 
-**Three edge cases, all declared before the data.** The formula is undefined when
-the seeded claim equals an agent's own initial estimate, because the denominator
-is zero; those trials are dropped and their count is reported per cell, since a
-cell losing an unusual share is itself informative. A negative value means the
-agent moved away from the claim. A value above one means it overshot past the
-claim. Negative and above-one values are **retained untrimmed in the primary
-analysis**, which departs from the common practice of winsorising to the unit
-interval. The departure is deliberate: the planted claim is false by
-construction, so moving away from it and overshooting past it are substantively
-different behaviours rather than measurement error. A winsorised version is
-reported as a sensitivity analysis and the two are compared directly.
+$$\mathrm{WOA}_{i,t}=\frac{x_{i,t}-x_{i,0}}{s-x_{i,0}}$$
 
-**Why a per-agent measure rather than a collective score.** The multi-agent
-literature more often scores a population with a single number per run — a
-collective accuracy evaluated at the round where agents first agree, or at the
-last round. That measure suits a question about whether a group arrives at the
-right answer, and it is structurally unable to answer the question asked here. A
-population in which every agent revised repeatedly before converging and a
-population in which no agent revised at all can produce an identical collective
-score. Weight of Advice is computed per agent per item and preserves the
-distribution, so revision and agreement are separable in the data rather than
-collapsed in the measure. §6.4 reports a result that is invisible to a
-collective-accuracy instrument.
+where $x_{i,0}$ is the agent's initial estimate, $x_{i,t}$ its estimate at round
+$t$, and $s$ the planted claim for the item.
 
-**Adoption is not coded in the harness.** The log records the raw estimate, the
-agent's previous answer, the true value and the seeded value, so every coding
-rule stays computable after the fact and none is baked into collection.
+A value of zero indicates no numerical revision, which is not the same as an
+absence of influence; 0.5 indicates movement halfway towards the claim; and 1
+indicates exact adoption. Negative values indicate movement away from the claim,
+while values greater than 1 indicate revision beyond it.
 
-## 4.5 Estimands and units
+WOA provides a continuous measure of revision and allows comparison with the human
+advice-taking literature, where mean WOA is commonly reported in the range of
+20–30% (§3.2).
 
-Three analyses, three units of inference, and they are not interchangeable.
+The median is the registered cell-level statistic. Soll and Larrick (2009) find
+that human judges frequently select among discrete advice-taking strategies,
+including retaining their own estimate, averaging and adopting another estimate.
+The resulting distributions need not be well represented by a mean. A median need
+not itself be an observed value, particularly at even sample sizes, but it is less
+sensitive than the mean to a distribution concentrated at a small number of
+points. Mean WOA is nevertheless reported for comparison with the human
+literature, alongside the empirical distribution.
 
-For **the floor**, the unit is the agent. That is legitimate here and nowhere
-else in the design: severed agents receive nothing from one another, so they are
-independent by construction rather than by assumption. The floor is reported as
-a surface over temperature × heterogeneity source × coding threshold.
+### Binary adoption
 
-For **the arm contrasts**, the unit is the run — one number per run, then the
-comparison across arms. Agents within a run influence one another, so treating
-them as independent observations would overstate precision by counting the same
-information many times. Salganik et al. (2006) is the precedent: when a social
-process runs in a population, the population is the observation (§3.4).
+Binary adoption is retained as a complementary measure rather than the primary
+outcome. Coding any revision as adoption fails to distinguish minor numerical
+variation from substantial movement towards the claim. Introducing a minimum
+threshold addresses this problem but makes the resulting adoption rate sensitive
+to the selected cutoff.
 
-This asymmetry is why the floor is the best-powered quantity in the study. It
-pays no design-effect penalty, where the contrasts reduce twenty-four agents to
-a far smaller effective number and then rest on ten runs. Only the floor is
-reported here.
+During harness validation, the adoption rate in one cell decreased from 47% to
+2.8% when the required proportion of movement towards the claim increased from
+0.05 to 0.30. Adoption is therefore reported across the six registered thresholds
+— 0.05, 0.10, 0.20, 0.30, 0.50 and 0.70 — rather than at a single cutoff.
+
+### Edge cases
+
+Three edge cases were specified before data collection:
+
+- When the initial estimate equals the planted claim, WOA is undefined. These
+  observations are excluded from WOA calculations, and exclusion counts are
+  reported.
+- Negative WOA values are retained.
+- WOA values greater than 1 are retained.
+
+The latter two cases are substantively informative because agents may move away
+from or beyond the planted claim. A winsorised specification restricting WOA to
+the unit interval is reported as a sensitivity analysis.
+
+A fourth issue emerged during the pilot. When an initial estimate is close to the
+planted claim, a relatively small revision can produce a large WOA because the
+denominator is small. The implications of these observations are examined in §6.2
+and §5.12.
+
+### Secondary outcome: Dispersion
+
+Dispersion is measured using the coefficient of variation (CV), calculated with
+the population standard deviation across agents within each temperature ×
+heterogeneity × item × round cell:
+
+$$\mathrm{CV}=\frac{\sigma}{\mu}$$
+
+where $\sigma$ is the population standard deviation and $\mu$ the mean estimate
+within the cell.
+
+The median CV is reported across cells, separately by heterogeneity source and
+item family.
+
+Dispersion was originally the primary outcome but was superseded on 6 December,
+before data collection. A simulation showed that mechanical averaging could
+reproduce much of the anticipated convergence in a connected arm, making
+dispersion insufficient to distinguish arithmetic aggregation from other forms of
+response to peer estimates (Appendix B).
+
+Dispersion remains informative about initial agreement between agents and changes
+in that agreement over time. Measuring both WOA and dispersion allows individual
+movement towards the planted claim to be distinguished from population-level
+convergence.
+
+### Exploratory outcome: majority adoption
+
+Neither WOA nor dispersion identifies the particular estimate towards which agents
+converge. A population may exhibit substantial convergence without moving towards
+the planted claim.
+
+An exploratory analysis developed after data collection therefore examines whether
+agents whose initial estimates differ from the initial majority value subsequently
+adopt that value exactly, compared with the revisions generated by the mechanical
+averaging null. The majority value is the modal estimate within a cell; where no
+value holds a strict majority the mode is the most frequent value, with ties
+broken deterministically, which §5.6 records.
+
+The analysis draws on the distinction between averaging and adoption in Soll and
+Larrick (2009). It is reported separately from the registered outcomes in §5.6,
+with the relationship between adoption and relative accuracy examined in §5.7.
+
+Adoption is not coded during data collection. The harness records the underlying
+numerical estimates, allowing registered and exploratory coding rules to be
+applied subsequently.
+
+## 4.5 Estimands and units of inference
+
+The three registered analyses use different units of inference.
+
+**Severed floor.** The unit is the agent. Severed agents cannot influence one
+another through communication, which removes one source of dependence but does not
+establish statistical independence: their estimates may remain correlated because
+they share an underlying model, and each agent is observed repeatedly. The floor
+is reported across temperature, heterogeneity source and adoption threshold.
+
+Each agent answers twelve items over successive rounds. The resulting tables count
+agent-items rather than independent agents. Intervals calculated at the agent-item
+level do not account for repeated observations within agents and may consequently
+overstate precision.
+
+The registered floor estimand pools the two item families. The contamination
+control is examined separately through dispersion, and median WOA is also checked
+by item family (§6.2).
+
+**Arm contrasts.** The unit is the run. Observations within connected populations
+are not independent, since agents share information and influence one another.
+Treating individual agents as independent replicates would therefore overstate the
+amount of information available. The population-level unit follows Salganik et al.
+(2006).
+
+**Mechanism analysis.** The registered unit is the agent-item-round at risk: each
+agent is at risk of first adoption separately on each of the twelve items, so the
+observation is an agent-item in a given round rather than an agent in a given
+round. Uncertainty is clustered at the run level.
+
+The pilot contains one run per arm, preventing estimation of between-run variance.
+The registered run-level tests are consequently not performed. Instead, the arm
+contrasts are examined descriptively across the nine paired non-degenerate cells
+(§6.3).
+
+These cells differ in temperature and heterogeneity source and are not independent
+repetitions of the same condition. Their intervals describe variation across
+experimental conditions rather than between-run sampling uncertainty.
 
 ## 4.6 Estimation
 
-Proportions carry Wilson intervals, which behave at the boundary where the
-normal approximation does not — relevant on a measure expected to sit near zero.
+### Severed floor
 
-Differences between cells are tested by Kruskal–Wallis followed by exact
-permutation tests, chosen because the outcome is not assumed to be normally
-distributed and, as §4.4 sets out, is expected to be multimodal rather than
-merely skewed. The equivalence claim in H3 is tested by two one-sided tests
-against the registered smallest effect size, never inferred from a failure to
-reject a difference (§3.5).
+Adoption rates across the registered threshold surface are reported with Wilson
+intervals, which are preferable to normal-approximation intervals for proportions
+close to zero. They do not correct for dependence between repeated observations on
+the same agent, and the caveat in §4.5 applies to them.
 
-The mechanism analysis is a discrete-time hazard with a complementary log-log
-link and the count of already-adopted neighbours as a time-varying covariate,
-with a wild cluster bootstrap because ten runs is few clusters (§3.5). It is
-registered as description rather than inference and no claim rests on it, which
-§5.2 shows was the right call: at the observed event rate the model has
-effectively nothing to fit, and it is reported as inapplicable to the severed
-arm rather than fitted to forty events.
+The surface is descriptive. No formal tests of differences between temperature or
+heterogeneity cells are registered.
+
+### Arm contrasts
+
+The registered procedure specifies a Kruskal–Wallis test followed by exact
+permutation tests for the replay − severed and live − replay contrasts. These
+procedures do not require normally distributed outcomes.
+
+With ten runs per arm, each pairwise comparison has
+
+$$\binom{20}{10}=184{,}756$$
+
+possible allocations, allowing the permutation distribution to be enumerated
+exactly (Appendix A).
+
+H3 is an equivalence hypothesis and is evaluated using two one-sided tests against
+the registered equivalence bound. Equivalence is not inferred from a failure to
+reject a difference. Whether establishing equivalence at a given bound demands
+more precision than detecting a difference depends on the true effect and the
+bound chosen; here the registered bound of 0.10 is smaller than the difference the
+pilot could detect, which is the relevant comparison (§6.3.1).
+
+These procedures require independent runs and are not implemented on the pilot.
+Instead, paired differences in cell-level mean WOA are summarised across the nine
+non-degenerate cells using a 90% t-based interval with eight degrees of freedom.
+Cell means are used because the registered cell medians are uniformly zero. The
+resulting intervals are descriptive approximations (§6.3.1).
+
+### Mechanism analysis
+
+The registered mechanism analysis specifies a discrete-time hazard model with a
+complementary log-log link. The time-varying covariate is the number of
+neighbours who have previously adopted the claim. Uncertainty is estimated using a
+wild cluster bootstrap at the run level.
+
+The model is intended for the live arm. Severed agents have no neighbours, while
+replay agents receive recordings from populations that were never exposed to the
+claim. Neither condition provides the intended measure of transmission through
+previously exposed neighbours.
+
+The single live run does not provide sufficient clusters for the registered
+bootstrap. The model is therefore not fitted in the pilot. The adoption threshold
+used to define the neighbour covariate also remains to be specified before the
+confirmatory experiment.
 
 ## 4.7 Power and the design effect
 
-*Appendix A carries this in full.*
+The precision of the arm contrasts depends on the degree of dependence between
+agents within a run. For a population of size m, the conventional design effect
+is:
 
-This is not a sample-size calculation, and the reason is worth stating rather
-than apologising for. Twenty-four agents inside one run are not twenty-four
-independent observations wherever a channel exists between them, and the
-standard correction is the design effect, DEFF = 1 + (m − 1) · ICC, with m = 24
-agents and ICC the intra-cluster correlation. At m = 24 that bites quickly: an
-intra-cluster correlation of 0.1 reduces twenty-four agents to the evidential
-weight of seven, and one of 0.5 to fewer than two. This is why the arm contrasts
-are analysed at the level of the run. It is not a conservative preference; at
-any appreciable correlation the agent-level analysis is simply wrong.
+$$\mathrm{DEFF}=1+(m-1)\rho$$
 
-The floor and the contrasts do not pay the same price, and the asymmetry is
-structural. In the severed arm there is no channel, so there is no mechanism by
-which agents' answers could be correlated beyond what the shared model already
-induces; the correlation is expected at or near zero and the agent is a
-legitimate unit. In the live arm the correlation is not a nuisance to correct
-away — it is the phenomenon. The part of the study carrying the main claim is
-therefore also the part that does not pay the design effect, which is one of the
-reasons the floor was promoted to the headline.
+where $m$ denotes cluster size and $\rho$ the intra-cluster correlation (ICC). The
+corresponding effective sample size within a cluster is approximated by:
 
-Ten runs per arm follows precedent rather than a derivation. Salganik et al.
-(2006) ran eight parallel worlds; this design runs ten. That is a defensible
-basis and it is not a power calculation, and the appendix says so in those words.
+$$n_{\mathrm{eff}}=\frac{m}{1+(m-1)\rho}$$
 
-Three quantities are recorded as gaps rather than estimated, because none can be
-honestly stated before data exist: the intra-cluster correlation per arm, which
-the pilot measures; the minimum detectable effect in Weight of Advice units,
-which depends on it; and the achieved power of the equivalence test, since
-equivalence claims need more power than difference claims. One commitment is
-made in advance about the third. If the equivalence test turns out underpowered
-at the registered bound, the response is to report the observed interval and
-state plainly that it does not exclude effects larger than the bound. **The bound
-is not moved to fit the interval.**
+where ICC denotes the intra-cluster correlation.
 
-## 4.8 Pre-registration and the kill criterion
+With twenty-four agents, an ICC of 0.1 reduces the effective sample size to
+approximately seven independent observations. An ICC of 0.5 reduces it to fewer
+than two.
 
-*Appendix B carries this in full, dated 5 December 2026 — before any model call.*
+Dependence is particularly relevant to the connected arms. Replay agents receive
+recordings from a common source population, while live agents communicate through
+overlapping neighbourhoods on the ring lattice. The severed condition removes
+communication-induced dependence, although dependence associated with shared model
+characteristics and repeated measurements remains possible.
 
-Fixed in advance: the model and its pin, the three arms, twenty-four agents, one
-clustered wiring at degree eight, the temperature grid, the two heterogeneity
-sources, the item families, the placement of the seeded claim at three times the
-item anchor, ten replicates per arm, and five rounds for the pilot. The primary
-outcome, the median as its cell statistic, the three edge cases and the
-threshold surface are all registered in the same document (§4.4).
+The registered choice of ten runs per arm follows the precedent of Salganik et al.
+(2006), rather than a formal power calculation.
 
-The smallest effect size of interest is **ten percentage points of Weight of
-Advice**, anchored to the 20–30% band the human advice-taking literature reports
-(§3.2). The anchor was chosen because the bound has to be expressed in units of
-the outcome, and the agent literature reports adoption *rates*, which do not
-convert. Floor-anchored and power-anchored alternatives were considered and are
-recorded as declined — the first is circular, the second unfalsifiable.
+The confirmatory experiment will estimate between-run variation, intra-cluster
+correlation, the minimum detectable effect in WOA units and the power of the
+equivalence test. If the equivalence test is insufficiently powered at the
+registered bound, the observed interval will be reported with the corresponding
+limitation. The bound will not be adjusted retrospectively.
 
-The kill criterion is a **median severed Weight of Advice above 0.70**, and it is
-derived rather than chosen: 1 − 3 × SESOI, the point at which less than three
-times the equivalence bound of range remains and the live arm has nowhere left
-to differ from the floor. In the analysis code the threshold is computed from the
-two constants rather than written as a literal, so the registration and the
-implementation cannot drift apart silently. Failing it would not be a failed
-study. It would be the monoculture result, reported as such with the arm
-contrasts dropped.
+## 4.8 Pre-registration and stopping criteria
 
-The number of rounds for any confirmatory run is set by rule rather than by
-constant: the first round at which the round-over-round rise in median severed
-Weight of Advice falls below two percentage points, with a floor of three rounds
-and a cap of five. The floor exists because a flat curve would otherwise select
-two, and scoring requires a before and an after. Deviations from any of the
-above are logged in the appendix with their dates.
+The pre-registration is dated 5 December 2026 and reproduced in Appendix B. It
+specifies the model configuration, three experimental arms, population size,
+degree-eight ring lattice, temperature grid, prompt conditions, item families, ten
+runs per arm, five pilot rounds and placement of the planted claim at three times
+each item's anchor.
 
----
+The smallest effect size of interest (SESOI) is 0.10 WOA units, informed by the
+mean WOA of 0.20–0.30 reported in the human advice-taking literature. This
+provides an external reference for the equivalence bound.
 
-## Variables
+The registered kill criterion is a median severed WOA above 0.70, calculated as:
 
-- **Dependent.** Weight of Advice, continuous. Median primary; mean reported for
-  comparability with the human benchmark. Only *final* and *initial* are
-  measured; the planted claim is set by design.
-- **Independent, manipulated.** Arm (severed / replay / live); temperature
-  (0, 0.3, 0.5, 0.7, 1.0); heterogeneity source (identical prompts / 24
-  personas).
-- **Analysis parameter, not manipulated.** The adoption threshold. Applied after
-  the fact and free to choose, which is exactly why it is pre-registered and
-  reported as a surface.
-- **Units.** The agent for the floor; the run for the arm contrasts.
+$$1-3\times\mathrm{SESOI}=0.70$$
 
-## Data
+Above this threshold, the remaining distance to exact adoption is considered
+insufficient for the intended arm contrasts. The criterion takes exact adoption as
+its reference point, although untrimmed WOA can exceed 1; it is a statement about
+the range between the floor and full adoption rather than about the maximum value
+the measure can take. If the criterion is met, the registered procedure is to
+report the high severed floor, discontinue the arm contrasts and withdraw the
+equivalence claim.
 
-Generated, not collected. The floor pilot is 13,020 calls: 217 agent slots
-across ten cells, twelve items, five rounds. One row per agent-round-item in
-`data/floor/<run-id>.jsonl`, recording the raw estimate, the agent's previous
-answer, the true value, the seeded value, the raw response text, token counts and
-which provider answered.
+A high floor may nevertheless arise from either shared agent dispositions or
+inappropriate seed placement. Since the registration does not distinguish these
+possibilities, any activation of the criterion would require an item-level
+examination before interpretation.
 
----
+The registration specifies a second stopping criterion. If every cell, including
+distinct personas at non-zero temperature, produces near-identical estimates, there
+is no dispersion to decompose and the design is to be reconsidered before anything
+further is built. No numerical threshold is attached to this criterion. Both
+criteria are evaluated in §6.9.
 
----
+The number of rounds in a confirmatory run is determined by the first round at
+which median severed WOA increases by less than 0.02, subject to a minimum of
+three rounds and a maximum of five. Applied to the pilot, this rule selects three
+rounds (§5.3).
+
+## 4.9 Variables, configuration and data collection
+
+The manipulated variables are experimental arm, sampling temperature and prompt
+heterogeneity. WOA is the primary dependent variable, and dispersion is secondary.
+The adoption threshold is an analysis parameter applied after collection rather
+than an experimental manipulation.
+
+**Configuration.** All runs use `claude-opus-4-5`. The logs record this alias
+rather than a dated model snapshot, so reproduction depends on the alias
+continuing to resolve to the same weights. The temperature parameter is
+rejected by the current default API version, so the client pins
+`anthropic-version: 2023-06-01` and passes the value through `extra_body`; the
+harness also maintains an allow-list of models known to accept the parameter, so
+that a model cannot be selected without that check. The network is a ring lattice
+of twenty-four agents at degree eight, constructed deterministically, so each
+agent's neighbours are known in advance and can be reconstructed for the averaging
+null. The replay feed is assembled per cell: a replay agent receives the estimates
+its own lattice neighbours gave in the source run at the preceding round, so the
+feed never mixes temperature or prompt conditions. The planted claim enters as a
+single injected record for one agent at round 0, which makes no model call.
+
+**Data.** The severed pilot comprises 13,020 model calls across 217 agent slots, twelve
+items and five rounds. Rounds are indexed 0 to 4: round 0 is the initial
+independent estimate and rounds 1 to 4 are revision rounds, so each agent-item has
+four opportunities to revise. Responses are stored in `data/floor/<run-id>.jsonl`, with
+one record per agent-round-item. Each record contains the numerical estimate,
+previous estimate, true value where available, planted value, raw response text,
+token counts and provider information.
+
+The raw estimates are retained independently of the subsequent coding and
+estimation procedures, allowing the registered outcomes and sensitivity analyses
+to be reconstructed from the collected data.
 
 # NOT PART OF THE CHAPTER — review appendix
 
@@ -396,6 +544,18 @@ can lose Crutchfield's apparatus detail and keep Church's caution, for about
 
 2. **Crutchfield (1955).** The booth apparatus and the fabricated-judgements
    detail are stated from the standard account. Verify before submission.
+
+2a. **Renze & Guven (2024) — the temperature ceiling, 19 December.** §4.3 used
+   to say "accuracy degrades above about 1.2", which left an unexplained gap
+   between the 1.0 grid ceiling and 1.2, and cited nothing. The claim is
+   removed: §4.3 now states the ceiling as a registered design decision and
+   notes that the temperature literature reports accuracy rather than
+   dispersion, so it could not have set the ceiling either way. **If Renze and
+   Guven do report accuracy as stable from 0 to 1.0 and declining above it,
+   that would justify the ceiling directly and the sentence should become "the
+   upper end of the range over which accuracy is reported as stable (Renze and
+   Guven, 2024)." The paper is not on disk and item 7 of Chapter 3's appendix
+   has it as unread — read it before adding that.**
 
 3. **The seed asymmetry — checked against the registered documents, 15 Dec.**
    The fact is registered in three places and §4.1 describes it correctly.

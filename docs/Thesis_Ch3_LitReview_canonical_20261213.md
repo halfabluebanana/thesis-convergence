@@ -2,573 +2,626 @@
 
 *Draft v1, 13 December 2026. Written against the outline in
 `Thesis_Draft_v0_canonical_20261211.md` §3. Target 3,750 words ≈ 15 pages at
-250 words per double-spaced page. A review appendix at the end lists every
-citation that still needs checking against its source — it is **not part of the
-chapter** and comes out before submission.*
+250 words per double-spaced page. Prose pass 18 December: the five style rules
+applied throughout, the §3.6 task-structure summary cut and its one necessary
+clause folded into the middle-arm paragraph, Crutchfield's yoked control named
+in §3.6, and the §3.4 opener corrected from two borrowed decisions to three.
+19 December: the yoked-control attribution
+split between Church (1964) and Crutchfield (1955), §3.5's hazard outcome tied
+to Weight of Advice, the shape-deferral reason stated in §3.3, the
+surface-wording orphan cut, SNLA introduced at first use, and "warm" spelled
+out. Also 19 December: Valente's agent-level sense renamed **susceptibility**
+(four lines, §3.3 and §3.4), so "responsiveness" now means only the registered
+H3 channel property everywhere in the thesis. The citation checklist that used to sit at the end of this file has moved to
+`Thesis_CitationChecklist_working_20261220.md`, which is a working document and
+not part of the thesis.*
 
 ---
 
-## 3.1 Why influence cannot be read off observation
-
-A population of agents that ends up agreeing has not thereby demonstrated that
-anything passed between its members. This is the problem the present design
-exists to solve, and it is old enough to have a canonical statement in
-economics, a canonical impossibility result in statistics, and a canonical
-experimental response in sociology. Taking those three in order explains why
-this thesis is built as a control condition rather than as a model fitted to
-observed interaction.
-
-Manski (1993) separates three reasons the members of a group resemble one
-another. **Endogenous effects** occur when an individual's behaviour varies with
-the behaviour of the group. **Contextual effects** occur when it varies with the
-group's exogenous characteristics. **Correlated effects** occur when individuals
-behave similarly because they are similar to begin with, or because they face a
-common environment. Only the first is influence in the ordinary sense. Manski's
-reflection problem is that the first two cannot be told apart from observation
-of a linear-in-means model, because the group mean that is supposed to explain
-individual behaviour is itself composed of that behaviour. The name is exact:
-the analyst is watching a mirror and trying to work out which way the causation
-runs.
-
-The third term is the one that matters here. In human populations, correlated
-effects are a nuisance to be adjusted away, because the shared prior disposition
-of a group is not usually observable. In a population of agents instantiated
-from a single model, the correlated term is not a nuisance at all. It is a
-design parameter, and it can be set, varied, and measured directly. That
-inversion is the opportunity this thesis takes.
-
-Shalizi and Thomas (2011) sharpen the problem from a difficulty into an
-impossibility. They show that homophily and contagion are generically confounded
-in observational network data: when individuals who are alike are also more
-likely to be connected, no amount of covariate adjustment separates the
-tendency of connected people to become alike from the tendency of alike people
-to become connected. The confound is not a small-sample artefact and does not
-dissolve with more data. It is a property of the observational design. Their
-result is the reason the literature on social influence in networks has moved
-toward experiments that assign ties rather than observe them.
-
-Those experiments are the third strand. Centola and Macy (2007) distinguish
-simple contagion, which requires one exposure, from complex contagion, which
-requires reinforcement from several independent sources — and show that the
-long ties that accelerate simple contagion can impede the complex kind. Centola
-(2010) tests this by building artificial online health communities and assigning
-participants to either a clustered-lattice or a random network of identical
-average degree, so that structure varies while degree does not. Health behaviour
-spread further and faster in the clustered condition. The design logic is the
-one adopted here: hold the quantity of exposure fixed, vary its arrangement, and
-attribute the difference to the arrangement.
-
-It is worth being precise about what this thesis inherits from that tradition
-and what it does not. Centola's contribution was to make network *ties*
-assignable, which observational work could not do. That move is not available to
-be made twice, and this thesis does not claim it. What is newly assignable in a
-population of language-model agents is the *disposition* of the individuals —
-their prior similarity, the correlated-effects term — alongside the ties. An
-experimenter can instantiate twenty-four agents that are identical by
-construction, or twenty-four that differ in a specified way, and can do so while
-holding everything else constant. In human subjects that term is given, not set.
-
-Kleinberg and Raghavan (2021) supply the substantive reason to care. Their
-analysis of algorithmic monoculture considers what happens when many
-decision-makers rely on the same underlying algorithm, and shows that the
-resulting correlation in outcomes can reduce welfare even when the shared
-algorithm is individually more accurate than the alternatives it replaces. The
-important move is that correlation across agents is treated as the object of
-study rather than as a statistical inconvenience. A population of agents drawn
-from one model is a monoculture in exactly their sense, and the question of how
-much such a population agrees *before* any communication occurs is the question
-of how large the correlated-effects term is. This thesis measures it.
-
-## 3.2 Wisdom of crowds, and where the outcome measure comes from
-
-The task, the items, and the outcome variable all come from an existing
-experimental literature on numeric estimation under social influence. Borrowing
-them rather than inventing them is deliberate: it makes the agent results
-directly comparable to human results on the same questions.
-
-Lorenz, Rauhut, Schweitzer and Helbing (2011) ran repeated numeric estimation
-with 144 participants on six factual questions about Switzerland, under three
-information conditions: no information about others, the aggregate of others'
-estimates, or the full set of individual estimates. Social influence narrowed
-the group's range of estimates without improving its accuracy, and increased
-participants' confidence in answers that had not become more correct. Their
-result names the mechanism this thesis is built to decompose — convergence
-without accuracy gain — and their published table supplies the six items, the
-true values, and the aggregates of participants' first estimates that appear in
-the comparison reported in §6.8.
-
-The outcome variable comes from the advice-taking literature, which has
-developed an instrument for exactly the quantity at issue. Harvey and Fischer
-(1997) established the Judge-Advisor System paradigm: a judge makes an initial
-estimate, receives an advisor's estimate, and revises. The structure the present
-harness implements — initial answer, exposure, revised answer — is that
-paradigm, with the advisor replaced by a planted claim.
-
-Soll and Larrick (2009) formalise the measurement as Weight of Advice, the ratio
-of the revision a judge actually made to the revision that would have been
-required to adopt the advice entirely. Their more consequential finding is
-behavioural rather than arithmetic. Judges do not compute a weight. They select
-among a small number of discrete strategies — keep the initial estimate, average
-the two, or adopt the advice — with the result that the distribution of Weight
-of Advice is trimodal, with mass concentrated near 0, 0.5 and 1. This is the
-reason the present analysis takes the median as primary and reports the mean
-only for comparability: a mean over a trimodal distribution describes a value
-that few individual judgments take, and any binary cutoff applied to such a
-distribution falls on a cliff rather than on a slope.
-
-Yaniv (2004) explains which mode is largest. Judges discount advice
-egocentrically, weighting their own estimate more heavily than an advisor's
-because they have access to the reasoning behind their own and only the output
-of the other. The practical consequence is that the mode at zero dominates, and
-that a floor measurement is measuring the tail of a distribution whose bulk sits
-at no revision at all.
-
-Taken together these three results settle a methodological question that would
-otherwise have to be decided arbitrarily. A numeric estimate always moves a
-little; a rule that asks only whether an answer changed therefore returns close
-to a hundred percent on an estimation task and measures nothing. A continuous
-measure of *how far* an answer moved, relative to how far it would have had to
-move to adopt the claim entirely, is the quantity the advice-taking literature
-has already converged on, and it carries a human benchmark in the same units.
-The cost is that the continuous measure is trimodal rather than smooth, and the
-literature is explicit about why: the modes correspond to strategies, not to
-degrees of persuasion. An analysis that reports a mean without reporting the
-shape misdescribes what the agents did, which is why the present design
-registers the median as primary and reports the full distribution alongside it.
-
-Bonaccio and Dalal (2006) review the advice-taking literature and report that
-advisees typically place a weight in the region of 20 to 30 percent on advice
-received. That band is the anchor for the smallest effect size of interest used
-in this design, and it was chosen for a specific reason: the bound has to be
-stated in units of Weight of Advice, and the agent literature reports adoption
-*rates*, which do not convert. The human band is very nearly the only available
-anchor in the right units.
-
-Becker, Brackbill and Centola (2017) qualify the Lorenz result in a way that
-matters for interpreting any null. They find that social influence in
-*decentralised* communication networks improved the accuracy of group
-estimates, where influence in centralised networks did not. Convergence is
-therefore not uniformly harmful, and the structure through which influence
-travels determines its sign. This is the strongest existing evidence that
-network shape matters for estimation tasks specifically, and it is part of the
-reason shape is cited in this thesis rather than manipulated in it.
-
-## 3.3 What has been measured in multi-agent LLM populations
-
-This is the occupied ground. The purpose of this section is to establish what
-has already been shown, so that the contribution claimed in §3.6 is bounded by
-it rather than asserted over it.
-
-Several studies already run some form of disconnected or pre-interaction
-condition, and the existence of these is the single most important fact in this
-section. *Not All Flips Are Conformity* (arXiv:2606.00820) implements a severed
-control in a multi-agent debate setting and reports that 37 percent of answers
-change with no peer input at all, against 29.3 percent that adopt a peer's
-answer net of that baseline. The headline implication is that well over half the
-observed answer-changing in such a setting is not attributable to peers. The
-same paper reports a decomposition of what the peer channel carries: conditions
-supplying self-reflection, a peer's stance only, and a peer's full reasoning
-produce adoption of 36.98, 46.85 and 50.56 percent respectively, which places
-the entire contribution of the *text of the reasoning* at 3.71 points of a
-13.58-point channel effect. That bound is used in §4 to justify replaying
-severed-sourced messages rather than generating warm ones, with the caveat that
-their design runs two rounds and the bound weakens as rounds increase.
-
-*Debate or Vote* (arXiv:2508.17536, NeurIPS 2025) measures the pre-debate
-aggregate in a decision-rule setting. The quantity is a severed baseline under
-another name, which is worth stating plainly: the idea of measuring what agents
-produce before they interact is not new, and this thesis does not present it as
-new.
-
-*Who Convinced Whom* (arXiv:2610.35930) runs the strongest disconnected control
-in this literature. Three agents, all copies of one model, answer across three
-rounds, and twelve in a long-horizon analysis. Every debate effect is reported
-as a difference from a matched reflection condition in which "each agent
-receives the same round message with the other agents' responses removed, for
-the same number of rounds on the same questions". That is a severed baseline
-sustained across rounds rather than a pre-interaction measurement, and it
-settles whether such a control is new. It is not. The paper reports that debate
-raises the rate of unanimous wrong answers by 3.1 to 7.4 points over reflection
-depending on the model, and that peer influence is often fixed before the
-reading agent writes any reasoning of its own. Its questions are
-multiple-choice, so what it measures is whether an answer changed; on a forced
-choice the question of whether agents converge by averaging or by adoption does
-not arise.
-
-*Social Networks of LLM Agents* (arXiv:2607.03695) is the closest structural
-comparator and warrants engagement at length, because the separation it performs
-sounds like the one performed here and is not.
-
-Its subject is the gap between what an agent is shown and what an agent uses.
-Classical opinion dynamics — DeGroot (1974), Friedkin and Johnsen (1990), and
-the wisdom condition Golub and Jackson (2010) derive for them — treats the
-communication graph and the influence graph as identical, on the reasonable
-assumption that a reader who attends to a neighbour aggregates that neighbour.
-A finite context window breaks the assumption. The paper therefore carries two
-graphs: an exposure graph recording who has been shown whose messages, and a
-realized-influence graph recording who actually moves whom, with the second
-contained in the first. The operator mapping one to the other is a softmax of
-width β over exposure weighted by source centrality, so that β → 0 concentrates
-a reader's whole budget on its single most-exposed source and β → ∞ spreads it
-uniformly. The classical model is the special case where attention is
-unselective and social power uniform.
-
-Their result is a transition: narrow attention produces herding, with the
-effective sample size of the population bounded however large the population
-grows, while wide attention recovers wisdom-of-crowds behaviour, and then only
-when the exposure graph is undirected and degree-regular. The mechanism is
-implemented in prompt construction rather than in the model — β decides which
-peers' messages enter a reader's context at all, and the backbone never sees it.
-
-Three features of that design separate it from the present one, and the first is
-the most consequential. **Every environment the paper uses requires
-communication by construction.** Its hidden-profile tasks distribute "unshared
-clues round-robin across the n agents so that no agent can answer alone and only
-pooling recovers the correct option"; its social-deduction and graph-colouring
-environments have the same property, and even its controlled estimation testbed
-distributes a private noisy signal per agent so that followers "pool the
-distributed noisy signals". An agent cut off from its peers in any of these
-fails for want of information rather than for want of responsiveness. A floor
-is therefore not measurable in them, and the paper does not attempt one: its
-baseline is explicitly "the round-0 majority over the distributed beliefs", a
-single pre-discussion measurement rather than a disconnected condition sustained
-across rounds. Nor does its attention parameter supply one at its lower limit,
-since the narrow setting concentrates a reader on one source rather than on
-none.
-
-Second, its agents differ by construction — by "persona, private information,
-and position" — so the condition in which a population is homogeneous by design
-does not arise, and the dispersion of identically prompted instances is not a
-quantity the paper can report. Third, its outcome is collective accuracy
-evaluated at the point of agreement, a single scalar per run. That measure is
-well matched to its question and structurally unable to answer the one asked
-here: a group-level score at the final round cannot distinguish a population
-that revised extensively toward a common answer from one that never revised at
-all.
-
-The convergence worth recording is that the paper finds its transition is not an
-artifact of deterministic decoding, contrasting greedy generation against
-sampling at 0.7. Its mechanism is structural and the one reported in §5.8 is
-dispositional, and both conclude that sampling randomness is not where the
-variation comes from.
-
-*Coherence-Driven Belief* (arXiv:2610.02654) compares network shapes at matched
-degree and reports clustered networks at 0.67 against random at 0.43. Shape
-effects at matched degree therefore exist in this literature already, and the
-present design does not claim the question is open. Shape is deferred here for a
-reason of statistical power rather than novelty, as §3.4 explains.
-
-Two recent studies address diversity loss directly and are the nearest
-competitors to the framing of this thesis. Kong, Lai, Piao and Evans (2026)
-report on semantic collapse in agent populations, testing thirteen interventions
-and finding none that restores semantic diversity. Chen et al. (2026), in
-Findings of ACL, attribute diversity collapse to network topology rather than to
-the identity labels given to agents. Both point away from the idea that surface
-wording diversifies before conclusions do, and both should be engaged rather
-than cited past: a finding that no intervention restores diversity is consistent
-with the monoculture result reported in §5.9, and strengthens rather than
-threatens it.
-
-Finally, the temperature literature. Wang et al. (2023) and Renze and Guven
-(2024) examine the relationship between sampling temperature and task accuracy.
-Their relevance here is narrower than it first appears and the limit should be
-stated: they measure accuracy, not dispersion across independent instances. A
-flat accuracy profile across the temperature range bounds what a temperature
-sweep can be expected to do to correctness; it says nothing about whether
-raising temperature causes separately instantiated agents to give different
-answers. The present study measures that second quantity directly, and §5.8
-reports that it does not.
-
-One paper that would otherwise belong in this section is excluded. An
-information-networks preprint (arXiv:2611.11714) was withdrawn by its authors
-one day after submission and is not cited anywhere in this thesis.
-
-## 3.4 Structure, diffusion and the unit of inference
-
-Two decisions in the design — treating the run rather than the agent as the unit
-of analysis for the arm contrasts, and running ten replicates per arm — are
-borrowed, and the sources should be named.
-
-Valente (1996) introduces network exposure as a time-varying covariate: an
-individual's exposure at a given time is the proportion of their network
-neighbours who have already adopted. Two things follow that this design uses.
-The first is that exposure becomes a quantity that can be computed for each
-individual at each point in time, rather than a property of the network as a
-whole, which is what makes it something that can be held constant across
-conditions. The second is Valente's substantive finding that individuals differ
-in the exposure level at which they adopt — the threshold — so that a population
-is heterogeneous in responsiveness even when it is homogeneous in exposure.
-Exposure and responsiveness are therefore separable in principle, and the
-replay arm separates them in practice: it supplies the same content to the same
-agents at the same points in time while removing the possibility that any of it
-was produced in response to them. What the replay arm removes is a property of
-the channel rather than of the agent. Valente's responsiveness is the agent's
-own threshold, and it is the severed arm that measures that directly, with
-exposure set to zero.
-
-Salganik, Dodds and Watts (2006) is the precedent for the unit of analysis.
-Their artificial cultural market ran eight parallel independent worlds, each
-seeded identically, and found that the same song could become a hit in one world
-and fail in another: intrinsic quality predicted success only weakly, and the
-remaining variance was generated by the social process itself. Two consequences
-are taken from this. The first is methodological and is the one usually cited:
-when a social process runs in a population, the population is the observation
-and not the individuals within it, because individuals within a world are not
-independent of one another. The second is about power and is the reason the
-replicate count matters. If between-world variance is a substantial share of
-total variance, then a single run of a condition estimates that condition poorly
-however many agents it contains, and the only remedy is more worlds. The present
-design follows this for the arm contrasts and departs from it for the floor,
-where severed agents are independent by construction and the agent is the
-appropriate unit — which is also why the floor is the best-powered quantity in
-the study. The count of ten replicates per arm follows their precedent of eight
-worlds; it is not a power derivation, and §4.7 says so explicitly.
-
-A larger toolkit for network dynamics exists and is deliberately not used. Butts
-(2008) models relational events as a continuous-time process; Stadtfeld and
-Block (2017) model the co-evolution of ties and behaviour; Steglich, Snijders
-and Pearson (2010) separate selection from influence in stochastic
-actor-oriented models; Krackhardt (1988) provides permutation-based inference
-for dyadic data. Each of these addresses the case where the recipients of
-communication are chosen by the actors. In the present design communication is
-broadcast to fixed neighbours on a fixed lattice, so tie formation is not a
-random variable and none of these models has anything to estimate. They become
-relevant immediately if recipient choice is introduced, which is the most
-natural extension of this work.
-
-## 3.5 Estimating under the constraints this design creates
-
-Three features of the design determine the estimation strategy, and each has a
-standard reference.
-
-The outcome is a time to event with few distinct times. Allison (1982) sets out
-discrete-time methods for event-history analysis, in which the observation is
-restructured into one record per individual per period at risk and the hazard is
-modelled by logistic regression on those records. The reason to prefer this to a
-continuous-time proportional-hazards model is specific to designs like this one.
-Proportional-hazards estimation assumes events occur at distinct instants and
-handles simultaneous events as a nuisance requiring approximation; when the
-observation schedule is five discrete rounds, events are not occasionally tied
-but massively tied, because every event in a round shares a time. The
-discrete-time formulation treats the period as the unit and so represents ties
-exactly rather than approximately, and it accommodates time-varying covariates —
-exposure, in Valente's sense — without further machinery. The present study
-registers a discrete-time hazard for these reasons. §5.3 reports that the
-pilot's event rate leaves it with almost nothing to model, which is a finding
-about the agents rather than a defect in the choice of estimator.
-
-One hypothesis asserts that a difference is small. Lakens (2017) gives the
-practical argument for equivalence testing and the reason it cannot be replaced
-by a non-significant test of difference: failing to reject a null is evidence of
-nothing in particular, since it is produced equally by a true null and by an
-underpowered study. Establishing that an effect lies inside a bound instead
-requires the bound to be named in advance and tested directly, which the
-two-one-sided-tests procedure does by running two tests against the upper and
-lower edges of the interval and rejecting the hypothesis of a meaningful effect
-only when both reject. The asymmetry that matters for this design is that
-asserting smallness needs more power than asserting difference, so the arm
-contrasts carry a heavier burden than the floor does. H3 is therefore written as
-an equivalence test against a pre-specified smallest effect size of interest,
-and never as an inference from a failed significance test.
-
-The arm contrasts have few clusters. Cameron, Gelbach and Miller (2008) develop
-bootstrap-based improvements for inference with clustered errors, including the
-wild cluster bootstrap. The problem they address is that the cluster-robust
-variance estimator is justified asymptotically in the number of clusters, so
-with a small number of them it understates variance and the resulting tests
-reject true nulls far more often than their nominal rate. With ten runs per arm
-this design sits well inside the range where that failure is expected, and the
-bootstrap procedure is specified in the power appendix for the arm contrasts
-accordingly. **This source is recorded as still unread, and the specification
-rests on its standing in the literature rather than on a reading of it.** It must
-be read before the appendix is final.
-
-## 3.6 The gap
-
-The three components of this design exist separately in the literature reviewed
-above.
-
-Severed and pre-interaction controls exist, in debate and decision-rule settings
-(arXiv:2606.00820; arXiv:2508.17536). Network shape effects at matched degree
-exist, with clustered networks producing more convergence than random ones at
-the same average degree (arXiv:2610.02654). Decomposing an observed effect into
-a baseline component and a channel component is a standard move and not a
-novelty.
-
-The nearest approach to the combination is SNLA (arXiv:2607.03695), which
-separates exposure from realized influence. That separation is not this one, and
-the difference is worth stating precisely because the vocabulary is shared. Theirs
-is a property of the receiver: an agent is shown many sources and attends to few,
-so influence is the part of exposure that a finite context admits. The separation
-here is a property of the sender: content reaches an agent either from a peer who
-can hear it in return or from a recording that cannot, so exposure is held
-identical and reciprocity is removed. A population can be at wide attention and
-still be unable to respond to anyone, and the two manipulations are therefore
-orthogonal rather than competing.
-
-What the reviewed work does not contain is the middle arm. *Who Convinced Whom*
-(arXiv:2610.35930) already runs a disconnected baseline sustained across
-matched rounds, so the floor condition is theirs rather than new here. What its
-two conditions cannot separate is exposure from reciprocity: an agent either
-reads its peers and is read by them, or neither. The replay arm holds exposure
-to the content fixed and removes only the possibility that what is read was
-produced in response to the reader, which takes a third condition and a feed
-harvested from a prior run. Measuring on a continuous estimate rather than a
-forced choice then makes a further question askable — whether a population
-converges by averaging toward a centre or by adopting a value already held —
-which a multiple-choice outcome cannot distinguish.
-
-The clause about the task is load-bearing. On the hidden-profile,
-social-deduction and coordination environments this literature has standardised
-on, a disconnected agent fails for want of information, so disconnecting it
-measures the difficulty of the task rather than the disposition of the agent.
-Estimation from an agent's own knowledge removes that confound, and is the
-reason a floor is measurable here at all. That separates this design from the
-hidden-profile literature rather than from the nearest work, whose questions
-are answerable alone too.
-
-Four things are therefore not claimed. It is not claimed that no one runs a
-disconnected baseline; several studies do, and they are cited above. It is not
-claimed that a sustained, round-matched disconnected baseline is new;
-arXiv:2610.35930 runs one and reports every effect against it. It is not
-claimed that the effect of network shape is an open question; it is not. It is
-not claimed that a two-part decomposition is methodologically new. The claim is
-narrower, and is stated in §1 and tested in §5: that the baseline component in a
-population of agents instantiated from a single model is large enough to carry
-the explanation of observed convergence on its own, and that measuring it
-changes what the connected conditions are evidence of.
-
----
-
----
-
-# NOT PART OF THE CHAPTER — review appendix
-
-Remove before submission. This records what the draft rests on that has not been
-checked, so that nothing here reaches the examiner unverified.
-
-## A. Citations that must be checked against the source before submission
-
-**Tier 0 — a claim in the chapter depends on it.**
-
-1. ~~**arXiv:2607.03695, *Social Networks of LLM Agents*.**~~ **RESOLVED
-   2026-12-15 — decision 12 closed.** Read §12.4 and §13.1 directly. The
-   baseline is "the round-0 majority over the distributed beliefs", single-shot
-   and pre-discussion, with no sustained disconnected condition anywhere in the
-   paper, and the narrow end of the attention grid concentrates a reader on one
-   source rather than none. The gap survives, and now rests on four distinctions
-   rather than on the round count alone — the task-structure one is the
-   strongest and is the one §3.6 leads with. Quotes used in §3.3 and §3.6 are
-   verbatim from §12.4 and §13.1; **check them against the PDF once more before
-   submission**, since they were transcribed from a reading rather than copied
-   from the file.
-
-2. ~~**arXiv:2610.35930, *Who Convinced Whom*.**~~ **READ 2026-12-18.** Batra,
-   Khandelwal, Khemani, Thukral, Gumber, Lim, Kumar & Tan, submitted 18 October
-   2026. It is a floor precedent and is now cited in §3.3 and §3.6. Its matched
-   reflection condition — "each agent receives the same round message with the
-   other agents' responses removed, for the same number of rounds on the same
-   questions" — is a sustained round-matched severed baseline, so §3.6 no longer
-   claims one as new. Three agents, copies of one model, three rounds and twelve
-   in the long-horizon analysis. **No yoked, replay or non-reciprocal condition
-   appears anywhere in the paper**, so the middle arm survives as the gap.
-   Its questions are multiple-choice, which also keeps §5.6 out of its reach.
-   The quoted control sentence and the 3.1–7.4 point unanimity figures were
-   taken from the PDF text; **check them against the published version before
-   submission**, and get the full reference.
-
-3. **Cameron, Gelbach & Miller (2008).** §3.5 states plainly that it is unread.
-   The procedure is correctly described at the level of its reputation. Confirm
-   the small-cluster recommendation and the threshold at which the wild cluster
-   bootstrap is advised before the power appendix is final.
-
-**Tier 1 — specifics quoted from the outline rather than from the paper.**
-
-4. **arXiv:2606.00820** — 37%, 29.3%, and the 36.98 / 46.85 / 50.56 condition
-   figures, and the 3.71-of-13.58-point derivation. The outline marks the first
-   two **verified**. The three condition figures come from the handover record
-   and the derivation from it; re-check both against Table 1.
-
-5. **arXiv:2610.02654** — clustered 0.67 against random 0.43. Confirm what the
-   quantity is. The draft deliberately does not name it, because the outline
-   does not, and a wrong noun here would be worse than a vague one.
-
-6. **Kong, Lai, Piao & Evans (2026); Chen et al. (2026).** Thirteen
-   interventions; topology-not-identity. Both taken from the outline. Chen is
-   cited as Findings of ACL — confirm the venue and year, and get full author
-   lists for both. "et al." in a reference list is not acceptable.
-
-7. **Wang et al. (2023); Renze & Guven (2024).** The draft asserts only that
-   they measure accuracy rather than dispersion, which is the outline's own
-   caution. Confirm, and get full citations.
-
-**Checked against the outline and internally consistent, but still needing page
-numbers and full references:** Manski (1993); Shalizi & Thomas (2011); Centola
-(2010); Centola & Macy (2007); Kleinberg & Raghavan (2021); Lorenz et al.
-(2011); Soll & Larrick (2009); Yaniv (2004); Bonaccio & Dalal (2006); Harvey &
-Fischer (1997); Becker, Brackbill & Centola (2017); Valente (1996); Salganik,
-Dodds & Watts (2006); Butts (2008); Stadtfeld & Block (2017); Steglich, Snijders
-& Pearson (2010); Krackhardt (1988); Allison (1982); Lakens (2017).
-
-## B. Where the draft departs from the outline, and why
-
-- **§3.2 gained Becker, Brackbill & Centola (2017) as a qualifier on Lorenz**
-  rather than as a free-standing citation. The outline lists it as "decentralised
-  beat centralised". Written as a qualification it does useful work — it stops
-  §3.6 implying that convergence is uniformly bad — and it supplies a second
-  reason shape is cited rather than run.
-- **§3.3 engages Kong and Chen rather than distinguishing from them.** The
-  outline calls Kong "the nearest competitor" pointing "the opposite way". On
-  the pilot result the two are consistent, so the draft says so. If you would
-  rather hold them at arm's length, this is the paragraph to change.
-- **§3.1 spends a paragraph on what is *not* inherited from Centola.** The
-  outline flags this as a warning; the draft makes it an argument, because the
-  traits-alongside-ties distinction is the cleanest statement of what is actually
-  new here and it is better made early than defended late.
-- **arXiv:2611.11714 is named as excluded** rather than silently omitted. One
-  sentence, and it forecloses a reviewer asking why it is missing.
-
-## C. Budget
-
-Body is **4,079 words ≈ 16.3 pages** against a 3,750-word, 15-page target —
-**1.3 pages over**, after the 15 December revision.
-
-| § | Words | Pages | Target | Gap |
-|---|---:|---:|---:|---:|
-| 3.1 Identification | 725 | 2.9 | 750 | −25 |
-| 3.2 Wisdom of crowds | 760 | 3.0 | 750 | +10 |
-| 3.3 Multi-agent LLM work | 1,131 | 4.5 | 1,000 | +131 |
-| 3.4 Structure and unit | 539 | 2.2 | 500 | +39 |
-| 3.5 Estimation | 489 | 2.0 | 500 | −11 |
-| 3.6 The gap | 435 | 1.7 | 250 | **+185** |
-
-It was 1.4 pages short on 13 December and the entire shortfall was §3.3,
-pending the SNLA read. That read is done and both sections grew. The overage is
-argued content rather than padding, so trimming it means cutting an argument —
-which is a decision to take in the final pass, not now.
-
-If it has to come down, §3.6 is where. It carries two things the 13 December
-version did not: the exposure/responsiveness against exposure/realized-influence
-distinction, which cannot be cut, and the task-structure qualification, which is
-already stated concretely in §3.3 and is repeated in §3.6 only in summary. Cut
-the summary and the section returns to roughly 1.2 pages.
-
-## D. Two things to decide
-
-1. ~~**Whether §3.3 should state the pilot result.**~~ **Decided 18 December:
-   §3.3 states the pilot and keeps the forward references.** The numbers were
-   repointed the same day, and four of the five were wrong independently of the
-   chapter swap, so the swap rule alone would not have fixed them. Resolved by
-   what each target section actually reports:
-   - §6.6 → **§6.8**, the human-benchmark comparison, which is where Lorenz's
-     published aggregates appear (Table 12).
-   - §6.5 → **§5.8** for the dispositional mechanism, twice — once against the
-     structural-transition paper, once on whether temperature separates
-     instances.
-   - §6.5 → **§5.9** for the monoculture result.
-   - §5.2 → **§5.3**, which states "the hazard model has almost nothing to
-     model" nearly verbatim.
-2. **Still open. Whether the H3 equivalence argument belongs in §3.5 or §2.** The outline
-   says to write the smallest effect size of interest into §2 as well. It is in
-   §3.5 here, stated as a method. Do not let it appear twice with different
-   numbers.
+## 3.1 Social influence, reinforcement and algorithmic monoculture
+
+Agreement within a population does not necessarily indicate that influence has
+passed between its members. This identification problem is well established in
+economics, statistics and sociology, and motivates the experimental design of
+this thesis. Rather than fitting a model to observed interactions, I construct the
+population and assign the conditions under which its members communicate.
+
+Manski (1993) distinguishes three reasons members of a group may behave
+similarly. Endogenous effects arise when individual behaviour depends on the
+behaviour of the group; contextual effects arise when it depends on the group's
+exogenous characteristics; and correlated effects arise when individuals share
+characteristics or face a common environment. Of these, the endogenous effect
+corresponds most closely to what is ordinarily understood as social influence.
+Manski's reflection problem concerns the difficulty of identifying endogenous and
+contextual effects separately in a linear-in-means model, where the group
+behaviour used to explain individual behaviour is itself composed of individual
+behaviours.
+
+The third category, correlated effects, is of particular interest here. In studies
+concerned primarily with estimating endogenous effects, prior similarities between
+individuals are often treated as a source of confounding. The researcher observes
+a population whose members have already acquired particular characteristics and
+dispositions, and must account for these when estimating the contribution of
+interaction.
+
+A related identification problem arises in observational network data. Shalizi and
+Thomas (2011) show that homophily and contagion are generically confounded:
+individuals who are similar are more likely to form ties, while individuals who
+share ties may become more similar through interaction. Without additional
+identifying assumptions, observational data cannot reliably distinguish these
+processes. Increasing the number of observations does not, by itself, resolve the
+problem.
+
+Experimental network research addresses this difficulty by assigning ties. An
+important development in this literature is the distinction Centola and Macy
+(2007) draw between simple and complex contagion. Their analysis qualifies
+Granovetter's (1973) argument concerning the strength of weak ties. While
+connections between socially distant individuals facilitate the transmission of
+information, they need not facilitate the adoption of behaviours that require
+social reinforcement.
+
+In simple contagion, transmission can occur through contact with a single source.
+In complex contagion, adoption depends on confirmation from several sources.
+Redundancy between contacts, which offers relatively little additional value for
+the transmission of information, can therefore become important for behavioural
+diffusion. As adoption thresholds increase, the long ties that ordinarily
+accelerate diffusion may impede it by reducing opportunities for reinforcement.
+
+Centola (2010) examines this proposition experimentally in artificial online
+health communities, assigning participants to clustered-lattice or random networks
+of comparable degree. Participants were more likely to adopt the behaviour
+following reinforcement from multiple neighbours, and the behaviour spread further
+and faster in the clustered condition. The experiment demonstrates how the
+contribution of network structure can be examined independently of participants'
+selection of ties.
+
+The distinction between exposure and reinforcement raises a further question in
+populations of language-model agents. Where agents share an underlying model,
+agreement between several sources need not reflect independently acquired
+information. An agent may encounter the same judgement from several neighbours
+because those neighbours share learned parameters, rather than because the
+judgement has spread between them.
+
+Populations of language-model agents consequently offer an additional experimental
+opportunity. Alongside assigning ties, an experimenter can hold the underlying
+model constant while varying the inputs agents receive. In the present design, twenty-four agents can be instantiated with
+identical instructions or with twenty-four distinct personas, without changing the
+underlying model.
+
+This differs from assigning human participants to experimental groups. Random
+assignment can balance individual characteristics across conditions, but it does
+not make the characteristics themselves assignable. Although human participants'
+beliefs can be influenced experimentally, the researcher cannot construct a
+population whose members share an identical history of acquiring information.
+Instances of a single language model share, at minimum, the same learned
+parameters.
+
+The manipulation does not directly identify Manski's correlated-effects parameter.
+Rather, it provides a means of examining the prior agreement associated with a
+shared model and the extent to which this agreement can be altered through
+differentiated inputs. The severed condition allows this agreement to be measured
+without the additional contribution of communication.
+
+Kleinberg and Raghavan (2021) provide a substantive reason to examine such
+similarity. Their analysis of algorithmic monoculture considers what happens when
+multiple decision-makers rely on the same underlying algorithm. They show that
+reliance on a shared algorithm can reduce collective welfare through correlated
+decisions, even when the algorithm is individually more accurate than the
+alternatives it replaces.
+
+The concern is particularly relevant to multi-agent systems in which the apparent
+plurality of decision-makers is produced by repeatedly instantiating one model.
+Increasing the number of agents need not produce a corresponding increase in the
+diversity of information or judgement available to the population.
+
+There are two consequences for the study of social influence in these populations.
+First, agreement following communication may partly reflect agreement that existed
+before communication began. Second, the distribution of initial estimates
+determines the information to which agents are subsequently exposed. A judgement
+already held by several agents may receive reinforcement through the network
+without having undergone any prior process of diffusion.
+
+The extent of independent agreement is therefore a substantive outcome of
+interest. Whether the communication that follows amplifies this agreement,
+introduces competing estimates or produces meaningful aggregation is the question
+addressed by the experimental conditions developed in Chapter 4.
+
+## 3.2 Wisdom of crowds and advice-taking
+
+The estimation task and outcome measures used in this thesis draw on two related
+bodies of experimental research: the wisdom of crowds and individual
+advice-taking. The former examines the relationship between individual estimates
+and collective judgement; the latter examines how individuals revise their
+estimates after receiving information from others.
+
+Lorenz et al. (2011) conducted repeated numerical estimation with 144 participants
+answering six factual questions under three information conditions: no information
+about other participants, access to aggregate estimates, and access to individual
+estimates. Social influence reduced the diversity of estimates without improving
+collective accuracy and increased participants' confidence in their answers.
+
+Their findings illustrate why agreement and accuracy need to be measured
+separately. A population may become increasingly homogeneous without its
+collective estimate moving closer to the truth. Reducing the diversity of
+individual estimates may also undermine the informational value of the population,
+even if the accuracy of its aggregate remains unchanged.
+
+The experiment motivates the distinction between convergence and accuracy examined
+here. It also supplies six estimation items, their true values and published
+aggregates of participants' initial estimates, providing a human benchmark for
+§6.8.
+
+The individual revision measure comes from the Judge-Advisor System. In Harvey and
+Fischer (1997), a judge makes an initial estimate, receives an advisor's estimate
+and subsequently revises their answer. Weight of Advice (WOA) measures the
+revision made relative to the revision required to adopt the advice entirely. The
+experimental harness used here follows this sequence, with the planted claim
+providing the reference against which revision is measured.
+
+Soll and Larrick (2009) find that advice-taking frequently takes the form of
+discrete strategies: retaining one's initial estimate, averaging it with the
+advice, or adopting the advice outright. These strategies produce concentrations
+of WOA near 0, 0.5 and 1. Their findings suggest that an observed distribution of
+WOA may reflect a mixture of revision strategies rather than variation in the
+amount of weight individuals assign to advice through a common process.
+
+This distinction has consequences for interpreting aggregate measures. A
+population in which every individual moves a quarter of the way towards an
+external estimate and a population in which one quarter of individuals adopt that
+estimate outright can have identical mean WOA. Their subsequent distributions of
+estimates, however, may differ considerably. The former produces intermediate
+values, while the latter increases the number of individuals holding an existing
+value.
+
+Yaniv (2004) attributes the tendency to discount advice partly to the asymmetry
+between access to one's own reasoning and access to another person's judgement.
+Individuals have more information about how they arrived at their own estimates
+than about how an advisor arrived at theirs. Retaining an initial estimate is
+consequently a common response to advice.
+
+These findings inform the choice of outcome measure. A binary indicator of revision
+cannot distinguish minor numerical changes from substantial movement towards an
+external estimate. A threshold-based measure addresses this limitation but
+introduces a cutoff whose location may considerably affect the resulting adoption
+rate.
+
+WOA retains the magnitude of individual revisions while allowing different
+strategies to be examined through its empirical distribution. The median is
+registered as the primary statistic, with the mean and full distribution reported
+alongside it. One advantage of the median is its robustness to extreme WOA values,
+which can arise when the difference between the initial estimate and the planted
+claim is small but nonzero. It may, however, be insensitive to changes confined to
+a minority of individuals. Whether the distribution of agent revisions resembles
+that observed in human advice-taking is an empirical question.
+
+Bonaccio and Dalal's (2006) review reports that individuals typically assign
+advice a weight of approximately 20–30%. This range provides the external
+reference for the smallest effect size of interest (SESOI) used in the present
+design. Adoption rates reported in the multi-agent literature cannot be directly
+converted into WOA units: the proportion of individuals who adopt an answer does
+not establish the average magnitude of revision across the population.
+
+The relationship between convergence and collective accuracy also depends on
+network structure. Becker, Brackbill and Centola (2017) find that social influence
+can improve the accuracy of collective estimates in decentralised networks,
+qualifying the findings of Lorenz et al. (2011). The distribution of influence
+within a population affects whether interaction improves collective judgement or
+concentrates attention on particular estimates.
+
+There is a distinction here between the conditions that facilitate the adoption of
+an estimate and the conditions that make its adoption beneficial. The
+reinforcement mechanisms described by Centola and Macy (2007) concern the former.
+Whether the resulting agreement improves collective accuracy depends on the
+informational properties of the estimates being reinforced.
+
+This distinction is particularly relevant to algorithmic monoculture. Agreement
+between several agents may appear to provide corroboration even when their
+estimates are correlated. The number of agents supporting a judgement is not
+necessarily a measure of the amount of independent evidence supporting it.
+
+The present experiment holds topology fixed to examine the contribution of
+communication and prior agreement before introducing additional structural
+variation. Network structure remains relevant to the interpretation of its
+findings, particularly when considering the relationship between individual
+revision, collective convergence and accuracy.
+
+## 3.3 Social influence in multi-agent LLM populations
+
+Recent research on multi-agent language models has examined independent revision,
+peer influence, network structure and the loss of diversity through interaction.
+Several components of the present design already appear in this literature. The
+relevant distinction is not whether these studies measure social influence, but
+what their experimental conditions and outcomes allow them to identify.
+
+### Independent revision and peer influence
+
+*Not All Flips Are Conformity* (arXiv:2606.00820) implements a disconnected
+control in a multi-agent debate setting. It reports that 37% of answers change
+without peer input, with a further 29.3 percentage points of adoption attributable
+to peer exposure under its decomposition. Independent revision consequently
+accounts for a substantial proportion of the answer-changing observed in its
+setting. The finding bears on studies that read a change of answer following debate
+as conformity: an agent may answer differently when asked to reconsider even if it
+receives nothing from another agent, and without a matched condition in which
+reconsideration occurs independently the two cannot be separated.
+
+The study also distinguishes exposure to a peer's conclusion from exposure to its
+reasoning. Self-reflection, exposure to a peer's stance, and exposure to its full
+reasoning produce adoption rates of 36.98%, 46.85% and 50.56%, respectively, so
+the addition of reasoning accounts for 3.71 of the 13.58 percentage points between
+the first and last conditions.
+
+This informs the construction of the replay arm. If much of the effect of peer
+exposure is attributable to the answer rather than the reasoning accompanying it,
+independently generated estimates may provide a useful non-reciprocal comparison.
+The evidence is limited to a two-round setting, and differences between
+independently generated messages and responses produced during an ongoing
+conversation may become more consequential over successive exchanges.
+
+*Debate or Vote* (arXiv:2508.17536) examines aggregate decisions before debate.
+Measuring what a population produces before its members communicate is therefore
+already established in the literature.
+
+A more directly comparable control appears in *Who Convinced Whom*
+(arXiv:2610.35930), which examines three agents instantiated from the same model
+over three rounds, with a longer analysis extending to twelve. Multi-agent debate
+is compared with a matched reflection condition in which agents complete the same
+number of rounds on the same questions without receiving one another's responses.
+Debate increases the proportion of unanimous incorrect answers by 3.1–7.4
+percentage points relative to reflection, depending on the model. The severed
+condition used here is therefore not novel in itself: this study already
+establishes a disconnected baseline sustained across rounds rather than a single
+pre-interaction measurement.
+
+Two differences remain. A comparison between debate and independent reflection
+changes both whether agents receive peer information and whether their responses
+enter a reciprocal exchange, so it cannot separate exposure to independently
+generated content from participation in a conversation. And on a multiple-choice
+question, convergence necessarily means selecting the same option, which cannot
+distinguish adopting another agent's estimate from producing an intermediate
+judgement. Numerical estimation permits that distinction, which §3.2 identifies as
+central to the advice-taking strategies at issue.
+
+### Exposure and realised influence
+
+*Social Networks of LLM Agents* (arXiv:2607.03695), hereafter SNLA, is the closest
+structural comparison. Its concern is the distinction between the information
+available to an agent and the information that contributes to its judgement.
+
+Classical opinion-dynamics models, including DeGroot (1974) and Friedkin and
+Johnsen (1990), formalise the evolution of opinions through weighted aggregation,
+and Golub and Jackson (2010) examine the conditions under which such processes
+produce accurate collective beliefs. SNLA extends this by distinguishing an
+exposure graph, representing the information available through the network, from a
+realised-influence graph, representing the connections through which influence
+operates. The distinction is motivated by limited attention: a network may connect
+an agent to many sources without each contributing equally to its judgement, so
+increasing connectivity need not increase the independent information incorporated
+into an estimate.
+
+SNLA formalises this with an attention operator in which a parameter β controls
+the concentration of attention across sources, weighted by exposure and centrality.
+As β approaches zero, attention concentrates on the most salient source; as it
+increases, attention becomes less selective. The authors report a transition
+between two regimes: under narrow attention, agents repeatedly draw on a limited
+set of influential sources, producing herding and bounding the population's
+effective sample size even as its nominal size grows; under wider attention,
+wisdom-of-crowds behaviour can emerge, subject to structural conditions including
+an undirected, degree-regular exposure graph.
+
+This is relevant to algorithmic monoculture because both accounts identify
+circumstances in which more agents do not proportionally increase a population's
+informational resources. In SNLA the limitation arises through attention during
+interaction; here the initial concern is the similarity of estimates produced
+independently by agents sharing a model. The attention mechanism is implemented
+through prompt construction, so its parameter controls the information supplied to
+the model rather than an observed process within it.
+
+Three features distinguish SNLA from the present experiment.
+
+First, its tasks require information to be distributed across agents: hidden-profile
+tasks assign different clues, the controlled estimation environment supplies a
+private noisy signal, and other environments involve coordination or social
+deduction. Communication is therefore part of the information required to solve the
+task, which matters for interpreting a disconnected condition. An agent that cannot
+recover the answer because relevant information was assigned to others is not
+thereby less capable of independent judgement. The present experiment uses
+questions each agent can answer alone, so removing communication leaves the
+estimation task intact. SNLA's pre-interaction baseline is a measurement of initial
+distributed beliefs rather than a sustained disconnected condition, and its
+narrow-attention regime does not supply one either, since concentrating attention
+on one source differs from receiving nothing.
+
+Second, SNLA differentiates agents through personas, private information and
+network position. This suits the aggregation of distributed information, but the
+design does not establish how much variation would arise among agents receiving
+identical prompts. The present experiment includes that condition explicitly.
+
+Third, its principal outcome is collective accuracy. That suits its question, but a
+final population-level score cannot distinguish extensive individual revision from
+agreement already present before interaction. Measuring individual revisions
+alongside dispersion separates the two, and allows populations reaching similar
+agreement by different routes to be compared.
+
+SNLA reports that its structural findings persist under both greedy decoding and
+sampling at temperature 0.7, so its effects are not attributable to sampling
+randomness alone. The present experiment examines a related question at the level
+of independently generated estimates by crossing temperature with prompt
+heterogeneity.
+
+### Network structure and diversity
+
+Network topology has already been examined in these populations.
+*Coherence-Driven Belief* (arXiv:2610.02654) compares network structures at matched
+degree and reports greater convergence in clustered networks than in random ones,
+so the effects of network shape are not an unexamined question. Greater clustered
+convergence does not itself establish complex contagion, however: different
+revision mechanisms may produce similar aggregate patterns of agreement.
+
+Other studies address diversity loss directly. Kong et al. (2026) examine semantic
+collapse in agent populations and evaluate interventions intended to preserve
+diversity; Chen et al. (2026) examine the contribution of network topology and
+agent identity labels to collapse.
+
+These studies raise a question that precedes interaction: how much substantive
+diversity exists between independently instantiated agents in the first place?
+Diversity loss is ordinarily measured as a reduction from some initial level of
+variation, so if that level is already low a population may exhibit substantial
+agreement without the interaction mechanisms ordinarily associated with collapse.
+Conversely, a population may contain considerable linguistic variation while
+producing similar substantive judgements. Assigning distinct personas may
+differentiate inputs without producing correspondingly different estimates, and the
+numerical task used here offers a relatively direct way to examine that: agents may
+reason differently or write differently while arriving at the same number. The
+outcome is narrower than semantic diversity, since agreement on an estimate does not
+establish identical representations, but it is agreement on the quantity the
+collective estimation task turns on.
+
+Research on sampling temperature offers a related perspective. Wang et al. (2023)
+and Renze and Guven (2024) examine the relationship between temperature and task
+accuracy, which does not establish how much independent instances of a model differ
+from one another; a population may retain the same aggregate accuracy across
+temperatures while exhibiting different dispersion. The two manipulations also work
+through different mechanisms, temperature altering the sampling distribution and
+persona assignment altering the inputs on which generation is conditioned. Neither
+guarantees diversity in the substantive content of the answers. The present study
+examines them separately by crossing the two and measuring agreement before and
+after communication.
+
+## 3.4 Network exposure, adoption and the unit of inference
+
+Valente (1996) introduces network exposure as a time-varying measure of the
+proportion of an individual's neighbours who have already adopted a behaviour.
+Individuals may differ in the level of exposure required for adoption, allowing
+exposure to be distinguished conceptually from susceptibility.
+
+This framework provides an empirical counterpart to the distinction between simple
+and complex contagion. Rather than assuming that contact with an adopter is
+sufficient to induce adoption, the relationship between an individual's exposure
+and subsequent behaviour can be examined over time.
+
+The distinction is useful because a population can exhibit heterogeneous responses
+even when its members receive comparable information. Some individuals may adopt
+following limited exposure, while others require reinforcement from several
+sources. The number of adopting neighbours and the individual's propensity to
+respond are therefore separate quantities.
+
+Valente's framework informs the registered mechanism analysis, which examines
+whether an agent's probability of adoption varies with the number of neighbours who
+have previously adopted the planted claim. Since neighbour adoption is not
+independently assigned, the model estimates an exposure–adoption association rather
+than identifying a causal effect of reinforcement.
+
+The severed condition establishes a different quantity. By removing peer exposure
+altogether, it measures independent revision rather than an adoption threshold. An
+agent's propensity to change its answer without peer information need not
+correspond to its susceptibility to advice when such information is supplied.
+
+Susceptibility must also be distinguished from responsiveness as used in H3.
+Susceptibility concerns an individual's response to information, whereas
+responsiveness in the experimental design concerns whether information is generated
+within a reciprocal communication channel.
+
+The replay condition introduces peer content without reciprocal exchange, while the
+live condition permits both. As discussed in §4.1, the latter two conditions also
+differ in message content and exposure to the planted claim.
+
+A further consideration is the distinction between the number of sources supporting
+an estimate and the process through which that support arose. In a conventional
+diffusion model, the number of adopting neighbours increases as a behaviour spreads
+through the population. In a numerical estimation task, several agents may
+independently produce the same estimate before any communication occurs. Subsequent
+exposure to that estimate may therefore reflect prior agreement rather than
+previous transmission.
+
+The registered hazard analysis concerns adoption of the planted claim specifically.
+It does not model the adoption of other estimates that may already be prevalent
+within the population. Establishing whether these estimates acquire influence
+through reinforcement would require a separate analysis of their prevalence and
+subsequent adoption.
+
+Salganik, Dodds and Watts (2006) provide the precedent for the unit of inference.
+Their artificial cultural market contained eight parallel worlds in which the same
+songs could achieve substantially different levels of success. Intrinsic quality
+was only a partial predictor of success, and the outcomes varied considerably
+across otherwise comparable populations.
+
+Two implications follow for the present design. First, where individuals influence
+one another, observations within a population cannot be treated as independent
+replicates of the experimental condition. The present experiment therefore uses the
+run as the unit of inference for arm contrasts.
+
+Second, variation between populations is itself relevant to the precision with
+which an interaction effect can be estimated. Increasing the number of agents
+within a single run cannot substitute for independent repetitions when estimating
+between-run variation. A large population may provide a detailed account of one
+realised trajectory without establishing how representative that trajectory is of
+the condition.
+
+The registered ten runs per arm follow the precedent of Salganik et al. rather than
+a formal power calculation (§4.7). The severed arm removes communication-induced
+dependence, permitting individual revision to be examined without the same
+network-related constraints. Repeated observations within agents and other
+potential sources of dependence remain relevant to inference.
+
+Network topology is held fixed in this pilot to limit the number of experimental
+conditions requiring independent replication. The design already crosses
+communication condition, sampling temperature and prompt heterogeneity. Introducing
+additional topologies would expand the number of comparisons before the magnitude
+and variability of the principal arm contrasts have been established.
+
+The fixed degree-eight ring lattice provides a common communication structure for
+the connected conditions. Its overlapping neighbourhoods allow agents to receive
+estimates from multiple sources, although the design does not independently
+manipulate the degree of reinforcement or compare its effects across network
+topologies.
+
+Methods for modelling endogenous network formation are not required for the fixed
+lattice used here. Butts (2008) models relational events, while Steglich, Snijders
+and Pearson (2010) examine the co-evolution of behaviour and network ties through
+stochastic actor-oriented models. Stadtfeld and Block (2017) address related
+questions concerning the dynamics of social relations. Krackhardt (1988) provides
+permutation-based approaches to inference involving dependent relational
+observations.
+
+These methods become relevant to an extension in which agents select their
+communication partners. Allowing agents to choose whom they consult would introduce
+the possibility that agents preferentially seek peers with similar estimates. The
+distinction between selection and influence discussed in §3.1 would then need to be
+addressed within the model or experimental design.
+
+## 3.5 Estimation and statistical inference
+
+The estimation strategy follows from three characteristics of the experiment: the
+discrete timing of revisions, the equivalence hypothesis and the limited number of
+independent populations.
+
+Allison (1982) describes discrete-time event-history methods in which observations
+are organised into periods during which an individual remains at risk of an event.
+This formulation accommodates events occurring within the same observation period
+and time-varying covariates such as network exposure.
+
+The distinction between continuous and discrete time is relevant here because
+revisions are observed at five experimental rounds. The data do not establish a
+finer ordering of events within a round. A continuous-time model would consequently
+need to account for numerous tied event times without the benefit of additional
+temporal information.
+
+The registered mechanism analysis instead uses a discrete-time hazard model with a
+complementary log-log link. Its outcome concerns the timing of adoption rather than
+the magnitude of revision measured by WOA. Agents contribute observations for the
+rounds during which they remain at risk of first adoption, with exposure
+represented by the number of neighbours who have previously adopted.
+
+This analysis is supplementary to the registered arm contrasts. It examines the
+temporal relationship between network exposure and adoption rather than whether the
+overall magnitude of revision differs between experimental conditions. The model is
+not fitted in the pilot for the reasons discussed in §4.6.
+
+The third hypothesis concerns whether the live − replay contrast is sufficiently
+small to be considered practically equivalent. Lakens (2017) distinguishes
+equivalence testing from conventional tests of difference. Failure to reject a
+difference does not establish that an effect is negligible, since an underpowered
+study may also produce a non-significant result.
+
+The two-one-sided-tests procedure instead evaluates whether an effect lies within a
+pre-specified equivalence interval. Both tests must reject effects outside their
+respective bounds before equivalence can be established.
+
+H3 adopts this approach, with bounds of ±0.10 WOA units derived from the human
+advice-taking literature (§3.2). Specifying the bound independently of the observed
+results prevents the definition of a negligible effect from being adjusted to
+accommodate the precision achieved by the experiment.
+
+Finally, inference with few independent clusters requires particular care. Cameron,
+Gelbach and Miller (2008) show that conventional cluster-robust tests in linear
+regression can reject the null too frequently when there are few clusters, and
+demonstrate improvements using cluster bootstrap-t procedures, particularly the
+wild cluster bootstrap. The problem is relevant to multi-agent experiments because
+the nominal number of observations can be large relative to the number of
+independent populations. Their results motivate the use of bootstrap-based
+inference but do not establish its validity for the particular hazard specification
+used here, nor do they compensate for the absence of independent replications.
+**This source is cited from its standing in the literature rather than from a
+reading of it, and must be read before the power appendix is final.**
+
+The registered mechanism analysis uses a wild cluster bootstrap at the run level.
+The arm contrasts use run-level permutation and equivalence tests, as specified in
+§4.6. Since the pilot contains only one run per arm, the registered inferential
+procedures cannot be implemented. The descriptive comparisons reported in Chapter 6
+should be interpreted in light of this distinction.
+
+## 3.6 Contribution relative to existing literature
+
+The literature reviewed above establishes precedents for each component of this
+design taken separately: a disconnected baseline sustained across matched rounds,
+network shape at matched degree, the separation of exposure from realised
+influence, and an established measure of individual revision. The contribution of
+this thesis does not rest on introducing any of them. It brings together three
+features that address related limitations in that work.
+
+The first is the measurement of independent agreement and revision in populations
+instantiated from a single model. Manipulating prompt heterogeneity and sampling
+temperature allows the extent of prior similarity to be examined before
+communication takes place.
+
+The motivation comes from the relationship between Manski's correlated effects and
+algorithmic monoculture. Whereas studies of social influence generally seek to
+account for prior similarity when estimating the contribution of interaction, prior
+similarity is itself of substantive interest in a population whose members share
+learned model parameters.
+
+Measuring agreement at round zero establishes the initial distribution of
+estimates. Sustaining the disconnected condition over subsequent rounds establishes
+whether that distribution changes through independent revision. The two
+measurements distinguish initial agreement from the stability of that agreement in
+the absence of communication.
+
+The second feature is the inclusion of an intermediate communication condition.
+Whereas the debate studies reviewed here compare reciprocal interaction with
+independent reflection, the replay arm exposes agents to peer estimates without
+allowing their responses to affect the source of those estimates. The design draws
+on the experimental tradition of simulated group feedback (Crutchfield, 1955) and
+yoked controls (Church, 1964).
+
+This is a different separation from SNLA's. Theirs concerns which sources
+contribute to a judgement under constrained attention; this one concerns whether
+the information an agent reads could have been produced in response to it. The two
+are independent properties of a communication system: an agent may read many
+sources while being unable to reply to any, or attend to a single source with which
+it exchanges freely.
+
+The replay condition is nevertheless an imperfect control for reciprocity. Because
+its recordings originate in severed runs, the live − replay contrast also
+incorporates differences in message content and exposure to the planted claim. The
+pilot examines these jointly rather than identifying a pure reciprocity effect. A
+more closely matched replay condition would be required to isolate that effect.
+
+The third feature is the use of continuous numerical estimates on tasks that agents
+can complete independently (§3.3). Communication supplies additional estimates
+rather than information withheld from individual agents, so the same task remains
+available in every condition. The continuous outcome also separates individual
+revision from collective agreement: the distinction between retaining, averaging
+and adopting an estimate is established in human advice-taking research but cannot
+be observed through changes between multiple-choice answers.
+
+Taken together, these features allow the experiment to examine how much agreement
+exists independently of communication, how revision changes when peer information
+is introduced, and how individual revisions contribute to collective convergence.
+
+The literature on complex contagion gives a further reason to examine the initial
+distribution of estimates. If adoption depends partly on reinforcement, the
+prevalence of a judgement before communication may affect its subsequent influence.
+In a population drawn from one model, that prevalence may reflect a shared source of
+judgement rather than an earlier process of social transmission.
+
+The present design does not independently manipulate reinforcement and therefore
+cannot establish whether complex contagion governs agent revision. It does, however,
+establish the conditions under which such a question becomes meaningful: the extent
+of agreement before communication, the stability of independently produced
+estimates and the changes that occur when those estimates become available to other
+agents.
+
+These are the quantities examined through the experimental comparisons developed in
+Chapter 4.
+
