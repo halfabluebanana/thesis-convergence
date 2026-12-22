@@ -52,7 +52,7 @@ L1 and L2 the null is at or below that too, so those cells do not count towards
 the total. The null ranges from 0.00% to 8.07% across these thirty cells and is
 not concentrated in a narrow band.
 
-### C.1.1 Sign-test specification and the treatment of ties
+## C.2 Sign-test specification and the treatment of ties
 
 A cell counts towards the observed arm only where its dispersion is **strictly
 below** the null's at the same round; an exact tie counts against the observed

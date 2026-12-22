@@ -168,7 +168,7 @@ The twenty-four personas are short occupational descriptions fixed in the task
 file before any run — for example, "a retired civil engineer who thinks in orders
 of magnitude" — and are assigned to agents by index, so agent *i* receives the
 same persona in every item, temperature and round. Under identical prompts no
-persona line is present at all. Appendix C lists them in full.
+persona line is present at all. Appendix D.8.5 lists them in full.
 
 Persona assignment introduces heterogeneity at the level of the input. Whether
 this produces heterogeneity in numerical estimates is an empirical question.
@@ -179,6 +179,13 @@ Prompt heterogeneity is crossed with five temperature settings: 0, 0.3, 0.5, 0.7
 and 1.0. The resulting grid contains ten experimental cells. Crossing the two
 factors allows variation attributable to prompt differences to be examined
 separately from variation attributable to sampling temperature.
+
+The ceiling of 1.0 is the upper end of the range over which sampling temperature
+has been reported not to affect problem-solving accuracy (Renze and Guven, 2024).
+That literature measures accuracy rather than dispersion between independently
+instantiated agents, so it establishes the range within which the manipulation is
+known not to degrade the task. It does not predict how far agents will differ
+from one another, which is the quantity of interest here.
 
 The temperature-zero identical-prompt cell serves as a decoding check. Sampling at
 temperature zero is not universally deterministic, so representing this condition
@@ -504,6 +511,32 @@ The raw estimates are retained independently of the subsequent coding and
 estimation procedures, allowing the registered outcomes and sensitivity analyses
 to be reconstructed from the collected data.
 
+## 4.10 The research questions and the measures that answer them
+
+The three subsidiary questions set out in §1.1 map onto the design as follows.
+
+**How much do agents revise without receiving peer information?** The severed arm
+answers this. The measures are the proportion of agent-items revising at any
+point across the five rounds and median WOA, both reported across the full grid
+(§6.5, §6.2).
+
+**How does exposure to peer estimates alter that behaviour, and what does
+reciprocity add?** The replay − severed and live − replay contrasts answer this,
+on median WOA at the run level as registered and on cell means as the
+approximation the pilot permits (§6.3). Dispersion and revision frequency are
+reported alongside, because the registered median is uninformative where most
+observations sit at zero.
+
+**What form does convergence take when it occurs?** No registered outcome
+answers this, which is why the exploratory analysis of individual revisions was
+added. The measures are the coefficient of variation across agents, the
+proportion of initial dissenters whose estimates land exactly on the modal value,
+and both compared against the mechanical averaging null (§5.5, §5.6).
+
+The first two questions are addressed by the registered design. The third is
+addressed by analyses specified after the registered data had been seen, and is
+reported as exploratory throughout.
+
 # NOT PART OF THE CHAPTER — review appendix
 
 ## What is drafted and what is not
@@ -545,7 +578,17 @@ can lose Crutchfield's apparatus detail and keep Church's caution, for about
 2. **Crutchfield (1955).** The booth apparatus and the fabricated-judgements
    detail are stated from the standard account. Verify before submission.
 
-2a. **Renze & Guven (2024) — the temperature ceiling, 19 December.** §4.3 used
+2a. ~~**Renze & Guven (2024) — the temperature ceiling.**~~ **RESOLVED
+   21 December.** The paper was verified: Findings of EMNLP 2024, 7346–7356.
+   It reports that temperature from 0.0 to 1.0 has no statistically significant
+   effect on problem-solving accuracy, and its own scope caveat is that the null
+   applies over exactly that range. §4.3 now states the ceiling on that basis.
+   **What it does not report is accuracy declining above 1.0**, so do not write
+   that. Note also that the 20 December rewrite had removed the ceiling
+   rationale from §4.3 altogether — the grid had no stated reason for stopping
+   at 1.0 until this was added. The original note follows.
+
+2b. **Renze & Guven (2024) — the temperature ceiling, 19 December.** §4.3 used
    to say "accuracy degrades above about 1.2", which left an unexplained gap
    between the 1.0 grid ceiling and 1.2, and cited nothing. The claim is
    removed: §4.3 now states the ceiling as a registered design decision and

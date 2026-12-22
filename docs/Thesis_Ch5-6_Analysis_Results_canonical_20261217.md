@@ -277,7 +277,7 @@ tied modes does not materially change this pattern.
 The higher adoption rates in strict-majority cells cannot therefore be
 straightforwardly attributed to initial local reinforcement. Neighbourhood
 composition is not independently assigned, and exposure may change across
-subsequent rounds. Full results are reported in Appendix D.5.
+subsequent rounds. Full results are reported in Appendix D.4.3 and D.4.4.
 
 Taken together, the analyses leave the mechanism of discrete adoption unresolved.
 The improvement in population accuracy may partly reflect the accuracy of estimates
@@ -338,7 +338,7 @@ producing WOA values greater than one despite the absence of exposure.
 
 Excluding L6 reduces mean WOA substantially across the registered arms, while the
 medians remain zero. These cases illustrate how seed placement affects the
-interpretation of movement towards a claim (Appendix D.6).
+interpretation of movement towards a claim (Appendix D.5).
 
 A confirmatory experiment should select planted claims using a separate calibration
 sample and avoid values that agents frequently generate independently.

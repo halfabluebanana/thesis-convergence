@@ -1,10 +1,13 @@
 # 7. Discussion
 
-*Draft, 15 December 2026. Target ~500 words ≈ 2 pages — the spec asks for
-findings against existing knowledge, limitations, and future directions. §7.1 is
-drafted; the rest carry scope and source. Limitations are stated in §5.8 and are
-referenced here rather than repeated. A review appendix at the end is **not part
-of the chapter**.*
+*Draft, 15 December 2026; §7.2 and §7.3 written 21 December, so all three
+sections are now drafted. The spec asks for findings against existing knowledge,
+limitations and future directions. Limitations are stated in §5.13 and are
+referenced here rather than repeated. §7.3 item 1 no longer calls the
+median-of-zero a point mass, matching the 20 December correction in Chapter 2.
+§7.1 now names Liu et al. (2026) rather than "a representative study", on the
+reasoning in check 3 of the review appendix. A review appendix at the end is
+**not part of the chapter**.*
 
 ---
 
@@ -14,8 +17,8 @@ The models this result speaks to all contain a parameter for how far an agent
 stays anchored to its own prior rather than updating toward what it reads.
 Friedkin and Johnsen (1990) introduce it as an anchoring term on DeGroot
 averaging, and recent agent-population work carries it forward as a harness
-setting, fixed by the experimenter — a representative study assigns followers a
-self-reliance of 0.8 and its pinned source 1.0, neither value derived from
+setting, fixed by the experimenter — Liu et al. (2026) assign followers a
+self-reliance of 0.8 and their pinned source 1.0, neither value derived from
 measurement (§3.3).
 
 The floor reported in §6.4 is a measurement of what that parameter stands in
@@ -55,21 +58,39 @@ peer's answer at all, they adopt its exact value.
 
 ## 7.2 What the control buys, and what it does not
 
-*To draft, ~150 words. Causal inference here is bounded by the control rather
-than by adjustment — the identification argument of §3.1 is discharged by
-construction, not by a model. The corresponding cost is external validity: one
-model, one task family, 24 agents. Source: deck 16.*
+The identification problem set out in §3.1 is discharged here by construction
+rather than by adjustment. Where observational network studies must separate
+influence from prior similarity within a model, this design assigns the
+communication condition: the severed arm removes peer input, and the replay arm
+removes reciprocity while retaining it. The claim that agreement preceded
+communication is therefore a measurement rather than an inference, and it needs
+no assumption about how the population came to be similar.
+
+Two costs follow. The first is external validity. One model, one task family,
+twenty-four agents and a single fixed topology license claims about this
+population under these conditions and no more; whether either principal finding
+survives a different model or a task that distributes information across agents
+is untested.
+
+The second is narrower but closer to home. A control is only as good as its
+matching, and this one is imperfectly matched: because the replay feed is
+harvested from severed runs, the live − replay contrast carries reciprocity,
+message provenance and exposure to the planted claim together (§4.1). Assigning
+the condition removes the confound between influence and prior similarity. It
+does not, by itself, make the assigned conditions differ in only one respect.
 
 ## 7.3 Future directions
 
-*To draft, ~150 words. Four, in order of what each would cost.*
+Four extensions follow from the pilot, in ascending order of what each would
+cost.
 
 1. **Re-specify H2 so that it survives a floor of zero.** The hypothesis is a
    ratio, replay − severed as a share of live − severed, and both terms came
    back at exactly zero, so it cannot be computed as worded (§2). A difference
    rather than a share would have been evaluable on this data. Any future
-   registration of this contrast should state the estimand in a form a point
-   mass does not destroy. This one costs a wording decision and nothing else.
+   registration of this contrast should state the estimand in a form that a zero
+   denominator does not destroy. This one costs a wording decision and nothing
+   else.
 2. **Fix the replay arm's source before building it.** The feed is yoked to
    severed runs, which makes it cold and seedless at once, so live − replay
    covers three differences rather than one (§4.1). A yoked control is
@@ -121,10 +142,14 @@ sentence. It is a qualification, not an argument, and §5.8 carries the same poi
    rather than measured, which is the load-bearing claim — but the parenthetical
    should not misstate their design.
 
-3. **§7.1 says "a representative study".** Name it, or do not, consistently with
-   §4.1, which deliberately does not name it. Here the convention should
-   probably flip: §3.3 engages the paper directly, so §7 naming it is normal
-   discussion practice rather than argument.
+3. ~~**§7.1 says "a representative study".**~~ **RESOLVED 21 December — named.**
+   §7.1 now says Liu et al. (2026), on the reasoning recorded here: §3.3 engages
+   the paper directly, so naming it in the discussion is normal practice rather
+   than argument. §4.1 still deliberately does not name it, which is the right
+   asymmetry for a methodology section. The full reference was obtained on
+   21 December and is in the reference list; the attribution of the 0.8 and 1.0
+   values still rests on the transcribed reading flagged in check 2 below, which
+   this change does not resolve.
 
 4. **The 2,604 denominator** is agent-items including the degenerate cell. §6.4
    uses the same figure, so the two agree; confirm that is still true after any
