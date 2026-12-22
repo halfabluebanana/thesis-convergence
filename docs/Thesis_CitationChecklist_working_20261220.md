@@ -1,5 +1,62 @@
 # Citation checklist — working document
 
+## 21 December — the reference list now exists
+
+`Thesis_References_canonical_20261221.md` holds 34 entries in APA 7th,
+alphabetised. State of each:
+
+**Verified against the source on 21 December — trust as printed (8).** Banerjee &
+Moghaddas; Batra, Khandelwal, Khemani, Thukral, Gumber, Lim, Kumar & Tan; Chen,
+Tong, Yang, He, Zhang, Qingyun, Wang & He; Choi, Zhu & Li; Hao, Wu, Qiu, Xiao,
+Xu, Zheng & Qin; Kong, Lai, Piao & Evans; Liu, Xiong, Zhang & Tang; Renze &
+Guven. Both "et al." problems are closed — Kong and Chen now have full author
+lists.
+
+**Verified 20 December with DOIs (3).** Centola; Centola & Macy; Granovetter.
+
+**Written from standing — authors, years, titles and venues reliable; volume,
+issue, pages and DOIs reconstructed and NOT checked (22).** One spot-check pass
+needed before printing. A DOI either resolves or it does not, so the pass is
+mechanical. Six of these are also cited without having been read, which is the
+separate matter below: Cameron/Gelbach/Miller, Church, Crutchfield, DeGroot,
+Friedkin & Johnsen, Golub & Jackson.
+
+**Two specific doubts to settle in that pass.** Chen et al. is recorded as
+Findings of ACL 2026 pages 251–306; a 56-page Findings paper is unusual and the
+range may be wrong. Kong et al. has no DOI yet — it is in Nature Machine
+Intelligence as of 1 December 2026 and the entry currently carries the arXiv
+preprint link instead.
+
+### Unresolved: Wang et al. (2023)
+
+§3.3 cites it alongside Renze and Guven for the temperature-and-accuracy claim.
+**It has no entry in the reference list** because the intended paper could not be
+identified from the citation alone. Either name it or strike it from that
+sentence — Renze and Guven carries the claim unaided. A citation with no
+reference is the one defect the course guidance names outright.
+
+### Resolved by the 21 December lookups
+
+- **Renze & Guven (2024) closes Chapter 4's open item 2a.** They report that
+  temperature from 0.0 to 1.0 has no statistically significant effect on
+  problem-solving accuracy, and their own scope caveat is that the null applies
+  over 0.0–1.0. That justifies the grid ceiling directly, so §4.3's sentence can
+  become "the upper end of the range over which accuracy is reported as stable
+  (Renze and Guven, 2024)". Note what is **not** established: they do not report
+  accuracy *declining* above 1.0, so do not write that.
+- **arXiv:2610.02654 needs a second look at how §3.3 describes it.** Its headline
+  finding is a sigmoid adoption kernel — complex contagion with a threshold
+  sensitive to claim plausibility, source reliability and agent disposition. The
+  abstract does say "further spread on clustered than random networks", so §3.3's
+  clustered-versus-random claim stands, but **"at matched degree" is not
+  confirmed by the abstract** and should be checked or dropped. More
+  substantively, a measured sigmoid adoption kernel bears directly on §5.7, which
+  reports no consistent monotone exposure–adoption relationship. That is a real
+  contrast the thesis does not currently engage.
+- **Who Convinced Whom's author list matches** what was recorded from the
+  18 December reading, exactly.
+
+
 *Not part of the thesis. Moved out of Chapter 3 on 20 December 2026 when that
 chapter was rewritten and shortened; the chapter no longer carries a review
 appendix. Everything below is the verification state as it stood at that point.

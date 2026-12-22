@@ -37,12 +37,22 @@ CHAPTERS = [
      "Thesis_Ch5-6_Analysis_Results_canonical_20261217.md"),
     ("Chapter 7 — Discussion",
      "Thesis_Ch7_Discussion_canonical_20261215.md"),
+    ("Chapter 8 — Conclusion",
+     "Thesis_Ch8_Conclusion_canonical_20261221.md"),
+    ("References",
+     "Thesis_References_canonical_20261221.md"),
     ("Appendix A — Power and the design effect",
      "Thesis_S3-7_Power_canonical_20261205.md"),
     ("Appendix B1 — Pre-registration",
      "Thesis_S3-8_PreRegistration_canonical_20261205.md"),
     ("Appendix B2 — Deviations log",
      "Thesis_AppendixB_Deviations_canonical_20261215.md"),
+    ("Appendix C — Supplementary results",
+     "Thesis_AppendixC_Supplementary_canonical_20261220.md"),
+    ("Appendix D — Supplementary analyses",
+     "Thesis_AppendixD_Supplementary_canonical_20261220.md"),
+    ("Appendix E — Acronyms and terms",
+     "Thesis_AppendixE_AcronymKey_canonical_20261221.md"),
 ]
 
 
@@ -139,9 +149,24 @@ def split_exhibits(text, bucket, label):
     return "\n".join(out)
 
 
+TITLE = "Attributing convergence in agent populations"
+
+# The cover page carries no page number, which Pages cannot be told from here.
+# Put a section break after the cover in Pages, then start the body at 1.
+COVER = "\n\n".join([
+    "Columbia University",
+    "Master's Thesis, GR5999-03",
+    TITLE,
+    "Adeline Setiawan",
+    "Professor: Kenneth Grossberger",
+    "Advisor: Greg Eirich",
+    "```{=openxml}\n<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>\n```",
+])
+
+
 def build():
     exhibits = []
-    body = ["# Attributing convergence in agent populations", ""]
+    body = [COVER, ""]
     for title, fn in CHAPTERS:
         with open(os.path.join(DOCS, fn)) as f:
             t = strip_draft_note(strip_review_appendix(f.read()))

@@ -12,3 +12,4 @@ __pycache__/
 build/*
 !build/build_reading_copy.py
 !build/build_submission_estimate.py
+!build/build_review_highlights.py
