@@ -213,7 +213,7 @@ rather than, necessarily, on a pre-existing one.
 
 ![](../thesis-convergence/figures/fig16_mode_distinction.png)
 
-**Figure 2 — Dissenters and adoption are defined against different estimates.**
+**Figure 5 — Dissenters and adoption are defined against different estimates.**
 An agent counts as a dissenter where its round-0 estimate differs from the
 round-0 mode, while adoption is counted against the mode at the final round.
 Where the two differ, a dissenter can be recorded as adopting a value that no
@@ -535,7 +535,7 @@ another.
 
 ![](../thesis-convergence/figures/fig13_h1_adoption.png)
 
-**Figure 3 — Observed adoption rates in the severed arm against the range
+**Figure 6 — Observed adoption rates in the severed arm against the range
 predicted by H1.** Adoption rates fall below the predicted 10–45% at all six
 pre-registered thresholds. A broken axis accommodates the difference of
 approximately two orders of magnitude between observed and predicted rates.
@@ -602,7 +602,7 @@ appreciable variation remains in the final round.
 
 ![](../thesis-convergence/figures/fig14_dispersion_null.png)
 
-**Figure 4 — Observed convergence and the averaging null.** Panels A and B show
+**Figure 7 — Observed convergence and the averaging null.** Panels A and B show
 dispersion across rounds for the four arms, separately by item family. Panel C
 compares the two networked arms with the seed-free averaging null described in
 §5.5. Panel D presents the analysis of revisions among dissenting agents
@@ -681,7 +681,7 @@ published values.**
 
 ![](../thesis-convergence/figures/fig12_agent_vs_human.png)
 
-**Figure 5 — Agent and human estimates relative to the true value.** The median
+**Figure 8 — Agent and human estimates relative to the true value.** The median
 agent estimate and the geometric mean of the human estimates are expressed as
 ratios to the true value, on a logarithmic axis. On log distance from truth,
 |ln(estimate / truth)|, as defined in §5.7, the agents are closer than the human

@@ -73,6 +73,15 @@ same reason the arms do not strictly add one capability at a time: moving from
 replay to live adds reciprocity, conversational provenance and the presence of
 the claim together.
 
+![](../thesis-convergence/figures/fig20_live_minus_replay.png)
+
+**Figure 1 — The live − replay contrast changes three things at once.** The
+equivalence bound registered for H3 applies to the combination. Establishing
+equivalence would show that the net difference between the two implemented
+conditions is smaller than the smallest effect size of interest; it would not
+show that each component is separately negligible, since they could offset one
+another. §7.3 sets out the correction.
+
 The replay condition follows the logic of yoked experimental controls.
 Crutchfield (1955), for example, presented participants with apparent peer
 judgements that could not adapt to their responses. Church (1964) identifies a
@@ -187,6 +196,14 @@ instantiated agents, so it establishes the range within which the manipulation i
 known not to degrade the task. It does not predict how far agents will differ
 from one another, which is the quantity of interest here.
 
+![](../thesis-convergence/figures/fig19_agent_slot_grid.png)
+
+**Figure 2 — Population size in every cell of the grid.** All ten cells carry
+twenty-four agents in both prompt conditions and at every temperature, with one
+exception: in the severed, replay and probe arms the temperature-zero
+identical-prompt cell was represented by a single agent, giving 217 agent-slots
+per arm against the live arm's 240.
+
 The temperature-zero identical-prompt cell serves as a decoding check. Sampling at
 temperature zero is not universally deterministic, so representing this condition
 with a single agent is an implementation decision rather than a property of the
@@ -206,6 +223,14 @@ estimates at any round, which means the replay manipulation is absent from the
 cell rather than present and without effect. The probe differs again: its planted
 claim is delivered to the single agent directly and does not depend on a source
 population, so the probe manipulation survives the reduction.
+
+![](../thesis-convergence/figures/fig18_stability_vs_reproducibility.png)
+
+**Figure 3 — What the single-agent cell establishes, and what it does not.** The
+cell measures whether one agent holds its answer across repeated revision
+opportunities. It cannot measure whether separately instantiated agents given
+identical instructions arrive at the same answer, which is a different quantity
+and one this study treats as an outcome rather than an assumption.
 
 The cell is excluded from comparative dispersion analyses. A population of one has
 zero dispersion by construction wherever the coefficient of variation is defined,
@@ -238,7 +263,7 @@ while values greater than 1 indicate revision beyond it.
 
 ![](../thesis-convergence/figures/fig17_woa_geometry.png)
 
-**Figure 1 — What Weight of Advice reads at each position.** The measure is
+**Figure 4 — What Weight of Advice reads at each position.** The measure is
 anchored at two points: the agent's own initial estimate, where it reads zero,
 and the planted claim, where it reads one. Positions outside that interval are
 retained rather than trimmed, because movement away from or beyond the claim is
