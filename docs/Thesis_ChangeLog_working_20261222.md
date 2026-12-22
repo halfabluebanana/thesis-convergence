@@ -1,6 +1,6 @@
 # Thesis — what changed, and what is outstanding
 
-**22 December 2026. Not part of the thesis.** Companion to
+**22 December 2026, updated through the afternoon. Not part of the thesis.** Submission is tomorrow at midnight. Companion to
 `build/Thesis_ReviewHighlights.docx`, which is the same document with every edit
 highlighted in place.
 
@@ -67,24 +67,58 @@ wrong, each answers a different question; H2's ratio was undefined independently
 of the replication shortfall; the floor is near zero rather than zero; and
 agreement can be informative without constituting independent corroboration.
 
-## Two explanatory figures, and the missing Figure 1
+## The single-agent cell was being reported as a measured zero
+
+The same artefact turned up a second time, in a different place. At temperature
+zero under identical prompts **every cell holds one agent**, so the coefficient
+of variation is undefined there, not zero. Five passages claimed median
+dispersion of zero "at every temperature", which imports a mathematical
+certainty into an empirical claim. §5.8 was already contradicting itself,
+asserting every temperature and then counting the forty-eight *non-zero*
+temperature cells two sentences later.
+
+All five corrected: §1.3, §5.2, §5.8, §6.6 and §8.1. **The finding is unaffected
+and reads better stated precisely** — four temperatures, twenty-four agents per
+cell, median CV of exactly 0.0000%. Stated that way it is a stronger sentence
+than "zero at every temperature" ever was.
+
+§1.3 was then reworded a second time. "Zero across every experimental cell in
+which it is defined" was accurate but raised a question it did not answer, in a
+chapter that should not carry methodological caveats. It now reads: *zero at all
+four temperatures at which twenty-four agents were run: every agent in the cell
+gives the same number.*
+
+## Eight figures, numbered 1 to 8
 
 **The thesis had no Figure 1.** Captions ran 2, 3, 4 — the numbering simply
-started at 2. Two schematics now fill the gap and sit where the prose has
-repeatedly gone wrong:
+started at 2. Five schematics now fill the gap and sit where the prose has
+repeatedly gone wrong, and the numbering was done in a single pass so this is
+the last renumber.
 
-- **Figure 1, §4.4** — what Weight of Advice reads at each position. Six cases
-  that prose cannot carry: zero, a half, one, below zero, above one, and the
-  undefined case, plus the small-denominator problem §5.12 depends on.
-- **Figure 2, §5.6** — dissenters and adoption defined against different
-  estimates. This is the error that has now appeared three times in drafts.
+| | Figure | Where |
+|---|---|---|
+| **1** | The live − replay contrast changes three things at once | §4.1 |
+| **2** | Population size in every cell of the grid — 217 against 240 | §4.3 |
+| **3** | What the single-agent cell establishes, and what it does not | §4.3 |
+| **4** | What Weight of Advice reads at each position | §4.4 |
+| **5** | Dissenters and adoption defined against different estimates | §5.6 |
+| 6–8 | The three that already existed | §6.4, §6.6, §6.8 |
 
-Both are schematics and say so; neither plots measured data. The three existing
-figures renumber to 3, 4 and 5 — there were no in-text cross-references to
-update, only the captions themselves. Source is
+Figures 2 and 3 follow designs you drew. Figure 1 covers the hardest paragraph
+in Chapter 4 — the three differences H3's equivalence bound is applied to
+jointly. Figure 4 carries six cases prose cannot hold at once: zero, a half,
+one, below zero, above one, and the undefined case. Figure 5 is the error that
+appeared three times in drafts.
+
+All five are schematics and say so; none plots measured data. Source is
 `thesis-convergence/analysis/14_explainer_diagrams.py`, in the repository's house
 plot style, with every distinction carried by position or fill as well as colour
 so they survive greyscale printing.
+
+**Still available if you want them:** the three arms rebuilt (`fig9_arms.png`
+exists but its captions carry the one-capability framing Chapter 2 abandoned),
+seed placement per item, the ring lattice with rings 1 to 3, the
+registered-versus-exploratory timeline, and discrete adoption against averaging.
 
 ---
 
@@ -178,8 +212,8 @@ double-spaced, with exhibits pulled to the back:
 | Chapters 1–8 | 86 |
 | References | 6 |
 | Appendices A–E | 56 |
-| Tables and figures | 74 |
-| **Total** | **223** |
+| Tables and figures | 77 |
+| **Total** | **226** |
 
 Chapter 3 measures 25 pages, not the 20.5 previously recorded. Since the 40–45
 limit is not enforced, none of this needs cutting.

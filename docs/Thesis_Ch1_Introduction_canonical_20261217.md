@@ -118,8 +118,8 @@ numerical revision across successive rounds. Movement towards the planted claim 
 considerably below the registered prediction, and median WOA is zero.
 
 The second is how much agreement precedes communication. Under identical prompts,
-median dispersion is zero across every experimental cell in which it is defined.
-Distinct personas
+median dispersion is zero at all four temperatures at which twenty-four agents
+were run: every agent in the cell gives the same number. Distinct personas
 introduce greater variation, but approximately three quarters of agents within a
 persona cell already hold the same numerical estimate at round 0.
 
