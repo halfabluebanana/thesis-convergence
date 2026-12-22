@@ -38,6 +38,11 @@ STYLE = (
 )
 MARK = 'custom-style="ReviewEdit"'
 
+# Diff against the last commit before this session rather than the working
+# tree, so the highlights survive committing. Everything from 21 December
+# onward sits on top of this.
+BASE = os.environ.get("REVIEW_BASE", "d67829e")
+
 
 def make_review_reference():
     """base.REF plus a yellow-highlight character style."""
@@ -65,7 +70,7 @@ def added_lines(filename):
     """Lines git reports as added in this file, as exact strings."""
     path = os.path.join("docs", filename)
     out = subprocess.run(
-        ["git", "-C", REPO, "diff", "-U0", "--", path],
+        ["git", "-C", REPO, "diff", "-U0", BASE, "--", path],
         capture_output=True, text=True).stdout
     added = set()
     for line in out.split("\n"):
@@ -98,12 +103,13 @@ def mark(text, added):
 def build():
     exhibits = []
     body = [
-        "# Review copy — 21 December edits highlighted",
+        "# Review copy — 21 and 22 December edits highlighted",
         "",
-        "*Highlighted text was added or changed on 21 December. Sections marked "
-        "ENTIRELY NEW were written from scratch. Edits inside the stripped "
-        "review appendices do not appear here, because the build removes those "
-        "blocks; they are listed in the session summary instead.*",
+        f"*Highlighted text was added or changed since `{BASE}`, the last commit "
+        "before this work began. Sections marked ENTIRELY NEW were written from "
+        "scratch. Edits inside the stripped review appendices do not appear "
+        "here, because the build removes those blocks; they are listed in the "
+        "change log instead.*",
         "",
     ]
     counts = {}
@@ -152,6 +158,15 @@ def main():
             print(f"  ENTIRELY NEW   {title}")
         elif n:
             print(f"  {str(n).rjust(3)} marked    {title}")
+    # Pages reuses an already-open window instead of re-importing, which
+    # silently shows the previous build. Close it before reopening.
+    subprocess.run(["osascript", "-e", f'''
+        tell application "Pages"
+          repeat with d in documents
+            if name of d is "{os.path.basename(DOCX)}" then close d saving no
+          end repeat
+        end tell
+    '''], capture_output=True, text=True)
     subprocess.run(["open", "-a", "Pages", DOCX], check=True)
     return 0
 
