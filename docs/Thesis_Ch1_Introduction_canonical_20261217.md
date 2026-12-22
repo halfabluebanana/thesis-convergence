@@ -192,9 +192,9 @@ distinguishing accurate estimates from inaccurate ones.
 
 This distinction is particularly consequential in populations drawn from a shared
 model. Agreement among several agents may reflect a common computational origin
-rather than independent corroboration. Communication can then increase the
-prevalence of an estimate without this establishing that the evidence supporting
-it has become more independent.
+rather than independent corroboration. Communication can then raise an estimate's
+prevalence; it does not follow that the evidence behind it has become any more
+independent.
 
 The present experiment cannot establish whether discrete adoption arises from
 social reinforcement, informational correction or another process. Its
