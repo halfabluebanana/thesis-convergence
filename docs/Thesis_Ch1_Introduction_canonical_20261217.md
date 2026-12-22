@@ -138,11 +138,11 @@ insufficient to establish how agents respond to peer information.
 
 An exploratory analysis of individual revisions reveals a more distinctive
 pattern. Rather than producing intermediate estimates at the frequency expected
-under the averaging null, agents whose initial estimate differed from the
-majority (defined as *initial dissent*) frequently end on exactly the value their
-group converges to (its *terminal mode*). This occurs in 57.4% of initial
-dissenters in the live arm and 42.7% in replay, compared with none in the severed
-arm. The pattern persists when cells
+under the averaging null, initial dissenters (agents whose initial estimate
+differed from the most common one) frequently end exactly on the cell's terminal
+modal estimate (the value the group converges to). This occurs in 57.4% of
+initial dissenters in the live arm and 42.7% in replay, compared with none in the
+severed arm. The pattern persists when cells
 with tied modes are excluded and when the analysis is restricted to cells with a
 strict initial majority.
 
@@ -193,7 +193,7 @@ distinguishing accurate estimates from inaccurate ones.
 This distinction is particularly consequential in populations drawn from a shared
 model. Agreement among several agents may reflect a common computational origin
 rather than independent corroboration. Communication can then raise an estimate's
-prevalence; it does not follow that the evidence behind it has become any more
+prevalence. It does not imply that the evidence supporting it has become more
 independent.
 
 The present experiment cannot establish whether discrete adoption arises from
