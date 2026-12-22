@@ -27,13 +27,26 @@ range may be wrong. Kong et al. has no DOI yet — it is in Nature Machine
 Intelligence as of 1 December 2026 and the entry currently carries the arXiv
 preprint link instead.
 
-### Unresolved: Wang et al. (2023)
+### ~~Unresolved: Wang et al. (2023)~~ — RESOLVED 22 December
 
-§3.3 cites it alongside Renze and Guven for the temperature-and-accuracy claim.
-**It has no entry in the reference list** because the intended paper could not be
-identified from the citation alone. Either name it or strike it from that
-sentence — Renze and Guven carries the claim unaided. A citation with no
-reference is the one defect the course guidance names outright.
+Identified as **Self-consistency improves chain of thought reasoning in language
+models**, ICLR 2023, arXiv:2203.11171. Adeline supplied the link; the paper was
+checked against the claim before the entry was added, and it is now in the
+reference list. **Every citation in the thesis now has a reference behind it.**
+
+The claim in §3.3 holds: the paper has a section headed "Self-Consistency is
+Robust to Sampling Strategies and Parameters" that varies sampling temperature
+and reports accuracy at each, and it does not measure dispersion between
+independently sampled outputs as an outcome.
+
+Two things worth knowing if §3.3 is revisited. The temperature sweep is a
+robustness ablation of a decoding method rather than the subject of the paper,
+and its range is roughly 0.3–0.7, so it does not underwrite the grid ceiling —
+Renze and Guven does that. And self-consistency **depends on** independently
+sampled outputs differing from one another, which is its entire mechanism, while
+never measuring how much they differ. That is a sharper instance of the thesis's
+own argument than the sentence currently makes, and is available as one extra
+clause if wanted.
 
 ### Resolved by the 21 December lookups
 

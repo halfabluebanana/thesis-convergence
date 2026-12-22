@@ -145,6 +145,11 @@ Valente, T. W. (1996). Social network thresholds in the diffusion of innovations
 *Social Networks*, *18*(1), 69–89.
 https://doi.org/10.1016/0378-8733(95)00256-1
 
+Wang, X., Wei, J., Schuurmans, D., Le, Q. V., Chi, E. H., Narang, S.,
+Chowdhery, A., & Zhou, D. (2023). Self-consistency improves chain of thought
+reasoning in language models. In *The Eleventh International Conference on
+Learning Representations*. https://arxiv.org/abs/2203.11171
+
 Yaniv, I. (2004). Receiving other people's advice: Influence and benefit.
 *Organizational Behavior and Human Decision Processes*, *93*(1), 1–13.
 https://doi.org/10.1016/j.obhdp.2003.08.002
