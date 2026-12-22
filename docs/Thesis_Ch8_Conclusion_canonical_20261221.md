@@ -27,12 +27,13 @@ judgement.
 
 Much of the agreement was present before any agent received information from
 another. Under identical prompts, median dispersion is zero at all four non-zero
-temperatures, each with 24 agents per cell.
+temperatures, each with all 24 agents running.
 Distinct personas raise it to approximately 8–18%, but about three quarters of
-agents in a cell already give the same numerical estimate at round 0. Independent
+agents answering a given question already give the same numerical estimate at
+round 0. Independent
 revision, by contrast, is rare: severed agents retain their initial estimates
 throughout the experiment in 98.5% of agent-items, and median Weight of Advice is
-zero in every severed cell. The registered prediction that 10% to 45% of severed
+zero throughout the severed arm. The registered prediction that 10% to 45% of severed
 agents would move towards a claim they never received was not supported, with
 observed rates between 0.29% and 0.50% across the registered adoption thresholds.
 

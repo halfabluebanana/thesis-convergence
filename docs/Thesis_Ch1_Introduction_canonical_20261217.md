@@ -81,8 +81,8 @@ populations whose members share an underlying model.
 
 ## 1.2 Experimental approach
 
-To examine these questions, I construct three experimental conditions that vary
-the communication environment of a population of LLM agents.
+To examine these questions, I construct three experimental conditions, or *arms*,
+that vary the communication environment of a population of LLM agents.
 
 In the severed condition, agents repeatedly reconsider their own estimates without
 receiving information from other agents. In the replay condition, agents receive
@@ -123,12 +123,12 @@ as an *agent-item*). Movement towards the planted claim is
 considerably below the registered prediction, and median WOA is zero.
 
 The second is how much agreement precedes communication. Under identical prompts,
-median initial dispersion is zero at each of the four non-zero temperatures, for
-which all 24 agents were instantiated. Across the 48 item-level cells those
-four temperatures contain, 36 are unanimous: every agent independently gives the
-same numerical estimate. Distinct personas
-introduce greater variation, but approximately three quarters of agents within a
-persona cell already hold the same numerical estimate at round 0.
+median initial dispersion is zero at each of the four non-zero temperatures,
+where all 24 agents were run. Each of the twelve questions was asked at those
+four temperatures, giving 48 combinations; in 36 of them, every agent returned
+exactly the same number. Distinct personas introduce more variation, but even
+then roughly three quarters of the agents answering a given question already give
+the same estimate at round 0.
 
 Communication subsequently reduces dispersion in both connected arms. Median WOA,
 however, remains zero. The population becomes more homogeneous without exhibiting
@@ -143,12 +143,11 @@ insufficient to establish how agents respond to peer information.
 An exploratory analysis of individual revisions reveals a more distinctive
 pattern. Rather than producing intermediate estimates at the frequency expected
 under the averaging null, initial dissenters (agents whose initial estimate
-differed from the majority) frequently end on exactly the cell's terminal modal
-estimate (the value the group converges to). This occurs in 57.4% of
+differed from the majority) frequently end on exactly the terminal modal
+estimate of their group — the value that group converges to. This occurs in 57.4% of
 initial dissenters in the live arm and 42.7% in replay, compared with none in the
-severed arm. The pattern persists when cells
-with tied modes are excluded and when the analysis is restricted to cells with a
-strict initial majority.
+severed arm. The pattern persists when groups with tied modes are excluded, and
+when the analysis is restricted to groups with a strict initial majority.
 
 The population thus converges on a common value, rather than on the externally
 introduced claim. Some of these revisions amplify agreement already present at
