@@ -189,13 +189,30 @@ from one another, which is the quantity of interest here.
 
 The temperature-zero identical-prompt cell serves as a decoding check. Sampling at
 temperature zero is not universally deterministic, so representing this condition
-with a single agent in the severed and replay arms is an implementation decision
-rather than a property of the model. The cell records whether that single agent
-reproduces its own answers across rounds; it cannot establish what twenty-four
-independently instantiated agents would do, since twenty-four are not run there.
-It is excluded from comparative dispersion analyses. The live arm retains its full
-network population because agents subsequently receive different neighbourhood
-inputs.
+with a single agent is an implementation decision rather than a property of the
+model, motivated by the expectation of identical outputs under identical inputs.
+The cell records whether that single agent retains its own answers across rounds.
+It cannot establish what twenty-four independently instantiated agents would
+produce, since twenty-four are not run there — and independent agreement is itself
+an outcome of this study rather than something it is entitled to assume.
+
+The reduction has a different status in each arm. In the severed and probe arms it
+is the decision just described. In the replay arm it follows from that decision
+rather than being taken independently: the replay feed is assembled from the
+estimates an agent's lattice neighbours gave in the source run (§4.9), and the
+source run's corresponding cell contains a single agent, so no neighbour feed
+exists to replay. The replay agent in this cell is therefore shown no peer
+estimates at any round, which means the replay manipulation is absent from the
+cell rather than present and without effect. The probe differs again: its planted
+claim is delivered to the single agent directly and does not depend on a source
+population, so the probe manipulation survives the reduction.
+
+The cell is excluded from comparative dispersion analyses. A population of one has
+zero dispersion by construction wherever the coefficient of variation is defined,
+so that zero reflects the size of the population rather than agreement between
+agents. The live arm retains its full population, because agents there receive
+different neighbourhood inputs — including, for those near the seeded agent, the
+planted claim — despite identical initial prompts.
 
 The model is pinned to a single version throughout the experiment. The
 temperature manipulation requires a model and API version that support explicit
@@ -218,6 +235,15 @@ A value of zero indicates no numerical revision, which is not the same as an
 absence of influence; 0.5 indicates movement halfway towards the claim; and 1
 indicates exact adoption. Negative values indicate movement away from the claim,
 while values greater than 1 indicate revision beyond it.
+
+![](../thesis-convergence/figures/fig17_woa_geometry.png)
+
+**Figure 1 — What Weight of Advice reads at each position.** The measure is
+anchored at two points: the agent's own initial estimate, where it reads zero,
+and the planted claim, where it reads one. Positions outside that interval are
+retained rather than trimmed, because movement away from or beyond the claim is
+substantively informative. The figure is a schematic of the definition and plots
+no measured data.
 
 WOA provides a continuous measure of revision and allows comparison with the human
 advice-taking literature, where mean WOA is commonly reported in the range of

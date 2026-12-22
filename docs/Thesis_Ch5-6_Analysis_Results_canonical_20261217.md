@@ -210,6 +210,15 @@ of the live adoptions counted above therefore land on a value that was not prese
 initially (Appendix D.3). The behaviour is convergence on a common terminal value
 rather than, necessarily, on a pre-existing one.
 
+![](../thesis-convergence/figures/fig16_mode_distinction.png)
+
+**Figure 2 — Dissenters and adoption are defined against different estimates.**
+An agent counts as a dissenter where its round-0 estimate differs from the
+round-0 mode, while adoption is counted against the mode at the final round.
+Where the two differ, a dissenter can be recorded as adopting a value that no
+agent held when the experiment began. The agent positions shown are illustrative;
+the cell counts stated beneath the figure are measured.
+
 The behaviour resembles the adopt strategy documented by Soll and Larrick (2009).
 The contribution here is that exact adoption substantially exceeds an averaging
 benchmark constructed from the experimental network and initial estimates.
@@ -384,15 +393,26 @@ reset. The resumption is documented in the run log, and previously written rows
 were skipped.
 
 In the severed, probe and replay arms, the temperature-zero identical-prompt
-condition was run with a single agent rather than 24, giving 217 agent-slots
-rather than 240. That agent's answers to all twelve questions were unchanged
-across all five rounds in the severed and replay arms. This establishes
-reproducibility across repeated rounds under this condition. It does not
-establish reproducibility across 24 independently instantiated agents, since 24
-were never run there (§4.3). In the live arm all 24 were instantiated, because
-exposure to different neighbours can produce different inputs despite identical
-initial prompts. The temperature-zero identical-prompt condition is therefore not
-directly comparable across arms.
+condition was represented by a single agent rather than 24, giving 217
+agent-slots per arm rather than 240. In the severed and replay arms that agent
+retained its initial estimates for all twelve questions across all five rounds.
+This establishes within-agent stability under the observed conditions. It does
+not establish reproducibility across independently instantiated agents, since
+only one agent was run there (§4.3).
+
+The replay observation carries less than this comparison suggests. Because the
+replay feed is drawn from the corresponding cell of the source run, which also
+contains a single agent, that agent received no peer estimates at any round. The
+replay manipulation is absent from the cell rather than present and without
+effect, and the agent's stability is therefore uninformative about replay. The
+probe's planted claim was delivered there as in every other cell.
+
+In the live arm all 24 agents were instantiated, because differences in
+neighbour estimates, including the planted claim, can generate heterogeneous
+revision inputs despite identical initial prompts. The temperature-zero
+identical-prompt cell is therefore not directly comparable across arms. In
+particular, zero dispersion in a single-agent cell is a consequence of its
+construction rather than evidence of population-level agreement.
 
 With the exception of Table 11, the tables below exclude this degenerate cell,
 reducing the number of agent-items in the severed and replay arms from 2,604 to
@@ -400,7 +420,8 @@ reducing the number of agent-items in the severed and replay arms from 2,604 to
 Advice analysis, leaving 2,484 agent-items. Table 11 counts individual response
 rows rather than agent-items. It excludes the seeded agent but retains the
 degenerate cell, giving a denominator of 13,800 for the live arm against 14,400
-in Table 4.
+in Table 4. Retaining that cell also leaves 60 rows inside the replay
+denominator in which no peer estimate was shown.
 
 ## 6.2 Primary outcome: Weight of Advice
 
@@ -511,7 +532,7 @@ another.
 
 ![](../thesis-convergence/figures/fig13_h1_adoption.png)
 
-**Figure 2 — Observed adoption rates in the severed arm against the range
+**Figure 3 — Observed adoption rates in the severed arm against the range
 predicted by H1.** Adoption rates fall below the predicted 10–45% at all six
 pre-registered thresholds. A broken axis accommodates the difference of
 approximately two orders of magnitude between observed and predicted rates.
@@ -576,7 +597,7 @@ appreciable variation remains in the final round.
 
 ![](../thesis-convergence/figures/fig14_dispersion_null.png)
 
-**Figure 3 — Observed convergence and the averaging null.** Panels A and B show
+**Figure 4 — Observed convergence and the averaging null.** Panels A and B show
 dispersion across rounds for the four arms, separately by item family. Panel C
 compares the two networked arms with the seed-free averaging null described in
 §5.5. Panel D presents the analysis of revisions among dissenting agents
@@ -655,7 +676,7 @@ published values.**
 
 ![](../thesis-convergence/figures/fig12_agent_vs_human.png)
 
-**Figure 4 — Agent and human estimates relative to the true value.** The median
+**Figure 5 — Agent and human estimates relative to the true value.** The median
 agent estimate and the geometric mean of the human estimates are expressed as
 ratios to the true value, on a logarithmic axis. On log distance from truth,
 |ln(estimate / truth)|, as defined in §5.7, the agents are closer than the human

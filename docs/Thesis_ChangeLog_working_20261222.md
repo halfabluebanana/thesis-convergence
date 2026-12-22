@@ -4,12 +4,91 @@
 `build/Thesis_ReviewHighlights.docx`, which is the same document with every edit
 highlighted in place.
 
-Repository HEAD is `729ec37`. Everything below is committed in three commits on
-top of `d67829e`.
+Everything below is committed on top of `d67829e`, the last commit before this
+work began.
 
 ---
 
-# Part 1 — What changed
+# Part 1a — 22 December
+
+## A finding in the logs, not the prose
+
+**The replay arm's temperature-zero identical-prompt cell contains no replay.**
+Verified directly: 60 rows, one agent, `peers_shown = 0` in every row,
+`advice_value` null in every row. The adjacent cell at temperature 0.3 has 1,440
+rows, 24 agents and `peers_shown = 8` throughout.
+
+The cause is structural. The replay feed is built from the estimates an agent's
+lattice neighbours gave in the source run, and the source run's corresponding
+cell also contains one agent — so no degree-eight feed can be constructed. The
+replay collapse was therefore never an independent decision justified by expected
+determinism at temperature zero. It is a consequence of the severed collapse.
+
+This matters because §6.1 reported that agent's stability alongside the severed
+arm's, which implied the replay manipulation was present and produced no
+movement. It was absent. **§4.3 and §6.1 are both rewritten** to separate the
+three arms' cases: severed and probe collapsed by design, replay collapsed as a
+consequence, and the probe's planted claim was delivered to the single agent
+while replay's feed was not. Both sections now also state that a population of
+one has zero dispersion by construction, so that zero is not evidence of
+agreement between agents.
+
+§6.1 additionally notes that Table 11 retains the degenerate cell, leaving 60
+rows inside the replay denominator in which no peer estimate was shown.
+
+## §7.3 is now the consolidated confirmatory design
+
+The proposed experiment was scattered across §2.3, §4.6, §4.7, §5.12 and §7.3,
+and the first draft of §8.4 had begun specifying it more completely than the
+section it deferred to. §7.3 now carries it as six decisions — yoked replay,
+revised hypotheses, revised primary outcome, claim calibration, replication and
+inference, mechanism identification — plus the two parameters that must be
+resolved before a new registration rather than inherited: the rounds rule, which
+is defined on median Weight of Advice and stops referring to the registered
+outcome if that changes, and the adoption threshold the hazard covariate depends
+on.
+
+The division of labour is now explicit. **§5.12** establishes the empirical
+problems with claim selection, **§7.3** carries the design, **§8.4** summarises.
+
+Two judgement calls, both reversible and both flagged in the chapter header: the
+old self-reliance-under-exposure item is folded into decision 6, and the
+capability-and-position item is dropped as the one extension that followed from
+other people's designs rather than from anything this pilot measured.
+
+## Chapter 8 rewritten
+
+Eight overclaims removed. Exact adoption is on the **terminal** mode and is not
+necessarily a value held at round 0; averaging and discrete adoption are not
+mutually exclusive, and what the analysis establishes is an excess rate against a
+benchmark; initial agreement is measured directly rather than as a correlation;
+informational independence is not measured at all; neither outcome measure is
+wrong, each answers a different question; H2's ratio was undefined independently
+of the replication shortfall; the floor is near zero rather than zero; and
+agreement can be informative without constituting independent corroboration.
+
+## Two explanatory figures, and the missing Figure 1
+
+**The thesis had no Figure 1.** Captions ran 2, 3, 4 — the numbering simply
+started at 2. Two schematics now fill the gap and sit where the prose has
+repeatedly gone wrong:
+
+- **Figure 1, §4.4** — what Weight of Advice reads at each position. Six cases
+  that prose cannot carry: zero, a half, one, below zero, above one, and the
+  undefined case, plus the small-denominator problem §5.12 depends on.
+- **Figure 2, §5.6** — dissenters and adoption defined against different
+  estimates. This is the error that has now appeared three times in drafts.
+
+Both are schematics and say so; neither plots measured data. The three existing
+figures renumber to 3, 4 and 5 — there were no in-text cross-references to
+update, only the captions themselves. Source is
+`thesis-convergence/analysis/14_explainer_diagrams.py`, in the repository's house
+plot style, with every distinction carried by position or fill as well as colour
+so they survive greyscale printing.
+
+---
+
+# Part 1b — 21 December
 
 ## New sections, written from scratch
 
@@ -96,11 +175,11 @@ double-spaced, with exhibits pulled to the back:
 
 | | Pages |
 |---|---:|
-| Chapters 1–8 | 82 |
-| References | 5 |
+| Chapters 1–8 | 86 |
+| References | 6 |
 | Appendices A–E | 56 |
-| Tables and figures | 73 |
-| **Total** | **217** |
+| Tables and figures | 74 |
+| **Total** | **223** |
 
 Chapter 3 measures 25 pages, not the 20.5 previously recorded. Since the 40–45
 limit is not enforced, none of this needs cutting.
@@ -173,15 +252,15 @@ citation checklist. Cameron, Gelbach & Miller remains flagged unread in bold in
 - **A read-through of Appendix C.** It is still the copy reconstructed from the
   built docx rather than the original. The flattened heading is fixed; whether
   anything else was lost in that round trip is unknown. It is only 3 pages.
-- **The confirmatory-design consolidation.** 45 minutes, no new data: gathering
-  the design out of §2.3, §4.6, §4.7, §5.12 and §7.3 into one place so that the
-  pilot reads as specifying the real experiment rather than as a study that
-  missed its predictions. Not started.
 - **An abstract.** The guidance marks it optional. §8.1 gives you most of it.
 
 ## Lower value
 
-Source lines under the thirteen tables, naming the log and the producing script.
+Source lines under the tables, naming the log and the producing script.
+More diagrams, if they earn their place: the three differences inside
+live − replay, the replay feed's assembly including the broken cell, the ring
+lattice with rings 1 to 3, seed placement per item, and the
+registered-versus-exploratory timeline. The two highest-value ones are done.
 Chapter 3's conditional language, which sits against the guidance's "no
 conditional language" for a literature review — though much of the hedging marks
 what the design genuinely cannot identify, and cutting it would overclaim.
