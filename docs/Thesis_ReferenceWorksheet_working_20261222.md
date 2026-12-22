@@ -2,13 +2,12 @@
 
 *22 December 2026. Not part of the thesis. Working list for the verification pass on `docs/Thesis_References_canonical_20261221.md`.*
 
-**12 of 35 verified. 23 to check.** Wang et al. (2023) was identified on 22 December and added, so every citation in the thesis now has a reference behind it.
+**12 of 35 verified. 23 to check.** Chen et al.'s page range was confirmed against the ACL Anthology on 22 December — 251–306 is correct. Wang et al. (2023) was identified on 22 December and added, so every citation in the thesis now has a reference behind it.
 
-## Two to resolve
+## One to resolve
 
 | Item | Problem |
 |---|---|
-| **Chen et al. (2026)** | Recorded as Findings of ACL 2026, pp. 251–306. A 56-page Findings paper is unusual; the range may be wrong. |
 | **Kong et al. (2026)** | No DOI. In *Nature Machine Intelligence* as of 1 Dec 2026; the entry carries the arXiv preprint link instead. |
 
 ## To check — volume, issue, pages, DOI

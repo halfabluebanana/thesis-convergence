@@ -21,11 +21,11 @@ mechanical. Six of these are also cited without having been read, which is the
 separate matter below: Cameron/Gelbach/Miller, Church, Crutchfield, DeGroot,
 Friedkin & Johnsen, Golub & Jackson.
 
-**Two specific doubts to settle in that pass.** Chen et al. is recorded as
-Findings of ACL 2026 pages 251–306; a 56-page Findings paper is unusual and the
-range may be wrong. Kong et al. has no DOI yet — it is in Nature Machine
-Intelligence as of 1 December 2026 and the entry currently carries the arXiv
-preprint link instead.
+**One specific doubt left.** ~~Chen et al.'s page range~~ **confirmed against the
+ACL Anthology, 22 December: 251–306 is correct**, as is the DOI
+10.18653/v1/2026.findings-acl.13. It is simply a long Findings paper. Kong et al.
+still has no DOI — it is in Nature Machine Intelligence as of 1 December 2026 and
+the entry carries the arXiv preprint link instead.
 
 ### ~~Unresolved: Wang et al. (2023)~~ — RESOLVED 22 December
 
