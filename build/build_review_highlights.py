@@ -160,10 +160,12 @@ def main():
             print(f"  {str(n).rjust(3)} marked    {title}")
     # Pages reuses an already-open window instead of re-importing, which
     # silently shows the previous build. Close it before reopening.
+    # Pages names documents without the extension, and appends " 2" when it
+    # opens a second copy, so match on the stem rather than the filename.
     subprocess.run(["osascript", "-e", f'''
         tell application "Pages"
-          repeat with d in documents
-            if name of d is "{os.path.basename(DOCX)}" then close d saving no
+          repeat with d in (documents whose name starts with "{STEM}")
+            close d saving no
           end repeat
         end tell
     '''], capture_output=True, text=True)
