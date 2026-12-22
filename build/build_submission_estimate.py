@@ -92,6 +92,36 @@ def make_reference():
     os.remove(base)
 
 
+def single_space_tables(docx):
+    """Set every paragraph inside a table to single spacing.
+
+    Table cells carry BodyText, which is the body style and has to stay
+    double-spaced, so this cannot be done through the stylesheet. Walking the
+    generated file and overriding spacing paragraph by paragraph inside
+    <w:tbl> is the reliable way. Prose is untouched.
+    """
+    single = '<w:spacing w:line="240" w:lineRule="auto" w:before="0" w:after="0"/>'
+
+    def fix_table(m):
+        tbl = m.group(0)
+        tbl = re.sub(r"<w:pPr>", "<w:pPr>" + single, tbl)
+        # Paragraphs with no properties block at all need one.
+        tbl = re.sub(r"<w:p>(?!<w:pPr>)", "<w:p><w:pPr>" + single + "</w:pPr>",
+                     tbl)
+        return tbl
+
+    src = zipfile.ZipFile(docx)
+    items = [(i, src.read(i.filename)) for i in src.infolist()]
+    src.close()
+    with zipfile.ZipFile(docx, "w", zipfile.ZIP_DEFLATED) as out:
+        for item, data in items:
+            if item.filename == "word/document.xml":
+                x = data.decode("utf-8")
+                x = re.sub(r"<w:tbl>.*?</w:tbl>", fix_table, x, flags=re.S)
+                data = x.encode("utf-8")
+            out.writestr(item, data)
+
+
 def strip_review_appendix(text):
     """Remove the working notes that are not part of the thesis."""
     return re.split(r"(?m)^#+ *NOT PART OF THE CHAPTER", text)[0]
@@ -184,6 +214,7 @@ def build():
         f.write("\n".join(body))
     subprocess.run(["pandoc", "-f", "markdown", "-t", "docx",
                     "--reference-doc", REF, "-o", DOCX, MD], check=True)
+    single_space_tables(DOCX)
     return exhibits
 
 
