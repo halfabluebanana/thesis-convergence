@@ -69,11 +69,15 @@ information from their peers? Second, how does exposure to peer estimates alter
 this behaviour, and what additional difference is associated with reciprocal
 communication? Third, what form does convergence take when it occurs?
 
-The third question is particularly important for interpreting collective outcomes.
-A population may converge because its members gradually incorporate information
-from several sources, or because dissenting individuals abandon their estimates in
-favour of a value already prevalent within the population. Both processes reduce
-dispersion, but they need not have the same consequences for collective accuracy.
+The form of convergence matters for interpreting what communication contributes
+to a population. A reduction in dispersion may result from individuals combining
+their estimates, or from dissenters adopting an estimate already prevalent within
+the population. In the former case, the resulting judgement incorporates
+numerical contributions from several individuals; in the latter, an existing
+judgement becomes more widely held. Both processes can produce agreement and
+improve accuracy, but neither necessarily demonstrates the aggregation of
+independent information. Distinguishing between them is particularly important in
+populations whose members share an underlying model.
 
 ## 1.2 Experimental approach
 
@@ -114,15 +118,15 @@ response to the observed behaviour.
 
 The first notable finding is how little agents revise their estimates
 independently of communication. Severed agents change their answer on fewer than
-2% of the questions they are asked (each agent-and-question pair is an
-*agent-item*). Movement towards the planted claim is
+2% of the questions they are asked (I consider each agent-and-question pair
+as an *agent-item*). Movement towards the planted claim is
 considerably below the registered prediction, and median WOA is zero.
 
 The second is how much agreement precedes communication. Under identical prompts,
 median initial dispersion is zero at each of the four non-zero temperatures, for
-which all 24 agents were instantiated. In 36 of the 48 temperature-and-item
-combinations (*cells*), every agent independently produces the same numerical
-estimate. Distinct personas
+which all 24 agents were instantiated. Across the 48 item-level cells those
+four temperatures contain, 36 are unanimous: every agent independently gives the
+same numerical estimate. Distinct personas
 introduce greater variation, but approximately three quarters of agents within a
 persona cell already hold the same numerical estimate at round 0.
 
@@ -139,16 +143,16 @@ insufficient to establish how agents respond to peer information.
 An exploratory analysis of individual revisions reveals a more distinctive
 pattern. Rather than producing intermediate estimates at the frequency expected
 under the averaging null, initial dissenters (agents whose initial estimate
-differed from the most common one) frequently end exactly on the cell's terminal
-modal estimate (the value the group converges to). This occurs in 57.4% of
+differed from the majority) frequently end on exactly the cell's terminal modal
+estimate (the value the group converges to). This occurs in 57.4% of
 initial dissenters in the live arm and 42.7% in replay, compared with none in the
 severed arm. The pattern persists when cells
 with tied modes are excluded and when the analysis is restricted to cells with a
 strict initial majority.
 
-The population thus converges on a common value rather than on the externally
+The population thus converges on a common value, rather than on the externally
 introduced claim. Some of these revisions amplify agreement already present at
-round 0; others settle on a value no agent held initially.
+round 0 while others settle on a value no agent held initially.
 
 Whether this behaviour reflects correction, retrieval or conformity is less clear.
 Collective accuracy improves modestly on items with known true values, but there is
@@ -176,12 +180,15 @@ important when evaluating multi-agent systems, since an increase in agreement do
 not necessarily indicate an increase in the amount of independent information
 available to the population.
 
-The second concerns measurement. Weight of Advice and dispersion capture different
-aspects of collective behaviour, and neither identifies the strategy through which
-agents revise their judgements. Median WOA can remain zero while dispersion falls
-substantially, and a reduction in dispersion can be reproduced through mechanical
-averaging. Examining individual revisions alongside these aggregate measures
-reveals a pattern of discrete adoption that would otherwise remain obscured.
+The second contribution concerns the relationship between individual revision and
+collective convergence. Although mechanical averaging reproduces much of the
+observed reduction in dispersion, it substantially underestimates the frequency
+with which agents adopt the terminal modal estimate. This distinction reveals a
+limitation of aggregate measures of collective behaviour. Median WOA can remain
+zero while dispersion falls substantially, and similar reductions in dispersion
+can arise through different forms of individual revision. Examining these
+revisions directly reveals a pattern of discrete adoption that would otherwise
+remain obscured.
 
 The third concerns the relationship between collective accuracy and collective
 intelligence. A population may become more accurate by aggregating independent
