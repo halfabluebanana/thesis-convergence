@@ -93,7 +93,7 @@ def main():
         end tell
     '''], capture_output=True, text=True)
     subprocess.run(["open", "-a", "Pages", docx], check=True)
-    for _ in range(20):
+    for _ in range(60):
         time.sleep(1)
         names = subprocess.run(
             ["osascript", "-e",

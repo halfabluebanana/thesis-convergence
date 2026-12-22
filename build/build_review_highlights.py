@@ -174,7 +174,7 @@ def main():
     # Pages takes several seconds to import a document this size, and a second
     # `open` issued before the first lands produces a duplicate window. Wait
     # for it to appear rather than returning and letting the caller re-open.
-    for _ in range(20):
+    for _ in range(60):
         time.sleep(1)
         names = subprocess.run(
             ["osascript", "-e",
