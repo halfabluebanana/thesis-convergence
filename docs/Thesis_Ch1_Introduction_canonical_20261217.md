@@ -154,8 +154,8 @@ Whether this behaviour reflects correction, retrieval or conformity is less clea
 Collective accuracy improves modestly on items with known true values, but there is
 limited evidence that agents preferentially adopt modal estimates when those
 estimates are more accurate than their own. The initial modal estimate is already
-relatively accurate on these items, making it possible for the population to
-improve its accuracy through the adoption of the majority estimate.
+relatively accurate on these items, so the population can improve its accuracy
+by adopting it.
 
 A further exploratory condition examines agents' responses when the planted claim
 is presented directly, without a competing set of peer estimates. In this

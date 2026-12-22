@@ -72,7 +72,7 @@ necessarily twenty-four independent sources of evidence. This experiment finds
 substantial agreement between their estimates before any exchange occurs.
 Communication subsequently raises the share of the population holding the modal
 estimate from roughly 75% to above 93% in both connected arms. The prevalence of
-a judgement increases, but this does not establish that the evidence supporting
+a judgement increases, but this does not imply that the evidence supporting
 it has become more independent. This is an empirical manifestation of the concern
 Kleinberg and Raghavan (2021) raise about algorithmic monoculture.
 
