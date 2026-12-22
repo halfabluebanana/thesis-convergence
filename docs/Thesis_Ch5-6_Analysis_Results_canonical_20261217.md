@@ -65,7 +65,8 @@ claim.
 
 The absence of movement towards the seed should be distinguished from agreement
 between agents. Under identical prompts, median dispersion is zero at every
-temperature. Assigning distinct personas introduces heterogeneity, although
+temperature at which it is defined — all four non-zero temperatures, each with
+24 agents per cell. Assigning distinct personas introduces heterogeneity, although
 approximately three quarters of agents in a cell already give the same numerical
 estimate before communication.
 
@@ -295,7 +296,9 @@ evaluate competing estimates.
 
 ## 5.8 Temperature and persona-induced heterogeneity
 
-Under identical prompts, median CV is zero at every temperature. Distinct personas
+Under identical prompts, median CV is zero at every non-zero temperature. The
+temperature-zero cell contains a single agent, so dispersion is undefined there
+rather than zero (§4.3). Distinct personas
 increase median dispersion to approximately 8–18%. Temperature nevertheless
 introduces some variation: twelve of the forty-eight non-zero-temperature severed
 identical-prompt cells exhibit non-zero initial dispersion. Within the conditions
@@ -569,7 +572,9 @@ temperature × heterogeneity × item × round cell, using the population standar
 deviation. The values reported are medians across cells.
 
 The median is 0.0% in the identical-prompt condition in every arm and at every
-round, so the analysis below concerns the persona condition. The two are reported
+round, excluding the temperature-zero cell, where a single agent leaves
+dispersion undefined (§4.3). The analysis below therefore concerns the persona
+condition. The two are reported
 separately because their distributions barely overlap: identical prompts
 concentrate at zero, personas vary between about 8 and 18%. A pooled median would
 fall between the two and describe neither. The item families are separated for

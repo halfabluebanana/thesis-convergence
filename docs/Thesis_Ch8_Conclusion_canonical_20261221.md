@@ -26,7 +26,8 @@ judgement.
 ## 8.1 What the experiment found
 
 Much of the agreement was present before any agent received information from
-another. Under identical prompts, median dispersion is zero at every temperature.
+another. Under identical prompts, median dispersion is zero at all four non-zero
+temperatures, each with 24 agents per cell.
 Distinct personas raise it to approximately 8–18%, but about three quarters of
 agents in a cell already give the same numerical estimate at round 0. Independent
 revision, by contrast, is rare: severed agents retain their initial estimates
