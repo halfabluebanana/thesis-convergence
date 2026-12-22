@@ -1,13 +1,20 @@
 # 7. Discussion
 
-*Draft, 15 December 2026; §7.2 and §7.3 written 21 December, so all three
-sections are now drafted. The spec asks for findings against existing knowledge,
-limitations and future directions. Limitations are stated in §5.13 and are
-referenced here rather than repeated. §7.3 item 1 no longer calls the
-median-of-zero a point mass, matching the 20 December correction in Chapter 2.
-§7.1 now names Liu et al. (2026) rather than "a representative study", on the
-reasoning in check 3 of the review appendix. A review appendix at the end is
-**not part of the chapter**.*
+*Draft, 15 December 2026; §7.2 and §7.3 written 21 December; §7.3 rewritten
+22 December as the consolidated account of the confirmatory experiment, in six
+design decisions plus the two parameters that must be resolved before a new
+registration rather than inherited. That consolidation sets the division of
+labour across the thesis: **§5.12 establishes the empirical problems with
+planted-claim selection, §7.3 carries the proposed design and its justification,
+and §8.4 summarises what the next experiment would establish.** The earlier
+four-item list is superseded; its self-reliance-under-exposure item is now part
+of decision 6, and its capability-and-position item is dropped as the one
+extension that does not follow from anything the pilot measured. The spec asks
+for findings against existing knowledge, limitations and future directions.
+Limitations are stated in §5.13 and referenced here rather than repeated. §7.1
+names Liu et al. (2026) rather than "a representative study", on the reasoning in
+check 3 of the review appendix. A review appendix at the end is **not part of the
+chapter**.*
 
 ---
 
@@ -79,31 +86,95 @@ message provenance and exposure to the planted claim together (§4.1). Assigning
 the condition removes the confound between influence and prior similarity. It
 does not, by itself, make the assigned conditions differ in only one respect.
 
-## 7.3 Future directions
+## 7.3 The confirmatory experiment
 
-Four extensions follow from the pilot, in ascending order of what each would
-cost.
+The pilot's principal contribution is to specify the experiment that should
+follow it. Its registered hypotheses were written against a floor it did not
+find, its primary outcome proved insensitive to most of the revision it was
+meant to measure, and its control arm differed from the experimental arm in
+three respects rather than one. None of these is a failure of execution: each
+follows from something the data established. This section gathers the resulting
+design in one place, as six decisions that would have to be taken before a
+confirmatory registration.
 
-1. **Re-specify H2 so that it survives a floor of zero.** The hypothesis is a
-   ratio, replay − severed as a share of live − severed, and both terms came
-   back at exactly zero, so it cannot be computed as worded (§2). A difference
-   rather than a share would have been evaluable on this data. Any future
-   registration of this contrast should state the estimand in a form that a zero
-   denominator does not destroy. This one costs a wording decision and nothing
-   else.
-2. **Fix the replay arm's source before building it.** The feed is yoked to
-   severed runs, which makes it cold and seedless at once, so live − replay
-   covers three differences rather than one (§4.1). A yoked control is
-   conventionally yoked to the experimental condition; harvesting from a live
-   run removes both wrinkles, at the cost of the run-to-run dependence Church
-   (1964) warns about.
-3. **Self-reliance under exposure.** A two-round condition in which agents are
-   shown a peer's estimate would measure the quantity §7.1 brackets, and would
-   cost a fraction of the pilot.
-4. **Capability and position.** Agent populations are now studied with the
-   central agent's capability varied against the periphery's. That design
-   attributes herding to position rather than to capability, and it assumes a
-   baseline it does not run; the floor reported here is that baseline.
+The population structure, estimation tasks and the factorial manipulation of
+sampling temperature and prompt heterogeneity would be retained. The harness
+itself requires no rebuilding: the pilot produced 45,648 logged responses with no
+errors and no unparsed responses, and neither registered stopping criterion was
+triggered (§6.9).
+
+**1. Yoked replay.** The replay feed is currently harvested from severed runs,
+which makes its messages both unresponsive and unexposed to the planted claim at
+once. The live − replay contrast therefore combines reciprocity, message
+provenance and exposure to the claim (§4.1), and the registered smallest effect
+size of interest is applied to that composite. A yoked control is conventionally
+yoked to the experimental condition, so the feed should be constructed from live
+populations instead. The cost is that replay then depends on the dynamics of a
+particular live run, which is the systematic difference Church (1964) identifies
+in yoked designs, and the inferential procedure has to account for dependence
+between paired runs rather than treating the arms as independent.
+
+**2. Revised hypotheses.** H2 is registered as a ratio — replay − severed as a
+share of live − severed. Both median contrasts returned exactly zero, so the
+estimand was undefined. That would have held with ten runs per arm as readily as
+with one, so it is a specification problem rather than a consequence of the
+replication shortfall. A difference estimand would have been evaluable on the
+pilot's own data. H1 requires different treatment: it predicted severed adoption
+of 10% to 45% against an observed 0.29% to 0.50%, so the floor is now a measured
+quantity rather than a hypothesis, and a confirmatory registration should
+reconsider what it is for rather than predict it again.
+
+**3. Revised primary outcome.** Median Weight of Advice is 0.00 in every arm, at
+every temperature, in both item families and at every round, and it remains zero
+in every bootstrap resample, which produces degenerate intervals (§6.3). It
+cannot discriminate between conditions that differ substantially in revision
+frequency. Discrete adoption should be registered in its place, with two
+distinctions specified in advance: adoption of the round-0 modal estimate kept
+separate from convergence on the terminal mode, since the two coincide in every
+severed cell but differ in 25 of 60 live cells; and the averaging benchmark
+itself fixed beforehand, including whether the planted claim is retained in the
+simulated feed, because that choice alters the comparison (§5.5).
+
+**4. Claim calibration.** Planted claims should be selected from an independent
+calibration sample. §5.12 sets out why: on F5 the claim coincided with an
+estimate agents generate unaided, leaving Weight of Advice undefined for most
+severed observations, while on L6 independent revisions towards the truth passed
+beyond the claim and produced values above 1 without any exposure. Because four
+of the six Fermi anchors are round numbers and three times a round number is
+another round number, these collisions were predictable rather than unlucky.
+
+**5. Replication and inference.** Ten independent runs per arm would restore the
+run as the unit of inference. The pilot's agent-item bootstrap is
+anticonservative for H2 and H3 (§6.3.1), and one run leaves between-run variance
+unestimated. At ten runs per arm each pairwise comparison admits 184,756
+allocations, so a permutation distribution can be enumerated exactly — but
+yoking replay to live removes the independence between those two arms that exact
+permutation assumes, so the procedure must be revised rather than inherited.
+Power should then be assessed against whichever estimand decision 3 selects,
+estimating between-run variance and the intra-cluster correlation within each
+arm. If the equivalence test proves underpowered at the registered bound, the
+bound is reported with that limitation rather than widened (§4.7).
+
+**6. Mechanism identification.** The confirmatory experiment would establish
+whether excess discrete adoption reproduces and would separate exposure from
+reciprocity. It would not establish why agents adopt. The pilot rules out the
+most readily testable account — adoption is no more frequent when the modal
+estimate is the more accurate one, and the number of neighbours holding it is
+not consistently associated with adopting it (§5.7) — but informational
+correction, retrieval and conformity remain mutually consistent with what is
+observed. Distinguishing them requires a separate experiment that manipulates
+the accuracy and the endorsement of supplied estimates independently, and it
+should be registered as such rather than folded into the confirmatory design.
+
+Two parameters inherited from the original registration should be resolved
+before a new one rather than carried forward. The rule fixing the number of
+rounds is defined on the first round at which median severed Weight of Advice
+increases by less than 0.02; applied to the pilot it selects three rounds
+(§4.8). If decision 3 moves the primary outcome away from median Weight of
+Advice, that rule no longer refers to the registered outcome and has to be
+restated. And the adoption threshold defining a neighbour as having adopted,
+which the time-varying covariate in the registered hazard model depends on, was
+never specified (§4.6).
 
 ---
 

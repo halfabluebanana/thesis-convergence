@@ -340,8 +340,8 @@ Excluding L6 reduces mean WOA substantially across the registered arms, while th
 medians remain zero. These cases illustrate how seed placement affects the
 interpretation of movement towards a claim (Appendix D.5).
 
-A confirmatory experiment should select planted claims using a separate calibration
-sample and avoid values that agents frequently generate independently.
+These are problems of claim selection rather than of measurement, and §7.3
+describes how a confirmatory experiment would address them.
 
 ## 5.13 Limitations
 
