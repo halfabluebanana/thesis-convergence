@@ -118,8 +118,9 @@ numerical revision across successive rounds. Movement towards the planted claim 
 considerably below the registered prediction, and median WOA is zero.
 
 The second is how much agreement precedes communication. Under identical prompts,
-median dispersion is zero at all four temperatures at which twenty-four agents
-were run: every agent in the cell gives the same number. Distinct personas
+median initial dispersion is zero at each of the four non-zero temperatures, for
+which all 24 agents were instantiated. In 36 of the 48 item-level cells, every
+agent independently produces the same numerical estimate. Distinct personas
 introduce greater variation, but approximately three quarters of agents within a
 persona cell already hold the same numerical estimate at round 0.
 
@@ -135,21 +136,22 @@ insufficient to establish how agents respond to peer information.
 
 An exploratory analysis of individual revisions reveals a more distinctive
 pattern. Rather than producing intermediate estimates at the frequency expected
-under the averaging null, dissenters frequently adopt an existing modal estimate
-exactly. This occurs in 57.4% of initial dissenters in the live arm and 42.7% in
+under the averaging null, dissenters frequently land on the cell's terminal modal
+estimate exactly. This occurs in 57.4% of initial dissenters in the live arm and 42.7% in
 replay, compared with none in the severed arm. The pattern persists when cells
 with tied modes are excluded and when the analysis is restricted to cells with a
 strict initial majority.
 
-The population thus converges primarily towards a value that was already
-prevalent, rather than towards the externally introduced claim.
+The population thus converges on a common value rather than on the externally
+introduced claim. Some of these revisions amplify agreement already present at
+round 0; others settle on a value no agent held initially.
 
 Whether this behaviour reflects correction, retrieval or conformity is less clear.
 Collective accuracy improves modestly on items with known true values, but there is
 limited evidence that agents preferentially adopt modal estimates when those
 estimates are more accurate than their own. The initial modal estimate is already
 relatively accurate on these items, making it possible for the population to
-improve its accuracy through the adoption of an existing value.
+improve its accuracy through the adoption of the modal value.
 
 A further exploratory condition examines agents' responses when the planted claim
 is presented directly, without a competing set of peer estimates. In this
@@ -187,8 +189,8 @@ distinguishing accurate estimates from inaccurate ones.
 This distinction is particularly consequential in populations drawn from a shared
 model. Agreement among several agents may reflect a common computational origin
 rather than independent corroboration. Communication can then increase the
-prevalence of an estimate without increasing the independence of the evidence
-supporting it.
+prevalence of an estimate without this establishing that the evidence supporting
+it has become more independent.
 
 The present experiment cannot establish whether discrete adoption arises from
 social reinforcement, informational correction or another process. Its

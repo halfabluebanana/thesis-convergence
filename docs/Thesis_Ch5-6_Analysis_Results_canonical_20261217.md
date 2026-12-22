@@ -301,9 +301,11 @@ temperature-zero cell contains a single agent, so dispersion is undefined there
 rather than zero (§4.3). Distinct personas
 increase median dispersion to approximately 8–18%. Temperature nevertheless
 introduces some variation: twelve of the forty-eight non-zero-temperature severed
-identical-prompt cells exhibit non-zero initial dispersion. Within the conditions
+identical-prompt cells exhibit non-zero initial dispersion, and the share rises
+with temperature — every one of the twelve cells at 0.3 is unanimous, against
+nine at 0.5, eight at 0.7 and seven at 1.0. Within the conditions
 examined, personas are a more effective source of heterogeneity than temperature
-alone.
+alone, although temperature is not inert.
 
 ## 5.9 Implications for model monoculture
 
