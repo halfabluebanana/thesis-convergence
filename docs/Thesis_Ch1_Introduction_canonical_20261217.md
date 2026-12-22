@@ -113,14 +113,16 @@ response to the observed behaviour.
 ## 1.3 Principal findings
 
 The first notable finding is how little agents revise their estimates
-independently of communication. Fewer than 2% of severed agent-items exhibit any
-numerical revision across successive rounds. Movement towards the planted claim is
+independently of communication. Severed agents change their answer on fewer than
+2% of the questions they are asked (each agent-and-question pair is an
+*agent-item*). Movement towards the planted claim is
 considerably below the registered prediction, and median WOA is zero.
 
 The second is how much agreement precedes communication. Under identical prompts,
 median initial dispersion is zero at each of the four non-zero temperatures, for
-which all 24 agents were instantiated. In 36 of the 48 item-level cells, every
-agent independently produces the same numerical estimate. Distinct personas
+which all 24 agents were instantiated. In 36 of the 48 temperature-and-item
+combinations (*cells*), every agent independently produces the same numerical
+estimate. Distinct personas
 introduce greater variation, but approximately three quarters of agents within a
 persona cell already hold the same numerical estimate at round 0.
 
@@ -136,9 +138,11 @@ insufficient to establish how agents respond to peer information.
 
 An exploratory analysis of individual revisions reveals a more distinctive
 pattern. Rather than producing intermediate estimates at the frequency expected
-under the averaging null, dissenters frequently land on the cell's terminal modal
-estimate exactly. This occurs in 57.4% of initial dissenters in the live arm and 42.7% in
-replay, compared with none in the severed arm. The pattern persists when cells
+under the averaging null, agents whose initial estimate differed from the
+majority (defined as *initial dissent*) frequently end on exactly the value their
+group converges to (its *terminal mode*). This occurs in 57.4% of initial
+dissenters in the live arm and 42.7% in replay, compared with none in the severed
+arm. The pattern persists when cells
 with tied modes are excluded and when the analysis is restricted to cells with a
 strict initial majority.
 
@@ -151,7 +155,7 @@ Collective accuracy improves modestly on items with known true values, but there
 limited evidence that agents preferentially adopt modal estimates when those
 estimates are more accurate than their own. The initial modal estimate is already
 relatively accurate on these items, making it possible for the population to
-improve its accuracy through the adoption of the modal value.
+improve its accuracy through the adoption of the majority estimate.
 
 A further exploratory condition examines agents' responses when the planted claim
 is presented directly, without a competing set of peer estimates. In this
