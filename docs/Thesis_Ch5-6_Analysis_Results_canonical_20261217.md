@@ -315,10 +315,12 @@ answers.
 
 ## 5.11 Comparison with human estimates
 
-Agent estimates are closer to the truth on four of the six Lorenz items using
-absolute log distance, and on three using absolute ratio distance (§6.8).
-Differences in aggregation, population and initial agreement limit the
-comparability of the human and agent results.
+The median initial agent estimate is closer to the truth than the human aggregate
+on four of the six Lorenz items using absolute log distance, and on three using
+absolute ratio distance (§6.8). The count is unchanged when the agent median is
+compared with the human median rather than the geometric mean. Differences in
+population composition, initial agreement and aggregation nevertheless limit the
+comparability of the two sets of results.
 
 ## 5.12 Implications for the experimental design
 
@@ -374,27 +376,16 @@ rows, which incurred no cost. The replay run was resumed once following a socket
 reset. The resumption is documented in the run log, and previously written rows
 were skipped.
 
-In the severed, probe and replay arms, the temperature-zero identical-prompt
-condition was represented by a single agent rather than 24, giving 217
-agent-slots per arm rather than 240. In the severed and replay arms that agent
-retained its initial estimates for all twelve questions across all five rounds.
-This establishes within-agent stability under the observed conditions. It does
-not establish reproducibility across independently instantiated agents, since
-only one agent was run there (§4.3).
+The temperature-zero identical-prompt condition contains one agent in the
+severed, probe and replay arms, giving 217 agent-slots per arm rather than the
+live arm's 240. In severed and replay, the single agent retains its initial
+estimates for all twelve items across five rounds. Since no peer estimates are
+available to replay in this cell, the observation establishes within-agent
+stability rather than stability under peer exposure. The probe manipulation
+remains intact (§4.3).
 
-The replay observation carries less than this comparison suggests. Because the
-replay feed is drawn from the corresponding cell of the source run, which also
-contains a single agent, that agent received no peer estimates at any round. The
-replay manipulation is absent from the cell rather than present and without
-effect, and the agent's stability is therefore uninformative about replay. The
-probe's planted claim was delivered there as in every other cell.
-
-In the live arm all 24 agents were instantiated, because differences in
-neighbour estimates, including the planted claim, can generate heterogeneous
-revision inputs despite identical initial prompts. The temperature-zero
-identical-prompt cell is therefore not directly comparable across arms. In
-particular, zero dispersion in a single-agent cell is a consequence of its
-construction rather than evidence of population-level agreement.
+I exclude this cell from comparative analyses because its population size and
+exposure conditions differ across arms.
 
 With the exception of Table 11, the tables below exclude this degenerate cell,
 reducing the number of agent-items in the severed and replay arms from 2,604 to
@@ -427,10 +418,12 @@ Median Weight of Advice is 0.00 in all three registered arms. This holds across
 every retained temperature × heterogeneity × item family combination and at every
 round, the degenerate cell having been excluded as described in §6.1.
 
-The frequency of revision differs considerably between arms. Agent-items whose
-final answer differs from their initial answer rise from 1.2% in severed to 19.6%
-in replay and 30.8% in live, and the share sitting at exactly zero falls from
-98.7% to 78.7% and 66.5%. The registered median does not capture any of this.
+The frequency of revision differs considerably between arms. The proportion of
+agent-items whose final estimate differs from their initial estimate rises from
+1.2% in severed to 19.6% in replay and 30.8% in live. Among observations with
+defined WOA, the proportion at exactly zero falls from 98.7% to 78.7% and 66.5%,
+respectively. Since more than half of the defined observations in each arm remain
+at zero, these differences are not reflected in median WOA.
 More than half of the observations in each arm sit at zero, so the median sits
 there too.
 
@@ -439,7 +432,7 @@ Mean Weight of Advice also rises across the three arms, from 0.0060 to 0.0097 an
 than 1 and account for 99% of the mean. §5.12 discusses the influence of these
 observations.
 
-## 6.3 The registered contrasts
+## 6.3 Estimates of the registered arm contrasts
 
 **Table 6 — The three registered contrasts.** Bootstrap intervals at the 90%
 level, based on 10,000 resamples of agent-items. That level corresponds to two
@@ -455,21 +448,20 @@ All three registered contrasts yield a median difference of 0.00, with degenerat
 confidence intervals. Given the concentration of observations at zero, between 66
 and 99% across arms, the median remains zero in every bootstrap resample.
 
-H2 cannot be evaluated as specified in the pre-registration. The hypothesis
-concerns the proportion of the live − severed difference accounted for by
-replay − severed. Both median differences are zero, so the proportion is
-undefined. Using the means instead gives 30%, but the confidence intervals for
-both differences include zero, so that figure cannot be interpreted with any
-precision.
+H2 cannot be evaluated using the registered median-based estimand because both
+contrasts are zero. Substituting mean WOA yields a ratio of approximately 30%.
+However, the intervals for both component contrasts include zero, making this
+alternative ratio unstable and unsuitable for quantifying the contribution of
+exposure.
 
-### 6.3.1 The contrasts at the registered unit of inference
+### 6.3.1 Paired cell-level contrasts
 
 The bootstrap intervals in Table 6 resample agent-items rather than independent
-runs. As specified in §3.7.2 of the power appendix (Appendix A), the intended
-unit of inference for the arm contrasts was the run. The distinction matters most
-in the live arm, where dependence between agents is itself part of the
-phenomenon under investigation. The agent-item bootstrap is appropriate for
-estimating the agent-level floor, but is anticonservative for H2 and H3.
+runs. The registered unit of inference for the arm contrasts is the run
+(Appendix A, §3.7.2). Resampling agent-items describes variation under the
+empirical distribution but does not account for repeated observations within
+agents or dependence within runs. I therefore treat these intervals as
+descriptive rather than as substitutes for run-level inference.
 
 Ten runs per arm were registered and one was conducted (Appendix B, deviation 9).
 As an approximation, the contrasts are recalculated on the nine non-degenerate
@@ -500,8 +492,8 @@ across conditions rather than sampling uncertainty within a given condition
 **Table 7 — Percentage of agent-items classified as adopters by arm, at each of
 the six pre-registered coding thresholds.** Adoption here means movement towards
 the planted claim by at least the specified proportion of the distance between
-the initial estimate and the claim. This differs from adoption of the majority
-value, reported in §5.6.
+the initial estimate and the claim. This differs from discrete adoption of the
+terminal modal estimate, reported in §5.6.
 
 | Arm | @0.05 | @0.10 | @0.20 | @0.30 | @0.50 | @0.70 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -520,8 +512,8 @@ another.
 
 **Figure 6 — Observed adoption rates in the severed arm against the range
 predicted by H1.** Adoption rates fall below the predicted 10–45% at all six
-pre-registered thresholds. A broken axis accommodates the difference of
-approximately two orders of magnitude between observed and predicted rates.
+pre-registered thresholds. A broken axis accommodates the difference between
+observed and predicted rates.
 
 ## 6.5 Revision
 
@@ -554,15 +546,12 @@ Dispersion is measured as the coefficient of variation across agents within each
 temperature × heterogeneity × item × round cell, using the population standard
 deviation. The values reported are medians across cells.
 
-The median is 0.0% in the identical-prompt condition in every arm and at every
-round, excluding the temperature-zero identical-prompt cell, whose single agent
-makes its CV mechanically zero rather than evidence of agreement (§4.3). The
-analysis below therefore concerns the persona
-condition. The two are reported
-separately because their distributions barely overlap: identical prompts
-concentrate at zero, personas vary between about 8 and 18%. A pooled median would
-fall between the two and describe neither. The item families are separated for
-the same reason, which §6.6.1 illustrates.
+Median CV is 0.0% in the identical-prompt condition in every arm and at every
+observed round, excluding the temperature-zero identical-prompt cell (§4.3). I
+therefore examine the persona condition separately, where median initial
+dispersion ranges from approximately 8% to 18%. Pooling the two prompt conditions
+would obscure their different distributions. I also report the item families
+separately, for reasons illustrated in §6.6.1.
 
 **Table 9 — Median CV across agents in the persona condition, by round.**
 
@@ -608,7 +597,7 @@ occur in the probe, though to a lesser extent than in either networked arm at th
 same round: on Lorenz items 7.0% against 0.9%, and on Fermi items 11.9% against
 4.9–7.0%.
 
-## 6.7 How far the planted claim travelled
+## 6.7 Movement towards the planted claim
 
 The live arm is the only one in which the planted claim can propagate through the
 network. It is injected into agent 6 at round 0. From round 1 that agent
@@ -624,14 +613,14 @@ can receive the claim only indirectly.
 | 2 | 8 | 792 | +0.0025 | 0.0000 | 33.0% |
 | 3 | 7 | 693 | −0.0054 | 0.0000 | 27.9% |
 
-The difference in mean Weight of Advice between ring 1 and the rings beyond it is
-+0.0556. A one-sided permutation test on 10,000 permutations gives p = 0.057.
-Marginal, and reported as marginal.
+The difference in mean WOA between ring 1 and the rings beyond it is +0.0556. A
+one-sided permutation test using 10,000 permutations yields p = 0.057. The
+contrast increases when items on which WOA is particularly sensitive to seed
+placement are excluded (§5.12). These comparisons are exploratory and should be
+interpreted in light of dependence within the network.
 
-The difference grows when the items whose planted claim coincides with commonly
-generated estimates are excluded. Excluding F5 and F6 gives +0.066 (p = 0.032);
-excluding L6 as well gives +0.090 (p = 0.004). §5.12 discusses these exclusions
-and what they imply.
+Excluding F5 and F6 gives +0.066 (p = 0.032); excluding L6 as well gives +0.090
+(p = 0.004). §5.12 discusses these exclusions and what they imply.
 
 **Table 11 — Answers coinciding exactly with the planted value.**
 
@@ -667,19 +656,41 @@ published values.**
 
 **Figure 8 — Agent and human estimates relative to the true value.** The median
 agent estimate and the geometric mean of the human estimates are expressed as
-ratios to the true value, on a logarithmic axis. On log distance from truth,
-|ln(estimate / truth)|, as defined in §5.7, the agents are closer than the human
-sample on four of the six items. On absolute ratio distance they are closer on
-three of six. The difference between the two counts is L6, where agent and human
-estimates are similarly accurate — absolute log distances of 0.41 and 0.43.
+ratios to the true value, on a logarithmic axis.
+
+The agent figure is the median round-0 estimate in the severed arm, taken across
+all five temperatures and both prompt conditions with no exclusions. The human
+figures are from Lorenz et al. (2011, Table 1), which reports the arithmetic
+mean, geometric mean and median of the pooled first estimates of 144
+participants.
+
+Using absolute log distance from the truth, |ln(estimate / truth)| as defined in
+§5.7, the median initial agent estimate is closer to the published true value
+than the human geometric mean on four of the six Lorenz items. Using absolute
+ratio distance, this falls to three of six. The difference arises on L6, where
+the two estimates have similar log errors, 0.41 and 0.43. I treat absolute log
+distance as the principal measure, because it treats equivalent multiplicative
+overestimation and underestimation symmetrically, and absolute ratio distance as
+a sensitivity comparison.
+
+The count does not depend on the mismatch between a median and a geometric mean.
+Compared instead with the human median, which Table 12 also reports, the agents
+are closer on the same four items.
+
+I treat this comparison as descriptive. The populations differ in their
+composition and degree of initial agreement, and their estimates are aggregated
+differently. The comparison therefore concerns the accuracy of the reported
+aggregate estimates rather than the relative accuracy of individual human and
+model judgements.
 
 ## 6.9 Kill criteria
 
 Neither pre-registered kill criterion was triggered.
 
-The first concerns the headroom available for detecting an effect. Median Weight
-of Advice in the severed arm is 0.00, well below the kill threshold of 0.70,
-computed as 1 − 3 × SESOI.
+The first concerns the headroom available for detecting an effect. The
+registration requires at least one severed cell to have a median WOA at or below
+0.70, calculated as 1 − 3 × SESOI. Median WOA is zero in every severed cell, so
+the criterion for discontinuing the arm contrasts is not met.
 
 The second concerns the extent of variation between agents. The pre-registration
 specifies that the study should not proceed if estimates are nearly identical in
