@@ -153,7 +153,7 @@ For H3, the observed similarity in median WOA must be distinguished from
 equivalence established through statistical inference. Both conditions contain
 individual revisions despite having medians of zero. Moreover, the live and replay
 arms exhibit differences in other outcomes, including the frequency of revision
-and exact majority adoption.
+and exact modal adoption.
 
 The pilot therefore establishes descriptive similarity on the registered median
 outcome, but cannot establish equivalence between the experimental conditions more

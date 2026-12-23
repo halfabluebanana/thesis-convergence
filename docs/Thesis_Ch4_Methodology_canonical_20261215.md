@@ -189,12 +189,10 @@ and 1.0. The resulting grid contains ten experimental cells. Crossing the two
 factors allows variation attributable to prompt differences to be examined
 separately from variation attributable to sampling temperature.
 
-The ceiling of 1.0 is the upper end of the range over which sampling temperature
-has been reported not to affect problem-solving accuracy (Renze and Guven, 2024).
-That literature measures accuracy rather than dispersion between independently
-instantiated agents, so it establishes the range within which the manipulation is
-known not to degrade the task. It does not predict how far agents will differ
-from one another, which is the quantity of interest here.
+I set the temperature ceiling at 1.0, drawing on Renze and Guven (2024), who
+report no significant effect of temperature on problem-solving accuracy within
+this range. Their study concerns accuracy rather than dispersion between
+independently instantiated agents, leaving the latter an empirical question.
 
 ![](../thesis-convergence/figures/fig19_agent_slot_grid.png)
 
@@ -204,25 +202,17 @@ exception: in the severed, replay and probe arms the temperature-zero
 identical-prompt cell was represented by a single agent, giving 217 agent-slots
 per arm against the live arm's 240.
 
-The temperature-zero identical-prompt cell serves as a decoding check. Sampling at
-temperature zero is not universally deterministic, so representing this condition
-with a single agent is an implementation decision rather than a property of the
-model, motivated by the expectation of identical outputs under identical inputs.
-The cell records whether that single agent retains its own answers across rounds.
-It cannot establish what twenty-four independently instantiated agents would
-produce, since twenty-four are not run there — and independent agreement is itself
-an outcome of this study rather than something it is entitled to assume.
+The temperature-zero identical-prompt cell serves as a decoding check. Motivated
+by the expectation of identical outputs under identical inputs, I instantiate a
+single agent in this cell in the severed and probe arms. This is an implementation
+decision rather than a property of the model: sampling at temperature zero is not
+universally deterministic.
 
-The reduction has a different status in each arm. In the severed and probe arms it
-is the decision just described. In the replay arm it follows from that decision
-rather than being taken independently: the replay feed is assembled from the
-estimates an agent's lattice neighbours gave in the source run (§4.9), and the
-source run's corresponding cell contains a single agent, so no neighbour feed
-exists to replay. The replay agent in this cell is therefore shown no peer
-estimates at any round, which means the replay manipulation is absent from the
-cell rather than present and without effect. The probe differs again: its planted
-claim is delivered to the single agent directly and does not depend on a source
-population, so the probe manipulation survives the reduction.
+The reduction carries over to replay because the corresponding severed source cell
+contains no neighbours whose estimates can be replayed (§4.9). The replay
+manipulation is therefore absent from this cell rather than present and without
+effect. The probe manipulation, by contrast, survives because the planted claim is
+delivered to the single agent directly.
 
 ![](../thesis-convergence/figures/fig18_stability_vs_reproducibility.png)
 
@@ -232,17 +222,18 @@ opportunities. It cannot measure whether separately instantiated agents given
 identical instructions arrive at the same answer, which is a different quantity
 and one this study treats as an outcome rather than an assumption.
 
-I exclude the cell from comparative dispersion analyses. Because the coefficient
-of variation is calculated with the population standard deviation, a population of
-one has a CV of exactly zero by construction, so that zero reflects the size of the
-population rather than agreement between agents. The live arm retains its full population, because agents there receive
-different neighbourhood inputs — including, for those near the seeded agent, the
-planted claim — despite identical initial prompts.
+The single-agent cell measures within-agent stability rather than agreement
+between independently instantiated agents. I exclude it from comparative
+dispersion analyses because its CV is mechanically zero: the coefficient of
+variation is calculated with the population standard deviation, so a population of
+one has a CV of exactly zero by construction. I retain all twenty-four agents in
+live, where neighbourhood inputs can differ — including, for those near the seeded
+agent, the planted claim — despite identical initial prompts.
 
-I pin the model to a single version throughout the experiment. The
-temperature manipulation requires a model and API version that support explicit
-sampling-temperature settings. Reproduction of the experiment therefore depends on
-the pinned configuration, which §4.9 records.
+I use the same model identifier throughout the experiment. The temperature
+manipulation requires a model and API configuration that supports explicit
+sampling-temperature settings. Section 4.9 records this configuration and its
+implications for reproducibility.
 
 ## 4.4 Outcomes and coding
 
@@ -274,13 +265,12 @@ WOA provides a continuous measure of revision and allows comparison with the hum
 advice-taking literature, where mean WOA is commonly reported in the range of
 20–30% (§3.2).
 
-The median is the registered cell-level statistic. Soll and Larrick (2009) find
-that human judges frequently select among discrete advice-taking strategies,
-including retaining their own estimate, averaging and adopting another estimate.
-The resulting distributions need not be well represented by a mean. A median need
-not itself be an observed value, particularly at even sample sizes, but it is less
-sensitive than the mean to a distribution concentrated at a small number of
-points. Mean WOA is nevertheless reported for comparison with the human
+I register the median as the cell-level statistic because WOA may be concentrated
+at particular values and may contain extreme observations. Soll and Larrick (2009)
+document discrete advice-taking strategies, including retaining one's own
+estimate, averaging and adopting another estimate. The median is less sensitive to
+extreme WOA values than the mean, although it may conceal revisions among a
+minority of agents. I therefore also report mean WOA for comparison with the human
 literature, alongside the empirical distribution.
 
 ### Binary adoption
@@ -340,18 +330,24 @@ in that agreement over time. Measuring both WOA and dispersion allows individual
 movement towards the planted claim to be distinguished from population-level
 convergence.
 
-### Exploratory outcome: majority adoption
+### Exploratory outcome: discrete adoption
 
 Neither WOA nor dispersion identifies the particular estimate towards which agents
 converge. A population may exhibit substantial convergence without moving towards
 the planted claim.
 
-An exploratory analysis developed after data collection therefore examines whether
-agents whose initial estimates differ from the initial majority value subsequently
-adopt that value exactly, compared with the revisions generated by the mechanical
-averaging null. The majority value is the modal estimate within a cell; where no
-value holds a strict majority the mode is the most frequent value, with ties
-broken deterministically, which §5.6 records.
+I therefore develop an exploratory measure of discrete adoption after data
+collection. I identify initial dissenters as agents whose round-0 estimates differ
+from the initial modal estimate, and examine whether their final estimates
+coincide exactly with the terminal mode. The mode is the most frequently occurring
+estimate within a cell and need not constitute a strict majority. Ties are
+resolved deterministically, to the value held by the lowest-indexed agent among
+those tied, and §5.6 examines the sensitivity of the results to modal selection.
+
+For the averaging null, I apply the same definition using the simulated terminal
+mode. This allows me to compare the frequency of convergence on exact common
+values without requiring the observed and simulated populations to converge on the
+same estimate.
 
 The analysis draws on the distinction between averaging and adoption in Soll and
 Larrick (2009). I report it separately from the registered outcomes in §5.6,
@@ -425,18 +421,16 @@ $$\binom{20}{10}=184{,}756$$
 possible allocations, allowing the permutation distribution to be enumerated
 exactly (Appendix A).
 
-H3 is an equivalence hypothesis and is evaluated using two one-sided tests against
-the registered equivalence bound. Equivalence is not inferred from a failure to
-reject a difference. Whether establishing equivalence at a given bound demands
-more precision than detecting a difference depends on the true effect and the
-bound chosen; here the registered bound of 0.10 is smaller than the difference the
-pilot could detect, which is the relevant comparison (§6.3.1).
+The registered procedure evaluates H3 using two one-sided tests against
+equivalence bounds of ±0.10 WOA units. Equivalence is not inferred from a failure
+to reject a difference.
 
-These procedures require independent runs and are not implemented on the pilot.
-Instead, paired differences in cell-level mean WOA are summarised across the nine
-non-degenerate cells using a 90% t-based interval with eight degrees of freedom.
-I use cell means because the registered cell medians are uniformly zero. The
-resulting intervals are descriptive approximations (§6.3.1).
+The pilot contains insufficient independent runs to implement these tests.
+Instead, I summarise paired differences in mean WOA across the nine non-degenerate
+cells using a 90% t-based interval with eight degrees of freedom. I use cell means
+because the registered cell medians are uniformly zero. These intervals describe
+variation across experimental conditions rather than between-run sampling
+uncertainty (§6.3.1).
 
 ### Mechanism analysis
 
@@ -472,7 +466,9 @@ where ICC denotes the intra-cluster correlation.
 
 With twenty-four agents, an ICC of 0.1 reduces the effective sample size to
 approximately seven independent observations. An ICC of 0.5 reduces it to fewer
-than two.
+than two. These calculations illustrate the implications of within-run dependence
+under a simplified common-correlation structure; they do not estimate the
+effective sample size of the experimental ring lattice.
 
 Dependence is particularly relevant to the connected arms. Replay agents receive
 recordings from a common source population, while live agents communicate through
@@ -501,17 +497,20 @@ The smallest effect size of interest (SESOI) is 0.10 WOA units, informed by the
 mean WOA of 0.20–0.30 reported in the human advice-taking literature. This
 provides an external reference for the equivalence bound.
 
-The registered kill criterion is a median severed WOA above 0.70, calculated as:
+The registered kill criterion is met if median severed WOA exceeds 0.70 in every
+cell. The threshold is calculated as:
 
 $$1-3\times\mathrm{SESOI}=0.70$$
 
-Above this threshold, the remaining distance to exact adoption is considered
-insufficient for the intended arm contrasts. The criterion takes exact adoption as
-its reference point, although untrimmed WOA can exceed 1; it is a statement about
-the range between the floor and full adoption rather than about the maximum value
-the measure can take. If the criterion is met, the registered procedure is to
-report the high severed floor, discontinue the arm contrasts and withdraw the
-equivalence claim.
+If every cell exceeds this threshold, the remaining distance to exact adoption is
+considered insufficient for the intended arm contrasts. The registered procedure
+is then to report the high severed floor, discontinue the arm contrasts and
+withdraw the equivalence claim.
+
+The criterion takes exact adoption as its reference point rather than treating 1
+as the maximum possible WOA. A high floor may nevertheless reflect either shared
+agent dispositions or inappropriate seed placement, requiring item-level
+examination before interpretation.
 
 A high floor may nevertheless arise from either shared agent dispositions or
 inappropriate seed placement. Since the registration does not distinguish these
@@ -562,31 +561,26 @@ I retain the raw estimates independently of the subsequent coding and
 estimation procedures, allowing the registered outcomes and sensitivity analyses
 to be reconstructed from the collected data.
 
-## 4.10 The research questions and the measures that answer them
+## 4.10 The research questions and their measures
 
 The three subsidiary questions set out in §1.1 map onto the design as follows.
 
-**How much do agents revise without receiving peer information?** The severed arm
-answers this. The measures are the proportion of agent-items revising at any
-point across the five rounds and median WOA, both reported across the full grid
-(§6.5, §6.2).
+**How much do agents revise without receiving peer information?** I examine the
+proportion of severed agent-items revising at any point and their movement towards
+the unseen planted claim, measured by WOA (§6.2, §6.5).
 
 **How does exposure to peer estimates alter that behaviour, and what does
-reciprocity add?** The replay − severed and live − replay contrasts answer this,
-on median WOA at the run level as registered and on cell means as the
-approximation the pilot permits (§6.3). Dispersion and revision frequency are
-reported alongside, because the registered median is uninformative where most
-observations sit at zero.
+reciprocity add?** I examine the replay − severed and live − replay contrasts,
+supplementing WOA with dispersion and revision frequency (§6.3). The latter
+contrast does not isolate reciprocity, for the reasons discussed in §4.1.
 
-**What form does convergence take when it occurs?** No registered outcome
-answers this, which is why the exploratory analysis of individual revisions was
-added. The measures are the coefficient of variation across agents, the
-proportion of initial dissenters whose estimates land exactly on the modal value,
-and both compared against the mechanical averaging null (§5.5, §5.6).
+**What form does convergence take when it occurs?** The registered outcomes do not
+distinguish averaging from other forms of convergence. I therefore examine exact
+modal adoption among initial dissenters and compare both dispersion and adoption
+against the mechanical averaging null (§5.5, §5.6).
 
-The first two questions are addressed by the registered design. The third is
-addressed by analyses specified after the registered data had been seen, and is
-reported as exploratory throughout.
+The first two questions motivate the registered design. The third is addressed
+through exploratory analyses developed after data collection.
 
 # NOT PART OF THE CHAPTER — review appendix
 

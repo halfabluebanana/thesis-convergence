@@ -132,7 +132,7 @@ answer, to the digit, against the same quantity computed on the averaging null.
 dispersion collapse failed its null, the question became whether anything in the
 data distinguishes the observed arms from averaging, and the discrete signature
 is what does: averaging lands on an interior value and these agents land on the
-majority value exactly.
+terminal modal estimate exactly.
 
 **How it is reported.** Exploratory, with the date, wherever it appears. No entry
 in Chapter 2.
