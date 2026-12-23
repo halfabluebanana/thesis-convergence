@@ -66,7 +66,7 @@ never reached would sit at the floor by construction.
 
 ### 4. The probe condition — specified 15 December 2026, AFTER the floor result
 
-**Exploratory. Not registered. Reported in §5.3a.**
+**Exploratory. Not registered. Reported in §5.3.**
 
 Each agent answers, then sees the seeded claim once, presented as another
 participant's answer. No network. Two rounds, 5,208 calls, $4.84.

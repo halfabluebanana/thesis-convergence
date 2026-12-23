@@ -66,7 +66,7 @@ in the task file before any run. The anchor is used only to place the claim
 **Arms** — *Severed*: no network and no peer input. *Replay*: recorded peer
 estimates without reciprocity. *Live*: reciprocal exchange on the ring lattice
 (§4.1). The *probe* is an exploratory fourth condition rather than an arm — a
-single direct exposure to the planted claim, with no network (§5.3a).
+single direct exposure to the planted claim, with no network (§5.3).
 
 **Degenerate cell** — The temperature-zero identical-prompt cell, run with one
 agent rather than twenty-four in the severed, probe and replay arms. Excluded

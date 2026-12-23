@@ -107,7 +107,7 @@ Observed final dispersion is 1.0% in both connected arms.
 | live | 1.00 | log | 0.05 | 5.6% | 5.6× |
 
 Two patterns are visible. Adding decoding noise raises the null's final
-dispersion at every weight, which is why §5.3 omits it from the principal
+dispersion at every weight, which is why §5.2 omits it from the principal
 specification: noise makes the null easier for the observed arms to beat.
 Averaging on the logarithm converges slightly further than averaging on the raw
 number at most settings, but the difference does not change any conclusion.

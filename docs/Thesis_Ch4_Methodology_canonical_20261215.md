@@ -527,7 +527,7 @@ criteria are evaluated in §6.9.
 The number of rounds in a confirmatory run is determined by the first round at
 which median severed WOA increases by less than 0.02, subject to a minimum of
 three rounds and a maximum of five. Applied to the pilot, this rule selects three
-rounds (§5.3).
+rounds (§5.2).
 
 ## 4.9 Variables, configuration and data collection
 
