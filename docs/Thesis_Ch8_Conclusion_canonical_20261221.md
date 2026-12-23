@@ -27,7 +27,7 @@ judgement.
 
 Much of the agreement was present before any agent received information from
 another. Under identical prompts, median dispersion is zero at all four non-zero
-temperatures, each with all 24 agents running.
+temperatures, each with all twenty-four agents running.
 Distinct personas raise it to approximately 8–18%, but about three quarters of
 agents answering a given question already give the same numerical estimate at
 round 0. Independent

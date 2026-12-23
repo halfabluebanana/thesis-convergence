@@ -59,7 +59,8 @@ round.
 
 ### 3. Graph degree fixed at 8 — 7 December 2026, before any data
 
-Registered as a ring lattice without a degree. Fixed at degree 8 on 24 agents,
+Registered as a ring lattice without a degree. Fixed at degree 8 on twenty-four
+agents,
 giving a diameter of three, so that a single seed can reach every agent within
 the five rounds the design allows. At degree 4 the diameter is six and agents
 never reached would sit at the floor by construction.
@@ -166,7 +167,8 @@ points of WOA, computed from the between-run standard deviation measured in the
 pilot.
 
 **What ran is one sweep per arm.** Each sweep covers the full temperature ×
-heterogeneity grid, so there are nine non-degenerate cells of 24 agents in each
+heterogeneity grid, so there are nine non-degenerate cells of twenty-four agents
+in each
 arm — but those cells differ by condition and are a grid, not replicates of one
 condition. There is one realisation of each arm.
 

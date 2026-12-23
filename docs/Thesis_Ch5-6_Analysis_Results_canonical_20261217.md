@@ -352,7 +352,8 @@ implications in Chapter 7.
 ## 6.1 The four runs
 
 The pre-registered experimental grid consists of five temperatures (0, 0.3, 0.5,
-0.7, 1.0) and two prompt conditions: identical prompts and 24 distinct personas.
+0.7, 1.0) and two prompt conditions: identical prompts and twenty-four distinct
+personas.
 Agents answered twelve scored items across two item families over five rounds.
 Three experimental arms were run on this grid, alongside the two-round
 exploratory probe described in §5.3.
@@ -463,8 +464,9 @@ descriptive rather than as substitutes for run-level inference.
 Ten runs per arm were registered and one was conducted (Appendix B, deviation 9).
 As an approximation, the contrasts are recalculated on the nine non-degenerate
 temperature × heterogeneity cells common to all three arms. Each cell is paired
-with its counterpart in the other arms. The instantiated populations contain 24
-agents per cell, with the seeded agent excluded from the live WOA analysis. These cells are not
+with its counterpart in the other arms. The instantiated populations contain
+twenty-four agents per cell, with the seeded agent excluded from the live WOA
+analysis. These cells are not
 independent replications of one condition, since they differ in temperature and
 prompt condition.
 

@@ -131,9 +131,10 @@ considerably below the registered prediction, and median WOA is zero.
 
 The second is how much agreement precedes communication. In the severed arm, under
 identical prompts, median initial dispersion is zero at each of the four non-zero
-temperatures (0.3, 0.5, 0.7 and 1.0), for which all 24 agents were instantiated.
-Across the 48 item–temperature combinations, all 24 agents independently returned
-the same numerical estimate in 36 (75%). Distinct personas introduce more
+temperatures (0.3, 0.5, 0.7 and 1.0), for which all twenty-four agents were
+instantiated. Across the 48 item–temperature combinations, all twenty-four agents
+independently returned the same numerical estimate in 36 (75%). Distinct personas
+introduce more
 variation, but even then roughly three quarters of agents in a cell — one question
 at one temperature — already hold the same estimate at round 0.
 

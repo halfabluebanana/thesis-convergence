@@ -52,7 +52,8 @@ structural rather than a matter of analytic choice.
 In the **severed arm there is no channel**. Agents cannot see one another, so
 there is no mechanism by which their answers could be correlated beyond what the
 shared model already induces. The intra-cluster correlation is expected to be at
-or near zero and the agent-level analysis is legitimate. With 24 agents across
+or near zero and the agent-level analysis is legitimate. With twenty-four agents
+across
 the temperature × heterogeneity grid, the floor surface is the best-powered
 quantity in the study.
 
