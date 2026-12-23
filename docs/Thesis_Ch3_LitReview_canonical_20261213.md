@@ -502,7 +502,8 @@ This formulation accommodates events occurring within the same observation perio
 and time-varying covariates such as network exposure.
 
 The distinction between continuous and discrete time is relevant here because
-revisions are observed at five experimental rounds. The data do not establish a
+revisions are observed only at the four revision rounds, which follow the initial
+independent estimate at round 0. The data do not establish a
 finer ordering of events within a round. A continuous-time model would consequently
 need to account for numerous tied event times without the benefit of additional
 temporal information.
