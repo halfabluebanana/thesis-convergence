@@ -10,16 +10,6 @@ verified; the citation agreement audit is recorded in
 Allison, P. D. (1982). Discrete-time methods for the analysis of event histories.
 *Sociological Methodology*, *13*, 61–98. https://doi.org/10.2307/270718
 
-Banerjee, T., & Moghaddas, N. (2026). *Coherence-driven belief formation and
-population dynamics of contagion in LLM agents* (arXiv:2610.02654). arXiv.
-Accepted at the NeurIPS 2026 Workshop on Foundations of Agentic Systems Theory.
-https://arxiv.org/abs/2610.02654
-
-Batra, A., Khandelwal, A., Khemani, J., Thukral, K., Gumber, A., Lim, D. F.,
-Kumar, U., & Tan, P. X. (2026). *Who convinced whom? Tracing how LLMs change
-their minds in multi-agent systems* (arXiv:2610.35930). arXiv.
-https://arxiv.org/abs/2610.35930
-
 Becker, J., Brackbill, D., & Centola, D. (2017). Network dynamics of social
 influence in the wisdom of crowds. *Proceedings of the National Academy of
 Sciences*, *114*(26), E5070–E5076. https://doi.org/10.1073/pnas.1615978114
@@ -47,10 +37,6 @@ collective failure in open-ended idea generation. In *Findings of the Associatio
 for Computational Linguistics: ACL 2026* (pp. 251–306). Association for
 Computational Linguistics. https://doi.org/10.18653/v1/2026.findings-acl.13
 
-Choi, H. K., Zhu, X., & Li, S. (2025). Debate or vote: Which yields better
-decisions in multi-agent large language models? In *Advances in Neural
-Information Processing Systems* (Vol. 38). https://arxiv.org/abs/2508.17536
-
 Church, R. M. (1964). Systematic effect of random error in the yoked control
 design. *Psychological Bulletin*, *62*(2), 122–131.
 https://doi.org/10.1037/h0042733
@@ -72,10 +58,6 @@ https://doi.org/10.1257/mic.2.1.112
 
 Granovetter, M. S. (1973). The strength of weak ties. *American Journal of
 Sociology*, *78*(6), 1360–1380. https://doi.org/10.1086/225469
-
-Hao, X., Wu, Z., Qiu, Y.-X., Xiao, C., Xu, R., Zheng, S., & Qin, J. (2026). *Not
-all flips are conformity: Decomposing stance convergence in multi-agent LLM
-debate* (arXiv:2606.00820). arXiv. https://arxiv.org/abs/2606.00820
 
 Harvey, N., & Fischer, I. (1997). Taking advice: Accepting help, improving
 judgment, and sharing responsibility. *Organizational Behavior and Human
