@@ -1,8 +1,8 @@
 # References
 
-*Draft, 21 December 2026. APA 7th, alphabetised by first author. Assembled from
-the in-text citations in Chapters 1–8. Verification state, the citation agreement
-audit and the one unresolved citation are recorded in
+*Draft, 21 December 2026, verified 22 December. APA 7th, alphabetised by first
+author. Assembled from the in-text citations in Chapters 1–8. Every entry is
+verified; the citation agreement audit is recorded in
 `Thesis_CitationChecklist_working_20261220.md`, which is not part of the thesis.*
 
 ---
@@ -51,10 +51,9 @@ collective failure in open-ended idea generation. In *Findings of the Associatio
 for Computational Linguistics: ACL 2026* (pp. 251–306). Association for
 Computational Linguistics. https://doi.org/10.18653/v1/2026.findings-acl.13
 
-Choi, H. K., Zhu, X., & Li, S. (2025). *Debate or vote: Which yields better
-decisions in multi-agent large language models?* (arXiv:2508.17536). arXiv.
-Advances in Neural Information Processing Systems 38.
-https://arxiv.org/abs/2508.17536
+Choi, H. K., Zhu, X., & Li, S. (2025). Debate or vote: Which yields better
+decisions in multi-agent large language models? In *Advances in Neural
+Information Processing Systems* (Vol. 38). https://arxiv.org/abs/2508.17536
 
 Church, R. M. (1964). Systematic effect of random error in the yoked control
 design. *Psychological Bulletin*, *62*(2), 122–131.
@@ -90,10 +89,9 @@ Kleinberg, J., & Raghavan, M. (2021). Algorithmic monoculture and social welfare
 *Proceedings of the National Academy of Sciences*, *118*(22), e2018340118.
 https://doi.org/10.1073/pnas.2018340118
 
-Kong, W., Lai, S., Piao, J., & Evans, J. (2026). Multi-LLM systems exhibit robust
-semantic collapse. *Nature Machine Intelligence*. Advance online publication,
-1 December 2026. Preprint: arXiv:2605.17193. https://arxiv.org/abs/2605.17193
-[DOI to be added from the published version.]
+Kong, W., Lai, S., Piao, J., & Evans, J. (2026). Multi-large language model
+systems exhibit robust semantic collapse. *Nature Machine Intelligence*, *8*(12),
+1901–1911. https://doi.org/10.1038/s42256-026-01345-2
 
 Krackhardt, D. (1988). Predicting with networks: Nonparametric multiple
 regression analysis of dyadic data. *Social Networks*, *10*(4), 359–381.

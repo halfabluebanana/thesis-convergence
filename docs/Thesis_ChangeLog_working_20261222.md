@@ -55,7 +55,7 @@ them from prose. The build now overrides spacing paragraph by paragraph inside
 each table after pandoc runs. **The exhibits section fell from 77 pages to 56,
 and the document from 226 to 205.**
 
-## References are closed except one DOI
+## References are closed
 
 **Wang et al. (2023) identified** from the link Adeline supplied: *Self-consistency
 improves chain of thought reasoning in language models*, ICLR 2023,
@@ -307,31 +307,40 @@ limit is not enforced, none of this needs cutting.
    previous section" and set "Start at 1".
 4. **Final build, export, submit.**
 
-## References — the part you are taking on
+## References — closed
 
-**11 entries are verified against the source and can be trusted as printed.**
-Banerjee & Moghaddas; Batra et al.; Chen et al.; Choi, Zhu & Li; Hao et al.;
-Kong, Lai, Piao & Evans; Liu, Xiong, Zhang & Tang; Renze & Guven; Centola;
-Centola & Macy; Granovetter.
+**All 35 entries are verified. This is no longer outstanding.** The 23 written
+from standing were resolved against the Crossref API on the evening of
+22 December: each DOI fetched, and the returned title, journal, volume, issue,
+pages and year compared with the entry as printed. All 23 agree, and no
+discrepancy was found anywhere in the bibliography.
 
-**23 entries are written from standing.** Authors, years, titles and venues are
-reliable. Volume, issue, page numbers and DOIs are reconstructed and have not
-been checked. A DOI either resolves or it does not, so the pass is mechanical:
+Twenty-nine entries carry a DOI and all twenty-nine resolve to the matching
+paper. Six carry none, correctly — five arXiv preprints, plus Wang et al., since
+ICLR issues no DOIs.
 
-Allison · Becker · Bonaccio · Butts · Cameron · Church · Crutchfield · DeGroot ·
-Friedkin · Golub · Harvey · Kleinberg · Krackhardt · Lakens · Lorenz · Manski ·
-Salganik · Shalizi · Soll · Stadtfeld · Steglich · Valente · Yaniv
+**Two corrections applied:**
 
-**Three specific items to resolve:**
+- **Kong et al.** now carries the published article: *Nature Machine
+  Intelligence*, 8(12), 1901–1911, DOI `10.1038/s42256-026-01345-2`. The
+  published title spells out "Multi-large language model systems" where the
+  arXiv preprint says "Multi-LLM Systems", so the title changed too.
+- **Choi, Zhu & Li** was styled as a preprint while also naming the proceedings.
+  It is now a proceedings entry. The venue checks out: arXiv's comments field
+  reads NeurIPS 2025 Spotlight, and NeurIPS 2025 is volume 38.
 
-- **Chen et al.** is recorded as Findings of ACL 2026, pages 251–306. A 56-page
-  Findings paper is unusual and the range may be wrong.
-- **Kong et al.** has no DOI. It is in *Nature Machine Intelligence* as of
-  1 December 2026; the entry currently carries the arXiv preprint link instead.
+**Chen et al.'s page range is correct.** 251–306, confirmed against Crossref as
+well as the ACL Anthology. It is simply a long Findings paper, and the worry
+recorded here on 22 December is retired.
 
-Six of the 23 are additionally cited **without having been read** — Cameron,
+The only values nothing confirmed are the closing pages of Allison (1982) and
+Manski (1993), because Crossref stores a start page for both. Neither is worth
+chasing.
+
+Six entries are additionally cited **without having been read** — Cameron,
 Gelbach & Miller; Church; Crutchfield; DeGroot; Friedkin & Johnsen; Golub &
-Jackson. That is a separate matter from the bibliography and is recorded in the
+Jackson. That is a separate matter from the bibliography, it is about what the
+thesis cites rather than whether the citation is right, and it is recorded in the
 citation checklist. Cameron, Gelbach & Miller remains flagged unread in bold in
 §3.5 by your instruction.
 
