@@ -444,7 +444,8 @@ is undefined because the planted claim coincides with the initial estimate.
 | *probe* | *2,592* | *2,381* | *0.1429* | *0.2743* | *51.7%* | *43.8%* | *7* |
 
 Median Weight of Advice is 0.00 in all three registered arms. This holds across
-every temperature × heterogeneity × item family combination and at every round.
+every retained temperature × heterogeneity × item family combination and at every
+round, the degenerate cell having been excluded as described in §6.1.
 
 The frequency of revision differs considerably between arms. Agent-items whose
 final answer differs from their initial answer rise from 1.2% in severed to 19.6%
