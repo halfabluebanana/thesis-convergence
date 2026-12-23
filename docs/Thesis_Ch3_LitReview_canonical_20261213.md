@@ -284,8 +284,8 @@ central to the advice-taking strategies at issue.
 
 ### Exposure and realised influence
 
-*Social Networks of LLM Agents* (arXiv:2607.03695), hereafter SNLA, is the closest
-structural comparison. Its concern is the distinction between the information
+Liu et al.'s (2026) *Social Networks of LLM Agents* (arXiv:2607.03695), hereafter
+SNLA, is the closest structural comparison. Its concern is the distinction between the information
 available to an agent and the information that contributes to its judgement.
 
 Classical opinion-dynamics models, including DeGroot (1974) and Friedkin and
