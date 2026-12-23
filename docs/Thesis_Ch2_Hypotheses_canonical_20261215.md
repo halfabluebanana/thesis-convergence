@@ -22,6 +22,13 @@ smallest effect size of interest (SESOI). This is fixed at 0.10 WOA units,
 informed by the mean WOA of 0.20–0.30 reported in the human advice-taking
 literature (§3.2).
 
+Soll and Larrick (2009) find that revision frequently takes one of a few discrete
+forms: retaining an initial estimate, averaging it with the advice, or adopting
+the advice outright. Their findings suggest that variation in WOA may reflect
+differences in the form of revision rather than its magnitude alone. The median is
+therefore registered as the cell-level statistic (§4.4), and the hypotheses below
+are claims about that estimand rather than about revision behaviour in general.
+
 ## 2.1 Registered hypotheses
 
 | Hypothesis | Alternative hypothesis | Null hypothesis |
