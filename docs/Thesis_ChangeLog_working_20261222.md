@@ -11,6 +11,75 @@ work began.
 
 # Part 1a — 22 December
 
+## Chapter 1 had never been given the Chapter 8 treatment
+
+Four overclaims of the same class were still in it. Dissenters "adopt an
+existing modal estimate"; the population "converges towards a value that was
+already prevalent"; accuracy improves "through the adoption of an existing
+value"; and communication increases prevalence "without increasing the
+independence of the evidence". The 20 December commit message states outright
+that the pre-existing description "does not stand" — that session fixed it in
+Chapter 5 and left it in Chapter 1.
+
+All four corrected, then Adeline rewrote §1.1's closing paragraph and §1.4's
+second contribution, both of which are sharper than what they replaced and are
+in. **That fresh paragraph reintroduced "existing modal estimates" for the
+fourth time today.** It is the natural way to describe the finding and it is
+wrong, which is why Figure 5 exists.
+
+A sweep of every chapter and appendix for that phrasing came back clean — the
+six remaining hits are all legitimate: conceptual framing in §1.1 and §3.1,
+homophily in §1's opening, the correct caveats in §5.6 and D.3.1, and §5.7's
+claim about the round-0 mode's accuracy, which genuinely is pre-existing.
+
+## The single-agent artefact, and the vocabulary pass
+
+§1.3 claimed median dispersion of zero "at every temperature", which includes
+the one temperature where a single agent makes dispersion undefined. Corrected
+in five places, then reworded twice more: the first fix raised a question it did
+not answer, and the second had the arithmetic wrong. It now reads *twelve
+questions at four temperatures, giving 48 combinations; in 36 of them, every
+agent returned exactly the same number.* The arithmetic is visible, so "at each
+temperature" cannot creep back.
+
+**Jargon pass on the framing chapters.** "Cell" is now absent from Chapters 1
+and 8 — it means one question at one temperature and is not defined until §4.4.
+"Arm" was used from §1.2 onward and never introduced; §1.2 now names it once.
+Chapters 3 to 6 and the appendices are deliberately untouched: precision is
+their job and Appendix E backs them.
+
+## Tables are single-spaced
+
+Table cells carry BodyText, the body style, so the stylesheet cannot separate
+them from prose. The build now overrides spacing paragraph by paragraph inside
+each table after pandoc runs. **The exhibits section fell from 77 pages to 56,
+and the document from 226 to 205.**
+
+## References are closed except one DOI
+
+**Wang et al. (2023) identified** from the link Adeline supplied: *Self-consistency
+improves chain of thought reasoning in language models*, ICLR 2023,
+arXiv:2203.11171. Checked against the claim before adding — the paper does vary
+sampling temperature and report accuracy, and does not measure dispersion
+between sampled outputs. **Every citation in the thesis now has a reference
+behind it, and every reference is cited.**
+
+**Chen et al.'s page range confirmed** against the ACL Anthology: 251–306 and the
+DOI are both correct as printed. It is simply a long Findings paper.
+
+`build/Thesis_ReferenceWorksheet.docx` is a tick-list for the remaining pass:
+one specific item (Kong et al.'s DOI) and 23 entries whose volume, issue, pages
+and DOI are reconstructed and unopened.
+
+## A warning about the Pages round trip
+
+Two passages came back from the hand-edited draft damaged: three words had
+vanished from the Centola sentence, and §1.4 arrived with two sentence-halves
+spliced together. Neither was an edit — that is what copying prose out of a
+rendered document and back does. **Every paste is now diffed against the
+committed version before being applied.**
+
+
 ## A finding in the logs, not the prose
 
 **The replay arm's temperature-zero identical-prompt cell contains no replay.**
@@ -209,11 +278,11 @@ double-spaced, with exhibits pulled to the back:
 
 | | Pages |
 |---|---:|
-| Chapters 1–8 | 86 |
-| References | 6 |
+| Chapters 1–8 | 87 |
+| References | 5 |
 | Appendices A–E | 56 |
-| Tables and figures | 77 |
-| **Total** | **226** |
+| Tables and figures | 56 |
+| **Total** | **205** |
 
 Chapter 3 measures 25 pages, not the 20.5 previously recorded. Since the 40–45
 limit is not enforced, none of this needs cutting.
@@ -224,10 +293,8 @@ limit is not enforced, none of this needs cutting.
 
 ## Blocking, in order
 
-1. **Decide on single-spaced tables.** First only because it moves pagination,
-   and the contents page cannot be finalised until it is settled. The exhibits
-   section is 73 pages of double-spaced tables; single-spacing is conventional
-   and would likely halve it.
+1. ~~Decide on single-spaced tables.~~ **Done** — the build does it, and
+   pagination is settled at 205 pages.
 2. **Regenerate the table of contents.** The existing one has no Chapter 8, no
    Appendix E, no real References entry, and page numbers about half the true
    values. The build now prints accurate per-section pagination, so this is
@@ -257,11 +324,6 @@ Salganik · Shalizi · Soll · Stadtfeld · Steglich · Valente · Yaniv
 
 **Three specific items to resolve:**
 
-- **Wang et al. (2023)** is cited in §3.3 and **has no entry in the reference
-  list** — the intended paper could not be identified from the citation. Either
-  name it or strike it from that sentence; Renze and Guven carries the claim
-  unaided. The guidance names citation–reference agreement explicitly, so this
-  is the one defect of its kind in the document.
 - **Chen et al.** is recorded as Findings of ACL 2026, pages 251–306. A 56-page
   Findings paper is unusual and the range may be wrong.
 - **Kong et al.** has no DOI. It is in *Nature Machine Intelligence* as of
@@ -287,6 +349,17 @@ citation checklist. Cameron, Gelbach & Miller remains flagged unread in bold in
   built docx rather than the original. The flattened heading is fixed; whether
   anything else was lost in that round trip is unknown. It is only 3 pages.
 - **An abstract.** The guidance marks it optional. §8.1 gives you most of it.
+
+## Deferred by agreement
+
+**"Anticonservative"** appears once each in §6.3.1 and §7.2. It means a test
+whose real false-positive rate exceeds its nominal one — intervals too narrow,
+rejects too readily — which is what the agent-item bootstrap does to H2 and H3
+by treating dependent agents as independent. The plain substitution is "would
+overstate the precision of those tests". Adeline asked to come back to this.
+
+**§8.4 opens with "revised estimands"**, the one place the conclusion still asks
+something of the reader. "Revised outcome measures" would carry it.
 
 ## Lower value
 
