@@ -213,7 +213,9 @@ def build():
     with open(MD, "w") as f:
         f.write("\n".join(body))
     subprocess.run(["pandoc", "-f", "markdown", "-t", "docx",
-                    "--reference-doc", REF, "-o", DOCX, MD], check=True)
+                    "--reference-doc", REF,
+                    "--resource-path", DOCS,
+                    "-o", DOCX, MD], check=True)
     single_space_tables(DOCX)
     return exhibits
 
