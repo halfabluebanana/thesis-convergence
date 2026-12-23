@@ -543,7 +543,8 @@ wild cluster bootstrap. The problem is relevant to multi-agent experiments becau
 the nominal number of observations can be large relative to the number of
 independent populations. Their results motivate the use of bootstrap-based
 inference but do not establish its validity for the particular hazard specification
-used here, nor do they compensate for the absence of independent replications.
+registered here, nor do they compensate for the absence of independent
+replications.
 **This source is cited from its standing in the literature rather than from a
 reading of it, and must be read before the power appendix is final.**
 
