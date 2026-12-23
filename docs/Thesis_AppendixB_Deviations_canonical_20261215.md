@@ -14,7 +14,8 @@ made on the study grid at that point; the first was on 12 December. The
 registered content is the outcome measure (Weight of Advice toward a planted
 claim, median primary, the adopted@x grid as robustness), the three arms
 (severed, replay, live), the three hypotheses in Chapter 2, the smallest effect
-size of interest (10 points of WOA, anchored to Soll & Larrick), the kill
+size of interest (10 points of WOA, anchored to the 20–30% advice-weight band in
+the human advice-taking literature), the kill
 criterion (median severed WOA above 0.70, implemented in code as 1 − 3 × SESOI
 so that the registration and the implementation cannot drift apart), and the
 rounds rule (the first round where the round-over-round rise in median WOA falls
@@ -222,8 +223,12 @@ Recorded so that the absence of an entry is informative rather than ambiguous.
 
 - **The median leads on Weight of Advice**, with the adopted@x grid as
   robustness. Settled 1 December, unchanged.
-- **SESOI is 10 points of WOA**, anchored to Soll & Larrick. Settled 5 December,
-  unchanged, and never moved to fit an observed interval.
+- **SESOI is 10 points of WOA**, anchored to the human advice-taking literature
+  and recorded at the time as Soll & Larrick. The 20–30% advice-weight band is
+  reported in Bonaccio and Dalal's (2006) review, which is what §3.2 cites; Soll
+  and Larrick (2009) supply the discrete revision strategies behind the choice of
+  the median, not the band. Settled 5 December, unchanged, and never moved to fit
+  an observed interval.
 - **The kill criterion is computed, not restated** — 1 − 3 × SESOI in
   `harness/code_floor.py` — so the registered threshold and the implemented one
   cannot drift.
