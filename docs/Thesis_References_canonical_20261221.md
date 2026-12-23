@@ -29,10 +29,6 @@ integrative literature review, and implications for the organizational sciences.
 *Organizational Behavior and Human Decision Processes*, *101*(2), 127–151.
 https://doi.org/10.1016/j.obhdp.2006.07.001
 
-Butts, C. T. (2008). A relational event framework for social action.
-*Sociological Methodology*, *38*(1), 155–200.
-https://doi.org/10.1111/j.1467-9531.2008.00203.x
-
 Cameron, A. C., Gelbach, J. B., & Miller, D. L. (2008). Bootstrap-based
 improvements for inference with clustered errors. *The Review of Economics and
 Statistics*, *90*(3), 414–427. https://doi.org/10.1162/rest.90.3.414
@@ -93,10 +89,6 @@ Kong, W., Lai, S., Piao, J., & Evans, J. (2026). Multi-large language model
 systems exhibit robust semantic collapse. *Nature Machine Intelligence*, *8*(12),
 1901–1911. https://doi.org/10.1038/s42256-026-01345-2
 
-Krackhardt, D. (1988). Predicting with networks: Nonparametric multiple
-regression analysis of dyadic data. *Social Networks*, *10*(4), 359–381.
-https://doi.org/10.1016/0378-8733(88)90004-4
-
 Lakens, D. (2017). Equivalence tests: A practical primer for t tests,
 correlations, and meta-analyses. *Social Psychological and Personality Science*,
 *8*(4), 355–362. https://doi.org/10.1177/1948550617697177
@@ -130,14 +122,6 @@ Soll, J. B., & Larrick, R. P. (2009). Strategies for revising judgment: How (and
 how well) people use others' opinions. *Journal of Experimental Psychology:
 Learning, Memory, and Cognition*, *35*(3), 780–805.
 https://doi.org/10.1037/a0015145
-
-Stadtfeld, C., & Block, P. (2017). Interactions, actors, and time: Dynamic
-network actor models for relational events. *Sociological Science*, *4*,
-318–352. https://doi.org/10.15195/v4.a14
-
-Steglich, C., Snijders, T. A. B., & Pearson, M. (2010). Dynamic networks and
-behavior: Separating selection from influence. *Sociological Methodology*,
-*40*(1), 329–393. https://doi.org/10.1111/j.1467-9531.2010.01225.x
 
 Valente, T. W. (1996). Social network thresholds in the diffusion of innovations.
 *Social Networks*, *18*(1), 69–89.

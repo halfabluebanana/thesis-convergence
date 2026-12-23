@@ -83,18 +83,14 @@ because those neighbours share learned parameters, rather than because the
 judgement has spread between them.
 
 Populations of language-model agents consequently offer an additional experimental
-opportunity. Alongside assigning ties, an experimenter can hold the underlying
-model constant while varying the inputs agents receive. In the present design, twenty-four agents can be instantiated with
-identical instructions or with twenty-four distinct personas, without changing the
+opportunity. Random assignment can balance individual characteristics across
+experimental conditions, but human participants enter experiments with different
+histories of acquiring information. Instances of a single language model, by
+contrast, share the same learned parameters. The experimenter can therefore vary
+the inputs agents receive while holding this common source of judgement constant:
+in the present design, twenty-four agents can be instantiated with identical
+instructions or with twenty-four distinct personas, without changing the
 underlying model.
-
-This differs from assigning human participants to experimental groups. Random
-assignment can balance individual characteristics across conditions, but it does
-not make the characteristics themselves assignable. Although human participants'
-beliefs can be influenced experimentally, the researcher cannot construct a
-population whose members share an identical history of acquiring information.
-Instances of a single language model share, at minimum, the same learned
-parameters.
 
 The manipulation does not directly identify Manski's correlated-effects parameter.
 Rather, it provides a means of examining the prior agreement associated with a
@@ -161,17 +157,16 @@ providing the reference against which revision is measured.
 Soll and Larrick (2009) find that advice-taking frequently takes the form of
 discrete strategies: retaining one's initial estimate, averaging it with the
 advice, or adopting the advice outright. These strategies produce concentrations
-of WOA near 0, 0.5 and 1. Their findings suggest that an observed distribution of
-WOA may reflect a mixture of revision strategies rather than variation in the
-amount of weight individuals assign to advice through a common process.
+of WOA near 0, 0.5 and 1. Their findings suggest that variation in WOA may
+reflect differences in the form of revision rather than its magnitude alone.
 
 This distinction has consequences for interpreting aggregate measures. A
 population in which every individual moves a quarter of the way towards an
-external estimate and a population in which one quarter of individuals adopt that
-estimate outright can have identical mean WOA. Their subsequent distributions of
-estimates, however, may differ considerably. The former produces intermediate
-values, while the latter increases the number of individuals holding an existing
-value.
+external estimate and a population in which one quarter adopt that estimate
+outright while the remainder retain their initial estimates have identical mean
+WOA. Their subsequent distributions of estimates, however, may differ
+considerably. The former produces intermediate values, while the latter increases
+the number of individuals holding an existing value.
 
 Yaniv (2004) attributes the tendency to discount advice partly to the asymmetry
 between access to one's own reasoning and access to another person's judgement.
@@ -340,8 +335,10 @@ identical prompts. The present experiment includes that condition explicitly.
 Third, its principal outcome is collective accuracy. That suits its question, but a
 final population-level score cannot distinguish extensive individual revision from
 agreement already present before interaction. Measuring individual revisions
-alongside dispersion separates the two, and allows populations reaching similar
-agreement by different routes to be compared.
+alongside dispersion allows agreement already present before interaction to be
+distinguished from agreement arising through subsequent revision. It also allows
+populations reaching similar levels of agreement through different patterns of
+revision to be compared.
 
 SNLA reports that its structural findings persist under both greedy decoding and
 sampling at temperature 0.7, so its effects are not attributable to sampling
@@ -476,19 +473,10 @@ estimates from multiple sources, although the design does not independently
 manipulate the degree of reinforcement or compare its effects across network
 topologies.
 
-Methods for modelling endogenous network formation are not required for the fixed
-lattice used here. Butts (2008) models relational events, while Steglich, Snijders
-and Pearson (2010) examine the co-evolution of behaviour and network ties through
-stochastic actor-oriented models. Stadtfeld and Block (2017) address related
-questions concerning the dynamics of social relations. Krackhardt (1988) provides
-permutation-based approaches to inference involving dependent relational
-observations.
-
-These methods become relevant to an extension in which agents select their
-communication partners. Allowing agents to choose whom they consult would introduce
-the possibility that agents preferentially seek peers with similar estimates. The
-distinction between selection and influence discussed in §3.1 would then need to be
-addressed within the model or experimental design.
+An extension in which agents select their communication partners would introduce an
+additional identification problem: agents might preferentially consult peers with
+similar estimates. The distinction between selection and influence discussed in
+§3.1 would then need to be addressed within the model or experimental design.
 
 ## 3.5 Estimation and statistical inference
 
@@ -508,17 +496,13 @@ finer ordering of events within a round. A continuous-time model would consequen
 need to account for numerous tied event times without the benefit of additional
 temporal information.
 
-The registered mechanism analysis instead specifies a discrete-time hazard model
-with a complementary log-log link. Its outcome concerns the timing of adoption
-rather than the magnitude of revision measured by WOA. Agents contribute
-observations for the rounds during which they remain at risk of first adoption,
-with exposure represented by the number of neighbours who have previously adopted.
-The model is not fitted in any arm of the pilot; Appendix D.1.1 gives the reasons.
-
-This analysis is supplementary to the registered arm contrasts. It examines the
-temporal relationship between network exposure and adoption rather than whether the
-overall magnitude of revision differs between experimental conditions. The model is
-not fitted in the pilot for the reasons discussed in §4.6.
+The registered mechanism analysis specifies a discrete-time hazard model with a
+complementary log-log link. Agents contribute observations for the rounds during
+which they remain at risk of first adoption, with exposure represented by the
+number of neighbours who have previously adopted. This analysis is supplementary
+to the registered arm contrasts: it concerns the timing of adoption rather than
+the magnitude of revision measured by WOA. The model is not fitted in the pilot
+for the reasons discussed in §4.6.
 
 The third hypothesis concerns whether the live − replay contrast is sufficiently
 small to be considered practically equivalent. Lakens (2017) distinguishes
@@ -530,10 +514,10 @@ The two-one-sided-tests procedure instead evaluates whether an effect lies withi
 pre-specified equivalence interval. Both tests must reject effects outside their
 respective bounds before equivalence can be established.
 
-H3 adopts this approach, with bounds of ±0.10 WOA units derived from the human
-advice-taking literature (§3.2). Specifying the bound independently of the observed
-results prevents the definition of a negligible effect from being adjusted to
-accommodate the precision achieved by the experiment.
+H3 adopts this approach, with equivalence bounds of ±0.10 WOA units informed by
+the magnitude of advice-taking reported in the human literature (§3.2). Specifying
+the bounds before data collection prevents the definition of a negligible effect
+from being adjusted to accommodate the observed results.
 
 Finally, inference with few independent clusters requires particular care. Cameron,
 Gelbach and Miller (2008) show that conventional cluster-robust tests in linear
@@ -619,12 +603,11 @@ In a population drawn from one model, that prevalence may reflect a shared sourc
 judgement rather than an earlier process of social transmission.
 
 The present design does not independently manipulate reinforcement and therefore
-cannot establish whether complex contagion governs agent revision. It does, however,
-establish the conditions under which such a question becomes meaningful: the extent
-of agreement before communication, the stability of independently produced
-estimates and the changes that occur when those estimates become available to other
-agents.
-
-These are the quantities examined through the experimental comparisons developed in
-Chapter 4.
+cannot establish whether complex contagion governs agent revision. It addresses a
+prior question: how much of the agreement that appears to emerge through
+communication is already present among independently instantiated agents?
+Answering this requires distinguishing the initial distribution of judgements,
+their stability in the absence of communication, and the forms of revision that
+occur when those judgements become available to other agents. Chapter 4 develops
+the experimental comparisons used to examine these quantities.
 
