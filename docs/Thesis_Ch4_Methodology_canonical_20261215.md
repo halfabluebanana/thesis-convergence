@@ -498,7 +498,10 @@ each item's anchor.
 
 The smallest effect size of interest (SESOI) is 0.10 WOA units, informed by the
 mean WOA of 0.20–0.30 reported in the human advice-taking literature. This
-provides an external reference for the equivalence bound.
+provides an external reference for the equivalence bound. The resulting bounds of
+±0.10 WOA units represent a judgement about the magnitude of an additional effect
+that would be substantively meaningful in this experiment, rather than an
+empirically established threshold.
 
 The registered kill criterion is met if median severed WOA exceeds 0.70 in every
 cell. The threshold is calculated as:
