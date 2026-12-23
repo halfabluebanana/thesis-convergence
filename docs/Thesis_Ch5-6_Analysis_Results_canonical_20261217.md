@@ -52,8 +52,8 @@ after a simulation showed that mechanical averaging could reproduce 62–95% of 
 reduction in dispersion. This change was documented before data collection
 (Appendix B, entries 1 and 6).
 
-The analysis revisits the averaging null using observed estimates (§5.5), examines
-the individual revisions underlying convergence (§5.6), and considers whether modal
+I revisit the averaging null using observed estimates (§5.5), examine the
+individual revisions underlying convergence (§5.6), and consider whether modal
 adoption is associated with accuracy or prevalence (§5.7). Although dispersion is a
 registered outcome, its comparison against the observed-data averaging null is
 exploratory, as are the subsequent analyses of discrete adoption, accuracy and
@@ -70,12 +70,13 @@ identical prompts, median initial dispersion is zero at each of the four non-zer
 temperatures. Even with distinct personas, approximately three quarters of agents
 in a cell already hold the same estimate before communication.
 
-The low frequency of independent revision motivates the omission of decoding noise
-from the principal averaging null, favouring convergence under the null. This
-deviation from the pre-registration and its implications for the registered hazard
-specification are discussed in Appendix D.1.
+Given the low frequency of independent revision, I omit decoding noise from the
+principal averaging null. This favours convergence under the null, setting a more
+demanding benchmark for observed convergence. This deviation from the
+pre-registration and its implications for the registered hazard specification are
+discussed in Appendix D.1.
 
-## 5.3 Revision following direct exposure to the planted claim
+## 5.3 Revision under direct exposure
 
 > *Exploratory. Specified on 15 December 2026 (Appendix B, entry 4).*
 
@@ -89,8 +90,8 @@ median WOA is 0.14. The mean falls within the 20–30% range reported in human
 advice-taking experiments (§3.2), although the experimental settings differ.
 
 I therefore do not interpret the stability observed in the severed arm as a
-general reluctance to revise. How agents respond to competing estimates or
-successive exchanges is a separate question.
+general reluctance to revise. The probe does not, however, establish how agents
+respond to competing estimates or successive exchanges.
 
 ## 5.4 The hypotheses
 
@@ -116,7 +117,7 @@ To assess how much of the observed reduction in dispersion can be reproduced
 through mechanical averaging, I construct a null using the agents' round-0
 estimates and the experimental network structure.
 
-In the live null, each agent receives the simulated estimates of its eight lattice
+In the live null, agents receive simulated estimates from their lattice
 neighbours. In replay, I reconstruct the feed from the severed log, independently
 of simulated revisions. In the principal specification, I assume total deference
 (w = 1): agents replace their estimates with the arithmetic mean of the available
@@ -190,12 +191,12 @@ The pattern persists when I exclude cells with tied initial modes. When I restri
 the analysis to cells with a strict initial majority, the observed–null differences
 increase in both connected arms (Appendix D.3).
 
-**The reference estimate is the terminal mode, not the initial one.** The initial
-and terminal modes coincide in every severed cell but differ in 25 of 60 live
-cells. In 13 of those cells, the terminal mode was held by no agent at round 0.
-Roughly a fifth of the live adoptions counted above therefore land on a value that
-was not present initially (Appendix D.3). Discrete adoption describes convergence
-on a common terminal value rather than, necessarily, on a pre-existing estimate.
+The initial and terminal modes coincide in every severed cell but differ in 25 of
+60 live cells. In 13 of those cells, the terminal mode was held by no agent at
+round 0. Roughly a fifth of the live adoptions counted above therefore land on a
+value that was not present initially (Appendix D.3). Discrete adoption therefore
+encompasses both convergence on existing estimates and convergence on newly
+generated values.
 
 ![](../thesis-convergence/figures/fig16_mode_distinction.png)
 
@@ -216,10 +217,10 @@ substantially reduce dispersion while median WOA remains zero.
 
 > *Exploratory (Appendix B, entry 8).*
 
-I consider two possible explanations for discrete adoption: the accuracy of an
-estimate and its prevalence within the population. Agents may interpret agreement
-as evidence of accuracy, encounter an estimate that acts as a retrieval cue, or
-respond to its prevalence independently of its accuracy.
+I examine discrete adoption in relation to two properties of an estimate: its
+accuracy and its prevalence. Agents may interpret agreement as evidence of
+accuracy, encounter an estimate that acts as a retrieval cue, or respond to its
+prevalence independently of its accuracy.
 
 ### Accuracy
 
@@ -258,8 +259,8 @@ This raises the possibility that prevalence contributes to adoption.
 
 Drawing on Centola and Macy (2007), I examine whether terminal modal adoption is
 associated with the number of neighbours holding the initial modal estimate. I
-measure exposure using the eight estimates each agent receives before its first
-revision. Since the initial and terminal modes need not coincide, this measures
+measure exposure using the eight estimates each agent receives before the first
+revision round. Since the initial and terminal modes need not coincide, this measures
 exposure to initially prevalent estimates rather than necessarily to the estimate
 eventually adopted.
 
@@ -290,10 +291,10 @@ numerical heterogeneity than temperature alone.
 
 ## 5.9 Implications for model monoculture
 
-I interpret the persistence of initial agreement in light of Kleinberg and
-Raghavan's (2021) account of algorithmic monoculture, although my design does not
-isolate the contribution of shared model parameters. Apparent collective agreement must
-therefore be interpreted relative to the initial distribution of estimates.
+The persistence of initial agreement is consistent with concerns about algorithmic
+monoculture (Kleinberg and Raghavan, 2021), although my design does not isolate
+the contribution of shared model parameters. I therefore interpret collective
+agreement relative to the initial distribution of estimates.
 
 ## 5.10 The contamination-control comparison
 
@@ -319,7 +320,7 @@ comparability of the human and agent results.
 
 ## 5.12 Implications for the experimental design
 
-The pilot leads me to reconsider how I select planted claims. On F5, the seed coincides with the initial modal
+Two items illustrate the limitations of my approach to seed selection. On F5, the seed coincides with the initial modal
 estimate, making WOA undefined for most severed observations. On L6, eight
 independent revisions move towards the truth but beyond the planted claim,
 producing WOA values greater than one despite the absence of exposure.
