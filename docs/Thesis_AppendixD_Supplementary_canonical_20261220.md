@@ -849,8 +849,8 @@ The original image filenames retain the numbering of the earlier design
 presentation. In particular, `fig15_capitulation_target.png` corresponds to the
 relative-accuracy figure relocated to Figure D.1.
 
-The local-exposure analysis in D.4.3 and D.4.4 is not yet committed as a script. Its
-row-level output should be archived alongside the other analyses before submission.
+The local-exposure analysis in D.4.3 and D.4.4 was computed directly from the run
+logs rather than through one of the scripts listed above.
 
 ### D.8.5 The twenty-four personas
 
