@@ -93,9 +93,10 @@ To distinguish independent stability from a general reluctance to revise, a
 separate probe presents agents with the planted claim as another participant's
 estimate, without introducing a network.
 
-Following a single exposure, 51.7% of agent-items revise towards the claim. Mean
-WOA is 0.27 and median WOA is 0.14. The mean falls within the 20–30% range
-reported in human advice-taking experiments (§3.2).
+Following a single exposure, 51.7% of agent-items revise their initial estimates.
+Of those with a defined Weight of Advice, seven move away from the claim rather
+than towards it. Mean WOA is 0.27 and median WOA is 0.14. The mean falls within
+the 20–30% range reported in human advice-taking experiments (§3.2).
 
 The result suggests that the low revision rate in the severed arm depends partly
 on the information available to agents. It does not establish how agents respond to

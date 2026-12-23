@@ -74,7 +74,7 @@ Judge-Advisor System discussed in §3.2.
 The probe uses the experimental grid over two rounds, comprising 5,208 model calls,
 with no errors.
 
-Following a single exposure, 51.7% of agent-items revise towards the planted claim.
+Following a single exposure, 51.7% of agent-items revise their initial estimates.
 Mean WOA is 0.27 and median WOA is 0.14.
 
 No probe observation has a WOA greater than one, and seven have negative WOA.

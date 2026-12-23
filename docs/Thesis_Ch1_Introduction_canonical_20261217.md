@@ -141,11 +141,11 @@ reduction in dispersion. The magnitude of convergence alone is therefore
 insufficient to establish how agents respond to peer information.
 
 An exploratory analysis of individual revisions reveals a more distinctive
-pattern. Initial dissenters (agents whose initial estimate differed from the
-majority) frequently end on exactly the terminal modal estimate of their group —
-the value that group converges to. This occurs in 57.4% of initial dissenters in
-the live arm and 42.7% in replay, against 10.3% and 17.1% under an averaging
-null, and none in the severed arm. The pattern persists when groups with tied
+pattern. Initial dissenters (agents whose initial estimate differs from the
+initial modal estimate) frequently end on exactly the terminal modal estimate of
+their group. This occurs in 57.4% of initial dissenters in the live arm and 42.7%
+in replay, compared with 10.3% and 17.1% respectively under the averaging null,
+and none in the severed arm. The pattern persists when groups with tied initial
 modes are excluded and when the analysis is restricted to groups with a strict
 initial majority.
 
@@ -153,16 +153,16 @@ The population thus converges on a common value, rather than on the externally
 introduced claim. Some of these revisions amplify agreement already present at
 round 0 while others settle on a value no agent held initially.
 
-Whether this behaviour reflects correction, retrieval or conformity is less clear.
-Collective accuracy improves modestly on items with known true values, but there is
-limited evidence that agents preferentially adopt modal estimates when those
-estimates are more accurate than their own. The initial modal estimate is already
-relatively accurate on these items, so the population can improve its accuracy
-by adopting it.
+Whether this behaviour reflects correction, retrieval or conformity remains
+unclear. Collective accuracy improves modestly on items with known true values,
+but there is limited evidence that agents preferentially adopt modal estimates
+when those estimates are more accurate than their own. The population can
+therefore become more accurate through convergence without necessarily becoming
+better at distinguishing accurate estimates from inaccurate ones.
 
 A further exploratory condition examines agents' responses when the planted claim
 is presented directly, without a competing set of peer estimates. In this
-condition, 51.7% of agent-items revise towards the claim. The stability observed
+condition, 51.7% of agent-items revise their initial estimates. The stability observed
 in the severed arm and the limited transmission of the claim through the live
 network should therefore not be interpreted as a general resistance to external
 information. Agents' responses appear to depend on the context in which an
@@ -182,7 +182,7 @@ available to the population.
 The second contribution concerns the relationship between individual revision and
 collective convergence. Although mechanical averaging reproduces much of the
 observed reduction in dispersion, it substantially underestimates the frequency
-with which agents adopt the terminal modal estimate. This distinction reveals a
+with which agents adopt terminal modal estimates exactly. This distinction reveals a
 limitation of aggregate measures of collective behaviour. Median WOA can remain
 zero while dispersion falls substantially, and similar reductions in dispersion
 can arise through different forms of individual revision. Examining these
@@ -212,4 +212,6 @@ within the literature on social influence, collective intelligence and multi-age
 systems. Chapter 4 describes the experimental design and estimation procedures.
 Chapter 5 examines the principal findings and their interpretation, while Chapter
 6 reports the detailed experimental results. Chapter 7 discusses the implications
-of the pilot and the design of a subsequent confirmatory experiment.
+of the pilot and the design of a subsequent confirmatory experiment. Chapter 8
+concludes, considering the generalisability of the findings, the limits of the
+research and the direction of future work.
