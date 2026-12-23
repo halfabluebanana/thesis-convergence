@@ -209,7 +209,8 @@ Three analyses, three units, and only one of them carries the inference.
 2026, before any model call.
 
 It is anchored to the human advice-taking literature, where people move 20–30%
-toward advice. Ten points is approximately the width of that band. The resulting
+toward advice (Bonaccio and Dalal, 2006). Ten points is approximately the width of
+that band. The resulting
 claim is interpretable without reference to this study's own results: *the
 contribution of being able to be responded to is smaller than the spread already
 observed among human advice-takers.*
@@ -361,7 +362,7 @@ were open on the first pass are now closed.*
 | **Median WOA as the cell statistic**, mean reported alongside | Trimodality makes the mean a value few cases resemble. Mean kept because the human benchmark is a mean | Settled |
 | **Keep WOA < 0 and > 1 untrimmed in the primary analysis** | The trimming convention assumes honest advice; yours is deliberately false, so backfire and overshoot are behaviours rather than noise. Winsorised version reported as sensitivity | Settled, flagged as a visible departure |
 | **Drop undefined trials, report the count per cell** | No alternative at a zero denominator. The count is informative on its own | Settled |
-| **SESOI = 10 points of WOA**, anchored to Soll & Larrick | The only candidate anchor already in WOA units. The agent literature reports adoption *rates*, which do not convert | Settled 5 Dec |
+| **SESOI = 10 points of WOA**, anchored to the 20–30% advice-weight band (Bonaccio and Dalal, 2006; recorded at the time as Soll & Larrick) | The only candidate anchor already in WOA units. The agent literature reports adoption *rates*, which do not convert | Settled 5 Dec |
 | **Kill at median severed WOA > 0.70** | Derived as 3 × SESOI rather than chosen, so the number follows from a bound fixed on independent grounds. Also removes the contradiction of a stopping rule running on a demoted measure | Settled 5 Dec |
 | **Rounds: pilot at 5, confirmatory by selection rule** | Four considerations conflict and no constant satisfies all four. A pre-registered rule carries the same protection as a constant while letting the number be an empirical fact | Settled 5 Dec; rule given a floor of three on 7 Dec |
 | **"The floor rises mechanically with R" withdrawn** | The averaging null in WOA units produces a flat floor across rounds at every starting dispersion. A rise needs systematic bias, which nothing has measured. The R-to-kill-criterion coupling built on it is unproven, and the selection rule would have chosen two rounds without a floor | Withdrawn 7 Dec, direction left open |
