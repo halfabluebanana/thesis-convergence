@@ -664,8 +664,8 @@ placement.
 | Items included | Difference | Nominal one-sided permutation p |
 |---|---:|---:|
 | All items | +0.056 | 0.057 |
-| Excluding F5 and F6 | +0.060 | 0.032 |
-| Excluding F5, F6 and L6 | +0.082 | 0.004 |
+| Excluding F5 and F6 | +0.066 | 0.032 |
+| Excluding F5, F6 and L6 | +0.090 | 0.004 |
 
 Mean WOA decreases on both sides of the contrast following these exclusions, but the
 decrease is greater in the outer rings.

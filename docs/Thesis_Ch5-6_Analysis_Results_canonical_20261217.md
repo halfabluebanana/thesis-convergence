@@ -54,8 +54,10 @@ reduction in dispersion. This change was documented before data collection
 
 The analysis revisits the averaging null using observed estimates (§5.5), examines
 the individual revisions underlying convergence (§5.6), and considers whether modal
-adoption is associated with accuracy or prevalence (§5.7). The latter two analyses
-are exploratory.
+adoption is associated with accuracy or prevalence (§5.7). Although dispersion is a
+registered outcome, its comparison against the observed-data averaging null is
+exploratory, as are the subsequent analyses of discrete adoption, accuracy and
+prevalence.
 
 ## 5.2 The severed floor
 
@@ -63,15 +65,15 @@ Median WOA is zero in every severed cell. Fewer than 2% of agent-items revise at
 any point, providing little evidence of systematic movement towards an unseen
 claim.
 
-The absence of movement towards the seed should be distinguished from agreement
-between agents. Under identical prompts, median dispersion is zero at every
-temperature at which it is defined — all four non-zero temperatures, each with
-24 agents per cell. Assigning distinct personas introduces heterogeneity, although
+The absence of movement towards the planted claim should be distinguished from
+agreement between agents. Under identical prompts, median initial dispersion is zero
+at each of the four non-zero temperatures, for which all 24 agents were
+instantiated. Assigning distinct personas introduces heterogeneity, although
 approximately three quarters of agents in a cell already give the same numerical
 estimate before communication.
 
-Independent agreement is therefore substantial even where independent revision is
-rare.
+Substantial agreement therefore precedes communication, while independent revision
+remains rare.
 
 ## 5.3 Revision in the absence of peer exposure
 
@@ -80,9 +82,10 @@ of agent-items. No temperature or heterogeneity condition exhibits a revision ra
 above 3%.
 
 The low frequency of independent revision motivates the omission of decoding noise
-from the principal averaging null. This produces a more demanding convergence
-benchmark and constitutes a documented deviation from the pre-registration. The
-implications for the registered hazard specification and the withdrawn prediction
+from the principal averaging null. Removing this source of variation favours
+convergence under the null, providing a more demanding benchmark against which to
+assess observed convergence. This constitutes a documented deviation from the
+pre-registration. The implications for the registered hazard specification and the withdrawn prediction
 concerning the severed WOA trajectory are detailed in Appendix D.1.
 
 ### 5.3a Revision following direct exposure to the planted claim
@@ -95,36 +98,39 @@ estimate, without introducing a network.
 
 Following a single exposure, 51.7% of agent-items revise their initial estimates.
 Of those with a defined Weight of Advice, seven move away from the claim rather
-than towards it. Mean WOA is 0.27 and median WOA is 0.14. The mean falls within
-the 20–30% range reported in human advice-taking experiments (§3.2).
+than towards it. Mean WOA is 0.27 and median WOA is 0.14. The mean falls within the
+20–30% range reported in human advice-taking experiments (§3.2), although the
+experimental settings differ.
 
-The result suggests that the low revision rate in the severed arm depends partly
-on the information available to agents. It does not establish how agents respond to
-competing estimates or successive exchanges.
+The result suggests that the stability observed in the severed arm should not be
+interpreted as a general reluctance to revise. It does not establish how agents
+respond to competing estimates or successive exchanges.
 
 ## 5.4 The hypotheses
 
 H1 predicted severed adoption rates of 10–45%, whereas observed rates range from
-0.29% to 0.50%. The prediction is not supported.
+0.29% to 0.50% across the registered WOA thresholds. The prediction is not
+supported.
 
 H2 cannot be evaluated because both median-based contrasts are zero, leaving the
 registered ratio undefined.
 
 H3 could not be tested as registered because the pilot contains one rather than ten
 independent runs per arm. Although the approximate interval across nine paired
-cells falls within the registered equivalence bound, it does not establish
-equivalence at the intended unit of inference (§6.3.1).
+experimental cells falls within the registered equivalence bounds, these cells do
+not constitute independent run-level replications. Equivalence at the intended unit
+of inference is therefore not established (§6.3.1).
 
-Differences between the connected arms are therefore examined descriptively
-through dispersion and individual revision.
+Differences between the connected arms are instead examined descriptively through
+dispersion and individual revision.
 
 ## 5.5 Convergence relative to the averaging null
 
-To assess whether observed convergence exceeds what could be produced through
-mechanical averaging, a null is constructed from the agents' round-0 estimates and
-the experimental network structure.
+To assess how much of the observed reduction in dispersion can be reproduced
+through mechanical averaging, I construct a null using the agents' round-0
+estimates and the experimental network structure.
 
-In the live null, agents receive the simulated estimates of their eight lattice
+In the live null, each agent receives the simulated estimates of its eight lattice
 neighbours. In replay, the feed is reconstructed from the severed log and remains
 independent of simulated revisions. The principal specification assumes total
 deference (w = 1), with agents replacing their estimates with the arithmetic mean
@@ -134,7 +140,9 @@ The principal dispersion comparison excludes the injected agent from the feed.
 Retaining the planted claim increases simulated live dispersion from 10.7% to
 11.6% in round 1, introducing an apparent advantage for the observed arm. The
 seed-free specification instead favours the null by removing an outlying estimate
-that observed live agents encounter.
+that observed live agents encounter. This holds for the dispersion comparison
+reported here; removing the seed does not necessarily favour the null on every
+outcome.
 
 **Table 1a — Observed convergence and the seed-free averaging null.**
 
@@ -156,24 +164,34 @@ examined, only total deference produces convergence comparable in magnitude to t
 observed. Lower weights yield final dispersion of 2.5–10.8%.
 
 The analysis supports the decision to treat dispersion as a secondary outcome.
-Mechanical averaging can reproduce much of the observed convergence, but this does
-not establish that agents revise their estimates through averaging. The magnitude
-of convergence alone is insufficient to identify the individual revisions
-underlying it.
+Mechanical averaging can reproduce much of the observed reduction in dispersion
+under the total-deference specification. This establishes that convergence of a
+comparable magnitude can arise through a simple numerical process, but does not
+establish that the observed agents revise through that process. Dispersion alone is
+insufficient to distinguish the individual revisions underlying convergence.
 
 ## 5.6 Discrete adoption
 
 > *Exploratory. Specified on 15 December, following the dispersion-null comparison
 > (Appendix B, entry 7).*
 
-Approximately 75% of agents in a cell give the same numerical estimate at round 0,
-despite an initial CV of approximately 11%. Much of the dispersion is therefore
-attributable to a minority whose estimates differ from the modal value.
+In the distinct-persona cells, approximately 75% of agents hold the modal estimate
+at round 0, despite an initial CV of approximately 11%. Much of the initial
+dispersion is therefore attributable to a minority whose estimates differ from the
+modal value.
 
-These initial dissenters are followed across rounds to examine the frequency of
-exact modal adoption, using the operational definition in §4.4. Their final
-estimates are compared with those produced by the original averaging-null
-specification, which retains the seed in the live feed.
+I follow these initial dissenters across rounds to examine how frequently they
+arrive at exactly the terminal modal estimate of their population. A dissenter is
+defined against the round-0 mode, while adoption is defined against the mode at the
+final round (§4.4). I use the term *discrete adoption* to describe this behaviour
+without attributing a motive to the revision. This differs from the registered
+binary adoption measure, which concerns movement towards the planted claim.
+
+The observed revisions are compared with those produced by the original
+averaging-null specification, which retains the seed in the live feed. The
+comparison is unaffected by that choice: rebuilding the null with the seed removed
+from the live feed leaves both null adoption rates unchanged, at 10.3% in live and
+17.1% in replay.
 
 **Table 2 — Exact modal adoption among initial dissenters.**
 
@@ -200,17 +218,12 @@ tied-mode cells has little effect on the observed–null differences. Restrictin
 analysis to cells with a strict initial majority increases these differences in both
 connected arms (Appendix D.3).
 
-I use the term *discrete adoption* to describe exact modal adoption without
-attributing a motive to the revision. This differs from the registered binary
-adoption measure, which concerns movement towards the planted claim.
-
-**The reference estimate is the terminal mode, not the initial one.** A dissenter
-is defined against the round-0 mode and adoption against the mode at the final
-round. These coincide in every severed cell but differ in 25 of 60 live cells, and
-in 13 of those the terminal mode was held by no agent at round 0. Roughly a fifth
-of the live adoptions counted above therefore land on a value that was not present
-initially (Appendix D.3). The behaviour is convergence on a common terminal value
-rather than, necessarily, on a pre-existing one.
+**The reference estimate is the terminal mode, not the initial one.** The initial
+and terminal modes coincide in every severed cell but differ in 25 of 60 live
+cells. In 13 of those cells the terminal mode was held by no agent at round 0.
+Roughly a fifth of the live adoptions counted above therefore land on a value that
+was not present initially (Appendix D.3). Discrete adoption describes convergence
+on a common terminal value rather than, necessarily, on a pre-existing estimate.
 
 ![](../thesis-convergence/figures/fig16_mode_distinction.png)
 
@@ -221,11 +234,12 @@ Where the two differ, a dissenter can be recorded as adopting a value that no
 agent held when the experiment began. The agent positions shown are illustrative;
 the cell counts stated beneath the figure are measured.
 
-The behaviour resembles the adopt strategy documented by Soll and Larrick (2009).
-The contribution here is that exact adoption substantially exceeds an averaging
+Exact adoption of a previously held estimate resembles the adopt strategy
+documented by Soll and Larrick (2009). The broader finding here is that convergence
+on exact common values occurs substantially more frequently than under an averaging
 benchmark constructed from the experimental network and initial estimates.
 
-This also helps reconcile the two principal outcomes. When most agents retain their
+This helps reconcile the two principal outcomes. When most agents retain their
 estimates, median WOA can remain zero while revisions among a minority
 substantially reduce dispersion. The averaging null provides a reasonable account
 of much of the aggregate convergence, but an incomplete account of the individual
@@ -251,7 +265,11 @@ error of 0.409 log units.
 
 If adoption reflects preferential selection of more accurate estimates, adoption
 should be more frequent when the modal estimate is closer to the truth than the
-dissenter's initial estimate.
+dissenter's initial estimate. The modal estimate used in this comparison is the
+terminal mode, consistent with the adoption measure of §5.6. Because that value is
+determined after communication, the comparison cannot establish that agents
+selected an estimate on account of its accuracy; it can only establish whether
+adopters ended on estimates that proved more accurate than their own.
 
 **Table 3 — Adoption according to relative accuracy.**
 
@@ -290,23 +308,25 @@ straightforwardly attributed to initial local reinforcement. Neighbourhood
 composition is not independently assigned, and exposure may change across
 subsequent rounds. Full results are reported in Appendix D.4.3 and D.4.4.
 
-Taken together, the analyses leave the mechanism of discrete adoption unresolved.
-The improvement in population accuracy may partly reflect the accuracy of estimates
-already prevalent within the population, rather than an improved capacity to
-evaluate competing estimates.
+Taken together, these analyses leave the mechanism of discrete adoption
+unresolved. The accuracy gains observed in the connected arms do not establish
+preferential selection of more accurate estimates, and the association between
+initial local exposure and subsequent adoption is inconsistent across arms. The
+findings document convergence without identifying the process through which
+particular estimates become focal.
 
 ## 5.8 Temperature and persona-induced heterogeneity
 
-Under identical prompts, median CV is zero at every non-zero temperature. The
-temperature-zero cell contains a single agent, so dispersion is undefined there
-rather than zero (§4.3). Distinct personas
+Under identical prompts, median initial CV in the severed arm is zero at each of
+the four non-zero temperatures. The temperature-zero cell contains a single agent,
+so dispersion is undefined there rather than zero (§4.3). Distinct personas
 increase median dispersion to approximately 8–18%. Temperature nevertheless
 introduces some variation: twelve of the forty-eight non-zero-temperature severed
 identical-prompt cells exhibit non-zero initial dispersion, and the share rises
 with temperature — every one of the twelve cells at 0.3 is unanimous, against
-nine at 0.5, eight at 0.7 and seven at 1.0. Within the conditions
-examined, personas are a more effective source of heterogeneity than temperature
-alone, although temperature is not inert.
+nine at 0.5, eight at 0.7 and seven at 1.0. Within the conditions examined,
+assigning distinct personas produces greater initial numerical heterogeneity than
+increasing sampling temperature alone.
 
 ## 5.9 Implications for model monoculture
 
@@ -317,7 +337,7 @@ not isolate the contribution of shared model parameters. Apparent collective
 agreement must therefore be interpreted relative to the initial distribution of
 estimates.
 
-## 5.10 The contamination control
+## 5.10 The contamination-control comparison
 
 Initial persona-cell dispersion is approximately twice as high on Fermi items as on
 Lorenz items. However, the stronger prediction that dispersion would remain stable
@@ -355,8 +375,9 @@ Excluding L6 reduces mean WOA substantially across the registered arms, while th
 medians remain zero. These cases illustrate how seed placement affects the
 interpretation of movement towards a claim (Appendix D.5).
 
-These are problems of claim selection rather than of measurement, and §7.3
-describes how a confirmatory experiment would address them.
+A confirmatory experiment should select planted claims using a separate calibration
+sample and avoid values that agents frequently generate without exposure. This
+revision is incorporated into the proposed confirmatory design in §7.3.
 
 ## 5.13 Limitations
 
@@ -365,10 +386,10 @@ per arm. Between-run variance cannot be estimated. The live − replay contrast
 combines differences in reciprocity, message content and exposure to the planted
 claim, while the contamination control cannot separate recall from item difficulty.
 
-The direct-exposure probe and the analyses of discrete adoption, accuracy and local
-exposure were specified after observing the registered experimental data. Their
-findings remain exploratory. The implications of these limitations are considered in
-Chapter 7.
+The direct-exposure probe, the comparison against the observed-data averaging null,
+and the analyses of discrete adoption, accuracy and local exposure were developed
+after observing the registered experimental data. Their findings remain exploratory.
+The implications of these limitations are considered in Chapter 7.
 
 # 6. Results
 
@@ -652,8 +673,8 @@ The difference in mean Weight of Advice between ring 1 and the rings beyond it i
 Marginal, and reported as marginal.
 
 The difference grows when the items whose planted claim coincides with commonly
-generated estimates are excluded. Excluding F5 and F6 gives +0.060 (p = 0.032);
-excluding L6 as well gives +0.082 (p = 0.004). §5.12 discusses these exclusions
+generated estimates are excluded. Excluding F5 and F6 gives +0.066 (p = 0.032);
+excluding L6 as well gives +0.090 (p = 0.004). §5.12 discusses these exclusions
 and what they imply.
 
 **Table 11 — Answers coinciding exactly with the planted value.**
