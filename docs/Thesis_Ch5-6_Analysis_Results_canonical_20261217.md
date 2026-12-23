@@ -436,6 +436,9 @@ seeded agent are excluded. An agent-item is classified as having moved if its
 final answer differs from its initial answer. The measure includes all
 agent-items with at least two rounds, including those for which Weight of Advice
 is undefined because the planted claim coincides with the initial estimate.
+*Moved* is a share of all agent-items; *Exactly zero* and *Negative* refer only to
+the agent-items whose Weight of Advice is defined, so the first two shares do not
+sum to one.
 
 | Arm | Agent-items | WOA defined | Median | Mean | Moved | Exactly zero | Negative |
 |---|---:|---:|---:|---:|---:|---:|---:|
