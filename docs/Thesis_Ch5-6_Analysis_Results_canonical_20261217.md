@@ -315,12 +315,11 @@ answers.
 
 ## 5.11 Comparison with human estimates
 
-The median initial agent estimate is closer to the truth than the human aggregate
-on four of the six Lorenz items using absolute log distance, and on three using
-absolute ratio distance (§6.8). The count is unchanged when the agent median is
-compared with the human median rather than the geometric mean. Differences in
-population composition, initial agreement and aggregation nevertheless limit the
-comparability of the two sets of results.
+The median initial agent estimate is closer to the truth than the human geometric
+mean on four of the six Lorenz items using absolute log distance, and on three
+using absolute ratio distance. The four-of-six result also holds when comparing
+agent and human medians (§6.8). Differences in population composition and initial
+agreement limit the interpretation of this comparison.
 
 ## 5.12 Implications for the experimental design
 
@@ -387,9 +386,9 @@ remains intact (§4.3).
 I exclude this cell from comparative analyses because its population size and
 exposure conditions differ across arms.
 
-With the exception of Table 11, the tables below exclude this degenerate cell,
-reducing the number of agent-items in the severed and replay arms from 2,604 to
-2,592. The seeded agent in the live arm is also excluded from the Weight of
+Except for the descriptive comparisons in Tables 11 and 12, the outcome tables
+below exclude this degenerate cell, reducing the number of agent-items in the
+severed and replay arms from 2,604 to 2,592. The seeded agent in the live arm is also excluded from the Weight of
 Advice analysis, leaving 2,484 agent-items. Table 11 counts individual response
 rows rather than agent-items. It excludes the seeded agent but retains the
 degenerate cell, giving a denominator of 13,800 for the live arm against 14,400
@@ -424,8 +423,6 @@ agent-items whose final estimate differs from their initial estimate rises from
 defined WOA, the proportion at exactly zero falls from 98.7% to 78.7% and 66.5%,
 respectively. Since more than half of the defined observations in each arm remain
 at zero, these differences are not reflected in median WOA.
-More than half of the observations in each arm sit at zero, so the median sits
-there too.
 
 Mean Weight of Advice also rises across the three arms, from 0.0060 to 0.0097 and
 0.0182. In the severed arm, eight agent-items, all on L6, have a value greater
@@ -434,9 +431,9 @@ observations.
 
 ## 6.3 Estimates of the registered arm contrasts
 
-**Table 6 — The three registered contrasts.** Bootstrap intervals at the 90%
-level, based on 10,000 resamples of agent-items. That level corresponds to two
-one-sided tests at α = .05.
+**Table 6 — Estimates of the three registered contrasts.** Descriptive 90%
+bootstrap intervals based on 10,000 resamples of agent-items. These intervals do
+not account for within-run dependence (§6.3.1).
 
 | Contrast | Median | 90% CI | Mean | 90% CI |
 |---|---:|---|---:|---|
@@ -465,8 +462,9 @@ descriptive rather than as substitutes for run-level inference.
 
 Ten runs per arm were registered and one was conducted (Appendix B, deviation 9).
 As an approximation, the contrasts are recalculated on the nine non-degenerate
-temperature × heterogeneity cells common to all three arms. Each cell contains 24
-agents and is paired with its counterpart in the other arms. These cells are not
+temperature × heterogeneity cells common to all three arms. Each cell is paired
+with its counterpart in the other arms. The instantiated populations contain 24
+agents per cell, with the seeded agent excluded from the live WOA analysis. These cells are not
 independent replications of one condition, since they differ in temperature and
 prompt condition.
 
@@ -566,12 +564,11 @@ separately, for reasons illustrated in §6.6.1.
 | *probe* | *Lorenz* | *9.1%* | *7.0%* | — | — | — |
 | | *Fermi* | *16.4%* | *11.9%* | — | — | — |
 
-Dispersion in the severed arm is close to stable on Fermi items and falls
+Dispersion in the severed arm remains broadly stable on Fermi items and falls
 modestly on Lorenz items, from 8.8% to 6.5%. Both networked arms converge
-substantially further, on both families. On Lorenz items the median in the live
-arm reaches 0.1% by round 4, at which point the estimates of the 23 subject
-agents are nearly identical. Fermi items fall by roughly two thirds, and
-appreciable variation remains in the final round.
+substantially further on both families. On Lorenz items, median dispersion in the
+live arm reaches 0.1% by round 4. On Fermi items, dispersion falls by roughly two
+thirds, although appreciable variation remains in the final round.
 
 ![](../thesis-convergence/figures/fig14_dispersion_null.png)
 
@@ -615,12 +612,10 @@ can receive the claim only indirectly.
 
 The difference in mean WOA between ring 1 and the rings beyond it is +0.0556. A
 one-sided permutation test using 10,000 permutations yields p = 0.057. The
-contrast increases when items on which WOA is particularly sensitive to seed
-placement are excluded (§5.12). These comparisons are exploratory and should be
-interpreted in light of dependence within the network.
-
-Excluding F5 and F6 gives +0.066 (p = 0.032); excluding L6 as well gives +0.090
-(p = 0.004). §5.12 discusses these exclusions and what they imply.
+contrast increases to +0.066 (p = 0.032) when F5 and F6 are excluded, and to
++0.090 (p = 0.004) when L6 is also excluded. These comparisons are exploratory
+and should be interpreted in light of dependence within the network. §5.12
+discusses the sensitivity of WOA to seed placement on these items.
 
 **Table 11 — Answers coinciding exactly with the planted value.**
 
@@ -659,7 +654,8 @@ agent estimate and the geometric mean of the human estimates are expressed as
 ratios to the true value, on a logarithmic axis.
 
 The agent figure is the median round-0 estimate in the severed arm, taken across
-all five temperatures and both prompt conditions with no exclusions. The human
+all five temperatures and both prompt conditions with no exclusions, giving 217
+estimates per item. The human
 figures are from Lorenz et al. (2011, Table 1), which reports the arithmetic
 mean, geometric mean and median of the pooled first estimates of 144
 participants.
@@ -673,15 +669,14 @@ distance as the principal measure, because it treats equivalent multiplicative
 overestimation and underestimation symmetrically, and absolute ratio distance as
 a sensitivity comparison.
 
-The count does not depend on the mismatch between a median and a geometric mean.
-Compared instead with the human median, which Table 12 also reports, the agents
-are closer on the same four items.
+The result is not sensitive to the choice between the two reported human
+aggregation statistics. Compared with the human median rather than the geometric
+mean, the agent median is closer to the truth on the same four items.
 
 I treat this comparison as descriptive. The populations differ in their
-composition and degree of initial agreement, and their estimates are aggregated
-differently. The comparison therefore concerns the accuracy of the reported
-aggregate estimates rather than the relative accuracy of individual human and
-model judgements.
+composition and degree of initial agreement. The comparison therefore concerns
+the accuracy of aggregate estimates rather than the relative accuracy of
+individual human and model judgements.
 
 ## 6.9 Kill criteria
 
