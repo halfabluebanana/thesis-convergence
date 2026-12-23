@@ -204,8 +204,8 @@ independent.
 
 The present experiment cannot establish whether discrete adoption arises from
 social reinforcement, informational correction or another process. Its
-contribution is to distinguish these possibilities empirically and identify the
-experimental conditions under which they might be separated.
+contribution is to document the behaviour requiring explanation and identify the
+experimental conditions under which these mechanisms might be distinguished.
 
 Chapter 2 presents the registered hypotheses. Chapter 3 situates the experiment
 within the literature on social influence, collective intelligence and multi-agent
