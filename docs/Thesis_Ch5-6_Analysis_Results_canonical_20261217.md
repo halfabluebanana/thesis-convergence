@@ -567,8 +567,8 @@ separately, for reasons illustrated in §6.6.1.
 Dispersion in the severed arm remains broadly stable on Fermi items and falls
 modestly on Lorenz items, from 8.8% to 6.5%. Both networked arms converge
 substantially further on both families. On Lorenz items, median dispersion in the
-live arm reaches 0.1% by round 4. On Fermi items, dispersion falls by roughly two
-thirds, although appreciable variation remains in the final round.
+live arm reaches 0.1% by round 4. On Fermi items, dispersion falls by roughly
+three quarters, although appreciable variation remains in the final round.
 
 ![](../thesis-convergence/figures/fig14_dispersion_null.png)
 
