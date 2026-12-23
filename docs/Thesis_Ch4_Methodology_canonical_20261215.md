@@ -89,7 +89,7 @@ limitation of such designs: variation in the behaviour of the source group can
 introduce systematic differences between conditions. Independent replications are
 therefore particularly important for estimating the exposure effect.
 
-The planted claim is introduced only in the live arm, where one agent receives an
+I introduce the planted claim only in the live arm, where one agent receives an
 externally specified estimate. Its subsequent transmission depends on
 communication between agents. In the severed and replay arms, Weight of Advice
 measures movement towards a value that agents have not seen. These arms establish
@@ -97,7 +97,7 @@ the extent to which such movement occurs independently of exposure to the claim.
 Dispersion, which does not depend on the planted value, provides a complementary
 measure of the effects of communication.
 
-All three arms were run across the full experimental grid. The pilot contains one
+I ran all three arms across the full experimental grid. The pilot contains one
 sweep per arm rather than the ten independent runs specified in the
 pre-registration (Appendix B, deviation 9).
 
@@ -128,7 +128,7 @@ lower initial dispersion and less revision than the Fermi items. However, the
 families also differ in difficulty, and the design cannot independently identify
 the effects of recall and difficulty.
 
-The planted claim is set at three times the item's anchor. For Lorenz items, the
+I set the planted claim at three times the item's anchor. For Lorenz items, the
 anchor is the published true value. For Fermi items, it is a plausible central
 estimate specified in the task file before data collection.
 
@@ -159,7 +159,7 @@ another round number. On items whose answers cluster on round values, a collisio
 between the claim and the agents' own estimates is therefore predictable rather
 than unlucky.
 
-The anchor is used only to construct the planted claim. Weight of Advice requires
+I use the anchor only to construct the planted claim. Weight of Advice requires
 the planted value and the agent's initial estimate, rather than a known true
 value, allowing both item families to be analysed using the same outcome measure.
 
@@ -175,7 +175,7 @@ agent receives a distinct characterisation before producing its initial estimate
 
 The twenty-four personas are short occupational descriptions fixed in the task
 file before any run — for example, "a retired civil engineer who thinks in orders
-of magnitude" — and are assigned to agents by index, so agent *i* receives the
+of magnitude" — and I assign them to agents by index, so agent *i* receives the
 same persona in every item, temperature and round. Under identical prompts no
 persona line is present at all. Appendix D.8.5 lists them in full.
 
@@ -232,14 +232,14 @@ opportunities. It cannot measure whether separately instantiated agents given
 identical instructions arrive at the same answer, which is a different quantity
 and one this study treats as an outcome rather than an assumption.
 
-The cell is excluded from comparative dispersion analyses. Because the coefficient
+I exclude the cell from comparative dispersion analyses. Because the coefficient
 of variation is calculated with the population standard deviation, a population of
 one has a CV of exactly zero by construction, so that zero reflects the size of the
 population rather than agreement between agents. The live arm retains its full population, because agents there receive
 different neighbourhood inputs — including, for those near the seeded agent, the
 planted claim — despite identical initial prompts.
 
-The model is pinned to a single version throughout the experiment. The
+I pin the model to a single version throughout the experiment. The
 temperature manipulation requires a model and API version that support explicit
 sampling-temperature settings. Reproduction of the experiment therefore depends on
 the pinned configuration, which §4.9 records.
@@ -285,7 +285,7 @@ literature, alongside the empirical distribution.
 
 ### Binary adoption
 
-Binary adoption is retained as a complementary measure rather than the primary
+I retain binary adoption as a complementary measure rather than the primary
 outcome. Coding any revision as adoption fails to distinguish minor numerical
 variation from substantial movement towards the claim. Introducing a minimum
 threshold addresses this problem but makes the resulting adoption rate sensitive
@@ -298,17 +298,17 @@ During harness validation, the adoption rate in one cell decreased from 47% to
 
 ### Edge cases
 
-Three edge cases were specified before data collection:
+I specified three edge cases before data collection:
 
 - When the initial estimate equals the planted claim, WOA is undefined. These
-  observations are excluded from WOA calculations, and exclusion counts are
-  reported.
-- Negative WOA values are retained.
-- WOA values greater than 1 are retained.
+  observations are excluded from WOA calculations, and I report the exclusion
+  counts.
+- I retain negative WOA values.
+- I retain WOA values greater than 1.
 
 The latter two cases are substantively informative because agents may move away
-from or beyond the planted claim. A winsorised specification restricting WOA to
-the unit interval is reported as a sensitivity analysis.
+from or beyond the planted claim. I report a winsorised specification restricting
+WOA to the unit interval as a sensitivity analysis.
 
 A fourth issue emerged during the pilot. When an initial estimate is close to the
 planted claim, a relatively small revision can produce a large WOA because the
@@ -317,7 +317,7 @@ and §5.12.
 
 ### Secondary outcome: Dispersion
 
-Dispersion is measured using the coefficient of variation (CV), calculated with
+I measure dispersion using the coefficient of variation (CV), calculated with
 the population standard deviation across agents within each temperature ×
 heterogeneity × item × round cell:
 
@@ -326,8 +326,8 @@ $$\mathrm{CV}=\frac{\sigma}{\mu}$$
 where $\sigma$ is the population standard deviation and $\mu$ the mean estimate
 within the cell.
 
-The median CV is reported across cells, separately by heterogeneity source and
-item family.
+I report the median CV across cells, separately by heterogeneity source and item
+family.
 
 Dispersion was originally the primary outcome but was superseded on 6 December,
 before data collection. A simulation showed that mechanical averaging could
@@ -354,7 +354,7 @@ value holds a strict majority the mode is the most frequent value, with ties
 broken deterministically, which §5.6 records.
 
 The analysis draws on the distinction between averaging and adoption in Soll and
-Larrick (2009). It is reported separately from the registered outcomes in §5.6,
+Larrick (2009). I report it separately from the registered outcomes in §5.6,
 with the relationship between adoption and relative accuracy examined in §5.7.
 
 Adoption is not coded during data collection. The harness records the underlying
@@ -368,8 +368,8 @@ The three registered analyses use different units of inference.
 **Severed floor.** The unit is the agent. Severed agents cannot influence one
 another through communication, which removes one source of dependence but does not
 establish statistical independence: their estimates may remain correlated because
-they share an underlying model, and each agent is observed repeatedly. The floor
-is reported across temperature, heterogeneity source and adoption threshold.
+they share an underlying model, and each agent is observed repeatedly. I report
+the floor across temperature, heterogeneity source and adoption threshold.
 
 Each agent answers twelve items over successive rounds. The resulting tables count
 agent-items rather than independent agents. Intervals calculated at the agent-item
@@ -404,7 +404,7 @@ experimental conditions rather than between-run sampling uncertainty.
 
 ### Severed floor
 
-Adoption rates across the registered threshold surface are reported with Wilson
+I report adoption rates across the registered threshold surface with Wilson
 intervals, which are preferable to normal-approximation intervals for proportions
 close to zero. They do not correct for dependence between repeated observations on
 the same agent, and the caveat in §4.5 applies to them.
@@ -435,7 +435,7 @@ pilot could detect, which is the relevant comparison (§6.3.1).
 These procedures require independent runs and are not implemented on the pilot.
 Instead, paired differences in cell-level mean WOA are summarised across the nine
 non-degenerate cells using a 90% t-based interval with eight degrees of freedom.
-Cell means are used because the registered cell medians are uniformly zero. The
+I use cell means because the registered cell medians are uniformly zero. The
 resulting intervals are descriptive approximations (§6.3.1).
 
 ### Mechanism analysis
@@ -558,7 +558,7 @@ one record per agent-round-item. Each record contains the numerical estimate,
 previous estimate, true value where available, planted value, raw response text,
 token counts and provider information.
 
-The raw estimates are retained independently of the subsequent coding and
+I retain the raw estimates independently of the subsequent coding and
 estimation procedures, allowing the registered outcomes and sensitivity analyses
 to be reconstructed from the collected data.
 

@@ -104,13 +104,13 @@ rounds. The experiment crosses five sampling temperatures with two prompt
 conditions: identical instructions and distinct personas. All agents are
 instantiated from the same underlying model.
 
-A numerical claim is introduced through one agent in the live network. Its value
-is specified in advance and is intended to lie away from the expected centre of
-the population's estimates. Movement towards this claim is measured using Weight
-of Advice (WOA), the registered primary outcome. Dispersion provides a
+I introduce a numerical claim through one agent in the live network. Its value is
+specified in advance and is intended to lie away from the expected centre of the
+population's estimates. I measure movement towards this claim using Weight of
+Advice (WOA), the registered primary outcome. Dispersion provides a
 complementary measure of agreement across the population.
 
-The experiment is conducted as a pilot, with one run per arm rather than the ten
+I conduct the experiment as a pilot, with one run per arm rather than the ten
 independent runs specified in the registration. The resulting analysis
 distinguishes the registered predictions from exploratory findings developed in
 response to the observed behaviour.

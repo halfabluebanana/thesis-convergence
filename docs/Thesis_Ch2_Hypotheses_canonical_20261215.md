@@ -126,7 +126,7 @@ implications of the reduced number of runs in the pilot are discussed in §4.6.
 
 ## 2.3 Outcomes of the registered hypotheses
 
-The three experimental arms were run on 12 and 15 December 2026. The pilot
+I ran the three experimental arms on 12 and 15 December 2026. The pilot
 contains one run per arm rather than the ten independent runs specified in the
 registration.
 
@@ -142,7 +142,8 @@ predictions. Detailed results and analysis are presented in §6.3 and §5.4.
 The outcome of H1 establishes that the observed floor is considerably smaller than
 anticipated. It does not establish that independent revision is entirely absent.
 
-H2 is reported as not evaluated rather than redefined using a different outcome.
+I report H2 as not evaluated rather than redefining it using a different
+outcome.
 Although dispersion exhibits substantial differences between the arms, replacing
 the registered WOA estimand with dispersion would constitute a different
 hypothesis. The re-specification required for a confirmatory experiment is
