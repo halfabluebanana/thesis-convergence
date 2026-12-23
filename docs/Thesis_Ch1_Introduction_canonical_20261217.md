@@ -71,13 +71,13 @@ communication? Third, what form does convergence take when it occurs?
 
 The form of convergence matters for interpreting what communication contributes
 to a population. A reduction in dispersion may result from individuals combining
-their estimates, or from dissenters adopting an estimate already prevalent within
-the population. In the former case, the resulting judgement incorporates
-numerical contributions from several individuals; in the latter, an existing
-judgement becomes more widely held. Both processes can produce agreement and
-improve accuracy, but neither necessarily demonstrates the aggregation of
-independent information. Distinguishing between them is particularly important in
-populations whose members share an underlying model.
+their estimates, dissenters adopting an estimate already prevalent within the
+population, or agents settling on a new common value. These processes are not
+mutually exclusive, but they differ in what individual judgements contribute to
+the collective outcome. Each can produce agreement and improve accuracy without
+necessarily demonstrating the aggregation of independent information.
+Distinguishing between them is particularly important in populations whose
+members share an underlying model.
 
 ## 1.2 Experimental approach
 
@@ -86,9 +86,10 @@ that vary the communication environment of a population of LLM agents.
 
 In the severed condition, agents repeatedly reconsider their own estimates without
 receiving information from other agents. In the replay condition, agents receive
-recorded estimates from neighbouring agents but cannot influence the subsequent
-content of those recordings. In the live condition, agents participate in
-reciprocal communication through a fixed network.
+recorded estimates drawn from the severed condition, corresponding to their
+neighbours' positions in the network, but cannot influence the subsequent content
+of those recordings. In the live condition, agents participate in reciprocal
+communication through a fixed network.
 
 The severed condition establishes a baseline for independent revision. The replay
 condition introduces exposure without reciprocal exchange, while the live
@@ -117,18 +118,18 @@ response to the observed behaviour.
 ## 1.3 Principal findings
 
 The first notable finding is how little agents revise their estimates
-independently of communication. Severed agents change their answer on fewer than
-2% of the questions they are asked (I consider each agent-and-question pair
-as an *agent-item*). Movement towards the planted claim is
+independently of communication. Severed agents revise their initial estimates in
+fewer than 2% of agent-items, where an *agent-item* denotes an individual agent's
+response trajectory for a given question. Movement towards the planted claim is
 considerably below the registered prediction, and median WOA is zero.
 
-The second is how much agreement precedes communication. Under identical prompts,
-median initial dispersion is zero at each of the four non-zero temperatures
-(0.3, 0.5, 0.7 and 1.0), where all 24 agents were run. Each of the twelve
-questions was asked at those four temperatures, giving 48 combinations. In 36 of
-them, every agent in the severed arm independently returned the same number.
-Distinct personas introduce more variation, but even then roughly three quarters
-of agents answering a given question already give the same estimate at round 0.
+The second is how much agreement precedes communication. In the severed arm, under
+identical prompts, median initial dispersion is zero at each of the four non-zero
+temperatures (0.3, 0.5, 0.7 and 1.0), for which all 24 agents were instantiated.
+Across the 48 item–temperature combinations, all 24 agents independently returned
+the same numerical estimate in 36 (75%). Distinct personas introduce more
+variation, but even then roughly three quarters of agents in a cell — one question
+at one temperature — already hold the same estimate at round 0.
 
 Communication subsequently reduces dispersion in both connected arms. Median WOA,
 however, remains zero. The population becomes more homogeneous without exhibiting
@@ -172,8 +173,8 @@ estimate is presented.
 
 The thesis makes three contributions.
 
-The first concerns the interpretation of agreement in computationally homogeneous
-populations. The experiment documents substantial agreement before communication
+The first concerns the interpretation of agreement in populations drawn from a
+shared model. The experiment documents substantial agreement before communication
 and its subsequent amplification through peer exposure. This distinction is
 important when evaluating multi-agent systems, since an increase in agreement does
 not necessarily indicate an increase in the amount of independent information
