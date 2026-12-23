@@ -93,23 +93,25 @@ I therefore do not interpret the stability observed in the severed arm as a
 general reluctance to revise. The probe does not, however, establish how agents
 respond to competing estimates or successive exchanges.
 
-## 5.4 The hypotheses
+## 5.4 Assessment of the registered hypotheses
 
-H1 predicted severed adoption rates of 10–45%, whereas observed rates range from
-0.29% to 0.50% across the registered WOA thresholds. The prediction is not
-supported.
+H1 predicted severed adoption rates of 10–45% across the registered WOA
+thresholds. Instead, I observe rates of 0.29–0.50%. The severed arm exhibits
+considerably greater stability in the absence of peer exposure than anticipated.
 
-H2 cannot be evaluated because both median-based contrasts are zero, leaving the
-registered ratio undefined.
+I cannot evaluate H2 using the registered estimand. Median WOA is zero in all
+three arms, leaving both the numerator and denominator of the registered ratio at
+zero.
 
-H3 could not be tested as registered because the pilot contains one rather than ten
-independent runs per arm. Although the approximate interval across nine paired
-experimental cells falls within the registered equivalence bounds, these cells do
-not constitute independent run-level replications. Equivalence at the intended unit
-of inference is therefore not established (§6.3.1).
+For H3, the mean-based comparison across nine paired cells is consistent with the
+registered equivalence bounds: the live − replay contrast is +0.0085, with a 90%
+confidence interval of [−0.0596, +0.0766], within the bounds of ±0.10. However,
+with one rather than ten independent runs per arm, I cannot establish equivalence
+at the registered unit of inference (§6.3.1). Nor would equivalence in mean WOA
+necessarily imply equivalence in individual revision behaviour.
 
 I therefore examine differences between the connected arms descriptively through
-dispersion and individual revision.
+dispersion and the distribution of individual revisions.
 
 ## 5.5 Convergence relative to the averaging null
 
