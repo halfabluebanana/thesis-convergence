@@ -79,19 +79,18 @@ specification are discussed in Appendix D.1.
 
 > *Exploratory. Specified on 15 December 2026 (Appendix B, entry 4).*
 
-To distinguish independent stability from a general reluctance to revise, a
-separate probe presents agents with the planted claim as another participant's
-estimate, without introducing a network.
+To distinguish independent stability from a general reluctance to revise, I
+introduce a separate probe in which agents receive the planted claim as another
+participant's estimate, without introducing a network.
 
 Following a single exposure, 51.7% of agent-items revise their initial estimates.
-Of those with a defined Weight of Advice, seven move away from the claim rather
-than towards it. Mean WOA is 0.27 and median WOA is 0.14. The mean falls within the
-20–30% range reported in human advice-taking experiments (§3.2), although the
-experimental settings differ.
+Of those with a defined WOA, seven move away from the claim. Mean WOA is 0.27 and
+median WOA is 0.14. The mean falls within the 20–30% range reported in human
+advice-taking experiments (§3.2), although the experimental settings differ.
 
-The result suggests that the stability observed in the severed arm should not be
-interpreted as a general reluctance to revise. It does not establish how agents
-respond to competing estimates or successive exchanges.
+I therefore do not interpret the stability observed in the severed arm as a
+general reluctance to revise. How agents respond to competing estimates or
+successive exchanges is a separate question.
 
 ## 5.4 The hypotheses
 
@@ -108,7 +107,7 @@ experimental cells falls within the registered equivalence bounds, these cells d
 not constitute independent run-level replications. Equivalence at the intended unit
 of inference is therefore not established (§6.3.1).
 
-Differences between the connected arms are instead examined descriptively through
+I therefore examine differences between the connected arms descriptively through
 dispersion and individual revision.
 
 ## 5.5 Convergence relative to the averaging null
@@ -118,15 +117,15 @@ through mechanical averaging, I construct a null using the agents' round-0
 estimates and the experimental network structure.
 
 In the live null, each agent receives the simulated estimates of its eight lattice
-neighbours. In replay, the feed is reconstructed from the severed log and remains
-independent of simulated revisions. The principal specification assumes total
-deference (w = 1), with agents replacing their estimates with the arithmetic mean
-of the available feed.
+neighbours. In replay, I reconstruct the feed from the severed log, independently
+of simulated revisions. In the principal specification, I assume total deference
+(w = 1): agents replace their estimates with the arithmetic mean of the available
+feed.
 
-The principal dispersion comparison excludes the injected agent from the feed.
-Retaining the planted claim increases simulated live dispersion from 10.7% to
-11.6% in round 1. Removing it therefore favours the null in this comparison by
-excluding an outlying estimate that observed live agents encounter.
+For the principal dispersion comparison, I exclude the injected agent from the
+feed. Retaining the planted claim increases simulated live dispersion from 10.7%
+to 11.6% in round 1. Removing it favours the null in this comparison by excluding
+an outlying estimate that observed live agents encounter.
 
 **Table 1a — Observed convergence and the seed-free averaging null.**
 
@@ -148,7 +147,7 @@ examined, only total deference produces convergence comparable in magnitude to t
 observed. Lower weights yield final dispersion of 2.5–10.8%.
 
 Mechanical averaging under total deference reproduces much of the observed
-reduction in dispersion. This supports the decision to treat dispersion as a
+reduction in dispersion. This supports my decision to treat dispersion as a
 secondary outcome: the magnitude of convergence alone does not establish the
 process producing it.
 
@@ -164,8 +163,8 @@ the terminal modal estimate (§4.4). I refer to this behaviour as *discrete
 adoption*, distinguishing it from the registered binary adoption measure concerning
 movement towards the planted claim.
 
-Adoption under the averaging null is measured against its own simulated terminal
-mode, rather than the observed terminal mode. Removing the seed from the live feed
+Under the averaging null, I measure adoption against its own simulated terminal
+mode rather than the observed terminal mode. Removing the seed from the live feed
 leaves the null adoption rates unchanged.
 
 **Table 2 — Exact modal adoption among initial dissenters.**
@@ -187,9 +186,9 @@ Across the population, the proportion holding the modal value increases from
 approximately 75% to 95.7% in live and 93.8–95.8% in replay, while remaining stable
 in severed.
 
-The pattern persists when cells with tied initial modes are excluded. Restricting
-the analysis to cells with a strict initial majority increases the observed–null
-differences in both connected arms (Appendix D.3).
+The pattern persists when I exclude cells with tied initial modes. When I restrict
+the analysis to cells with a strict initial majority, the observed–null differences
+increase in both connected arms (Appendix D.3).
 
 **The reference estimate is the terminal mode, not the initial one.** The initial
 and terminal modes coincide in every severed cell but differ in 25 of 60 live
@@ -217,14 +216,15 @@ substantially reduce dispersion while median WOA remains zero.
 
 > *Exploratory (Appendix B, entry 8).*
 
-Agents may interpret agreement as evidence that an estimate is correct, or exposure
-to an estimate may act as a retrieval cue. Alternatively, its prevalence may
-contribute to adoption independently of accuracy.
+I consider two possible explanations for discrete adoption: the accuracy of an
+estimate and its prevalence within the population. Agents may interpret agreement
+as evidence of accuracy, encounter an estimate that acts as a retrieval cue, or
+respond to its prevalence independently of its accuracy.
 
 ### Accuracy
 
-The six Lorenz items have published true values, allowing error to be measured as
-absolute log distance, |ln(estimate / truth)|.
+For the six Lorenz items, I measure error as absolute log distance from the
+published true value, |ln(estimate / truth)|.
 
 Mean error among live adopters decreases from 0.549 to 0.373. Population-level
 error also decreases in live and replay, by 0.031 and 0.037 respectively. Modal
@@ -252,15 +252,14 @@ These results provide little evidence of preferential accuracy-based selection
 
 ### Prevalence and reinforcement
 
-Restricting the analysis to strict-majority cells increases the excess adoption
-relative to the averaging null by 5.8 percentage points in replay and 7.5 in live.
+When I restrict the analysis to strict-majority cells, excess adoption relative to
+the averaging null increases by 5.8 percentage points in replay and 7.5 in live.
 This raises the possibility that prevalence contributes to adoption.
 
-Drawing on the literature on social reinforcement (Centola and Macy, 2007), a
-further exploratory analysis examines whether terminal modal adoption is associated
-with the number of neighbours holding the initial modal estimate. Exposure is
-measured using the eight estimates actually received before the first revision.
-Since the initial and terminal modes need not coincide, this analysis concerns
+Drawing on Centola and Macy (2007), I examine whether terminal modal adoption is
+associated with the number of neighbours holding the initial modal estimate. I
+measure exposure using the eight estimates each agent receives before its first
+revision. Since the initial and terminal modes need not coincide, this measures
 exposure to initially prevalent estimates rather than necessarily to the estimate
 eventually adopted.
 
@@ -291,16 +290,16 @@ numerical heterogeneity than temperature alone.
 
 ## 5.9 Implications for model monoculture
 
-The persistence of initial agreement is consistent with concerns about algorithmic
-monoculture (Kleinberg and Raghavan, 2021), although the design does not isolate
-the contribution of shared model parameters. Apparent collective agreement must
+I interpret the persistence of initial agreement in light of Kleinberg and
+Raghavan's (2021) account of algorithmic monoculture, although my design does not
+isolate the contribution of shared model parameters. Apparent collective agreement must
 therefore be interpreted relative to the initial distribution of estimates.
 
 ## 5.10 The contamination-control comparison
 
 Initial persona-cell dispersion is approximately twice as high on Fermi items as on
-Lorenz items. However, the stronger prediction that dispersion would remain stable
-on Lorenz items while decreasing on Fermi items is not supported.
+Lorenz items. However, I find no support for the stronger prediction that
+dispersion would remain stable on Lorenz items while decreasing on Fermi items.
 
 Discrete adoption is more frequent on Lorenz items, particularly in live (73.9%,
 compared with 38.8% on Fermi items). Nevertheless, adoption on Fermi items also
@@ -320,8 +319,7 @@ comparability of the human and agent results.
 
 ## 5.12 Implications for the experimental design
 
-The pilot demonstrates the importance of calibrating planted claims against
-independently generated estimates. On F5, the seed coincides with the initial modal
+The pilot leads me to reconsider how I select planted claims. On F5, the seed coincides with the initial modal
 estimate, making WOA undefined for most severed observations. On L6, eight
 independent revisions move towards the truth but beyond the planted claim,
 producing WOA values greater than one despite the absence of exposure.
@@ -330,20 +328,20 @@ Excluding L6 reduces mean WOA substantially across the registered arms, while th
 medians remain zero. These cases illustrate how seed placement affects the
 interpretation of movement towards a claim (Appendix D.5).
 
-A confirmatory experiment should select planted claims using a separate calibration
-sample and avoid values that agents frequently generate without exposure. This
-revision is incorporated into the proposed confirmatory design in §7.3.
+For the confirmatory experiment, I propose selecting planted claims using a
+separate calibration sample and avoiding values that agents frequently generate
+without exposure (§7.3).
 
 ## 5.13 Limitations
 
-The study examines one model, twelve items, a fixed network and one run per arm.
-Between-run variance cannot be estimated. The live − replay contrast does not
+I examine one model, twelve items and a fixed network, with one run per arm. I
+therefore cannot estimate between-run variance. The live − replay contrast does not
 isolate reciprocity, and the contamination-control comparison cannot distinguish
 recall from item difficulty.
 
 The probe, the observed-data averaging comparison, and the analyses of discrete
-adoption, accuracy and local exposure remain exploratory. Their implications are
-considered in Chapter 7.
+adoption, accuracy and local exposure remain exploratory. I consider their
+implications in Chapter 7.
 
 # 6. Results
 
