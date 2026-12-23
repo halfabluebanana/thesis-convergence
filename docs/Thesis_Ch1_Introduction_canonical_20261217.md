@@ -99,10 +99,16 @@ alone, since the conditions also differ in the origin of their messages and
 exposure to the planted claim. These differences are discussed in Chapter 4.
 
 The task follows the numerical estimation procedure used by Lorenz et al. (2011).
-Agents answer twelve estimation questions across an initial round and four revision
-rounds. The experiment crosses five sampling temperatures with two prompt
-conditions: identical instructions and distinct personas. All agents are
-instantiated from the same underlying model.
+Agents answer twelve estimation questions: six drawn from the Lorenz study, for
+which published true values and published human estimates are available, and six
+Fermi questions without published answers. The Fermi items serve as a check on
+whether agreement between agents reflects retrieval of previously encountered
+figures rather than estimation.
+
+Agents produce an initial estimate followed by four rounds of revision. The
+experiment crosses five sampling temperatures with two prompt conditions:
+identical instructions and distinct personas. All agents are instantiated from
+the same underlying model.
 
 I introduce a numerical claim through one agent in the live network. Its value is
 specified in advance and is intended to lie away from the expected centre of the
@@ -153,6 +159,14 @@ initial majority.
 The population thus converges on a common value, rather than on the externally
 introduced claim. Some of these revisions amplify agreement already present at
 round 0 while others settle on a value no agent held initially.
+
+The two item families differ. Fermi items, which have no published answers, begin
+at roughly twice the dispersion of the Lorenz items, and discrete adoption is less
+frequent on them: 38.8% in the live arm, against 73.9% on Lorenz items. Adoption on
+Fermi items nevertheless exceeds the averaging null in both connected arms, and
+dispersion on Lorenz items falls further rather than less, which retrieval alone
+does not predict. Because the two families also differ in difficulty, the
+comparison narrows the retrieval explanation without excluding it.
 
 Whether this behaviour reflects correction, retrieval or conformity remains
 unclear. Collective accuracy improves modestly on items with known true values,
