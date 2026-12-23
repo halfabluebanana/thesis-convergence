@@ -123,12 +123,12 @@ as an *agent-item*). Movement towards the planted claim is
 considerably below the registered prediction, and median WOA is zero.
 
 The second is how much agreement precedes communication. Under identical prompts,
-median initial dispersion is zero at each of the four non-zero temperatures,
-where all 24 agents were run. Each of the twelve questions was asked at those
-four temperatures, giving 48 combinations; in 36 of them, every agent returned
-exactly the same number. Distinct personas introduce more variation, but even
-then roughly three quarters of the agents answering a given question already give
-the same estimate at round 0.
+median initial dispersion is zero at each of the four non-zero temperatures
+(0.3, 0.5, 0.7 and 1.0), for which all 24 agents were instantiated. Across the 48
+item–temperature combinations in the severed arm, all 24 agents independently
+returned the same numerical estimate in 36 (75%). Distinct personas introduce
+more variation, but even then roughly three quarters of agents answering a given
+question already give the same estimate at round 0.
 
 Communication subsequently reduces dispersion in both connected arms. Median WOA,
 however, remains zero. The population becomes more homogeneous without exhibiting
