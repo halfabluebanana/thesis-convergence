@@ -344,10 +344,13 @@ estimate within a cell and need not constitute a strict majority. Ties are
 resolved deterministically, to the value held by the lowest-indexed agent among
 those tied, and §5.6 examines the sensitivity of the results to modal selection.
 
-For the averaging null, I apply the same definition using the simulated terminal
-mode. This allows me to compare the frequency of convergence on exact common
-values without requiring the observed and simulated populations to converge on the
-same estimate.
+For the averaging null — the simulation built after data collection from the
+agents' own round-0 estimates and the lattice, in whose principal specification
+each simulated agent replaces its estimate with the mean of those its neighbours
+show it (§5.5), and not the pre-registration simulation described above — I apply
+the same definition using the simulated terminal mode. This allows me to compare
+the frequency of convergence on exact common values without requiring the observed
+and simulated populations to converge on the same estimate.
 
 The analysis draws on the distinction between averaging and adoption in Soll and
 Larrick (2009). I report it separately from the registered outcomes in §5.6,

@@ -144,9 +144,11 @@ substantial movement towards the planted claim.
 
 To examine whether this convergence requires an explanation beyond numerical
 aggregation, I construct a mechanical averaging null using the observed initial
-estimates and network structure. Averaging reproduces much of the observed
-reduction in dispersion. The magnitude of convergence alone is therefore
-insufficient to establish how agents respond to peer information.
+estimates and network structure, in which each simulated agent replaces its
+estimate with the mean of the estimates its neighbours show it. Averaging
+reproduces much of the observed reduction in dispersion. The magnitude of
+convergence alone is therefore insufficient to establish how agents respond to
+peer information.
 
 An exploratory analysis of individual revisions reveals a more distinctive
 pattern. Initial dissenters (agents whose initial estimate differs from the
