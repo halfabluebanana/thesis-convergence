@@ -508,11 +508,12 @@ finer ordering of events within a round. A continuous-time model would consequen
 need to account for numerous tied event times without the benefit of additional
 temporal information.
 
-The registered mechanism analysis instead uses a discrete-time hazard model with a
-complementary log-log link. Its outcome concerns the timing of adoption rather than
-the magnitude of revision measured by WOA. Agents contribute observations for the
-rounds during which they remain at risk of first adoption, with exposure
-represented by the number of neighbours who have previously adopted.
+The registered mechanism analysis instead specifies a discrete-time hazard model
+with a complementary log-log link. Its outcome concerns the timing of adoption
+rather than the magnitude of revision measured by WOA. Agents contribute
+observations for the rounds during which they remain at risk of first adoption,
+with exposure represented by the number of neighbours who have previously adopted.
+The model is not fitted in any arm of the pilot; Appendix D.1.1 gives the reasons.
 
 This analysis is supplementary to the registered arm contrasts. It examines the
 temporal relationship between network exposure and adoption rather than whether the
