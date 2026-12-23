@@ -577,8 +577,9 @@ relationship is more pronounced in replay, where rates increase from approximate
 31% to 68%. Fermi items exhibit greater variation across bands, including
 non-monotonic patterns and relatively small denominators.
 
-**Table D.12 — Adoption by initial distance from the modal estimate.** Distance is
-|ln(own estimate / modal estimate)|. Mean exposure is reported alongside each band.
+**Table D.12 — Adoption by initial distance from the modal estimate.** Distance
+is |ln(own estimate / modal estimate)|. Mean exposure is reported alongside each
+band.
 
 | Arm | Distance band | n | Observed | Null | Mean exposure |
 |---|---|---:|---:|---:|---:|

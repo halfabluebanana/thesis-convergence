@@ -144,12 +144,24 @@ def split_exhibits(text, bucket, label):
         line = lines[i]
 
         # A figure: the image line, plus a bold caption paragraph after it.
+        # The caption sits after a blank line, so step over that to reach it;
+        # without this the caption stays in the chapter and the figure moves to
+        # the back on its own.
         if line.startswith("!["):
             block = [line]
             i += 1
             while i < len(lines) and lines[i].strip():
                 block.append(lines[i])
                 i += 1
+            j = i
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            if j < len(lines) and lines[j].lstrip().startswith("**Figure"):
+                block.append("")
+                while j < len(lines) and lines[j].strip():
+                    block.append(lines[j])
+                    j += 1
+                i = j
             bucket.append((label, "\n".join(block)))
             continue
 
@@ -167,7 +179,10 @@ def split_exhibits(text, bucket, label):
             if j >= 0 and out[k + 1].lstrip().startswith("**Table"):
                 caption = out[k + 1:j + 1]
                 del out[k + 1:]
-            block = list(caption)
+            # The blank line after the caption has to be kept. Without it
+            # pandoc reads the caption, the header row and every data row as
+            # one paragraph, and the table comes out as text full of pipes.
+            block = list(caption) + [""] if caption else []
             while i < len(lines) and lines[i].startswith("|"):
                 block.append(lines[i])
                 i += 1
