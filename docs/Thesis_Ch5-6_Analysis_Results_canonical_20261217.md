@@ -281,8 +281,8 @@ observed adoption patterns. The mechanism of discrete adoption remains unresolve
 
 Under identical prompts, median initial CV in the severed arm is zero at each of
 the four non-zero temperatures. The temperature-zero identical-prompt condition
-contains a single agent, so its CV is mechanically zero and does not provide
-evidence of agreement between agents (§4.3).
+contains a single agent, so its CV is mechanically zero rather than a measure of
+agreement (§4.3).
 
 Temperature nevertheless introduces some variation: all twelve cells at 0.3 are
 unanimous, compared with nine at 0.5, eight at 0.7 and seven at 1.0. Distinct
