@@ -225,7 +225,7 @@ differences in both connected arms (Appendix D.3).
 
 **The reference estimate is the terminal mode, not the initial one.** The initial
 and terminal modes coincide in every severed cell but differ in 25 of 60 live
-cells. In 13 of those cells the terminal mode was held by no agent at round 0.
+cells. In 13 of those cells, the terminal mode was held by no agent at round 0.
 Roughly a fifth of the live adoptions counted above therefore land on a value that
 was not present initially (Appendix D.3). Discrete adoption describes convergence
 on a common terminal value rather than, necessarily, on a pre-existing estimate.
@@ -298,10 +298,13 @@ Restricting the analysis to strict-majority cells increases the excess adoption
 relative to the averaging null by 5.8 percentage points in replay and 7.5 in live.
 This raises the possibility that prevalence contributes to adoption.
 
-Following Centola and Macy (2007), a further exploratory analysis examines whether
-adoption is associated with the number of neighbours holding the initial modal
-estimate. Exposure is measured using the eight estimates actually received before
-the first revision.
+Drawing on the literature on social reinforcement (Centola and Macy, 2007), a
+further exploratory analysis examines whether terminal modal adoption is associated
+with the number of neighbours holding the initial modal estimate. Exposure is
+measured using the eight estimates actually received before the first revision.
+Since the initial and terminal modes need not coincide, this analysis concerns
+exposure to initially prevalent estimates rather than necessarily to the estimate
+eventually adopted.
 
 Initial local exposure is positively associated with subsequent adoption in replay
 (Spearman's ρ = 0.278, n = 351), but not in live (ρ = −0.017, n = 340). Neither arm
