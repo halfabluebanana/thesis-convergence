@@ -529,8 +529,6 @@ independent populations. Their results motivate the use of bootstrap-based
 inference but do not establish its validity for the particular hazard specification
 registered here, nor do they compensate for the absence of independent
 replications.
-**This source is cited from its standing in the literature rather than from a
-reading of it, and must be read before the power appendix is final.**
 
 The registered mechanism analysis uses a wild cluster bootstrap at the run level.
 The arm contrasts use run-level permutation and equivalence tests, as specified in
