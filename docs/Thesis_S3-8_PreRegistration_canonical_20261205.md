@@ -301,7 +301,9 @@ defensible, but it discards cells that could still support the comparison.
 
 Stating the criterion this way also resolves an inconsistency. Until 5 December
 the criterion was coded against the binary adoption grid, which became a
-robustness measure on 1 December when Weight of Advice was made primary. A
+robustness measure on 1 December, when the median was fixed as the leading
+Weight of Advice statistic. Weight of Advice itself replaced dispersion as the
+primary outcome on 6 December (Appendix B, entry 1). A
 pre-registration whose stopping rule runs on a secondary measure invites exactly
 the question it exists to prevent. The binary grid is still computed and printed
 as a diagnostic; nothing branches on it.
