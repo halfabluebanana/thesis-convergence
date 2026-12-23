@@ -204,19 +204,24 @@ from the live feed leaves both null adoption rates unchanged, at 10.3% in live a
 | Replay, strict majority | 107/207 (51.7%) | 42/207 (20.3%) | +31.4pp |
 | Live, strict majority | 137/205 (66.8%) | 25/205 (12.2%) | +54.6pp |
 
-Exact modal adoption occurs considerably more frequently in the observed connected
-arms than under mechanical averaging. The live adoption rate is approximately five
-and a half times that of its null, and the replay rate approximately two and a half
-times. No initial dissenter adopts the modal estimate in the severed arm.
+Among initial dissenters, exact modal adoption occurs in 57.4% of cases in live
+and 42.7% in replay, compared with 10.3% and 17.1% respectively under mechanical
+averaging. The observed rates are approximately five and a half times the null rate
+in live and two and a half times in replay. No initial dissenter adopts the terminal
+modal estimate in the severed arm.
+
+Adoption under the null is measured against the null's own simulated terminal mode,
+recomputed from the simulated estimates in each cell. The comparison therefore asks
+whether mechanical averaging produces convergence on an exact common value of its
+own, not whether it reproduces the particular value the observed agents reached.
 
 Across the population, the proportion holding the modal value increases from
 approximately 75% to 95.7% in live and 93.8–95.8% in replay, while remaining stable
 in severed.
 
-The result is not attributable to the selection of tied modes. Excluding the seven
-tied-mode cells has little effect on the observed–null differences. Restricting the
-analysis to cells with a strict initial majority increases these differences in both
-connected arms (Appendix D.3).
+The pattern persists when cells with tied initial modes are excluded. Restricting
+the analysis to cells with a strict initial majority increases the observed–null
+differences in both connected arms (Appendix D.3).
 
 **The reference estimate is the terminal mode, not the initial one.** The initial
 and terminal modes coincide in every severed cell but differ in 25 of 60 live
@@ -263,13 +268,13 @@ error also decreases in live and replay, by 0.031 and 0.037 respectively. Modal
 estimates are already relatively accurate before communication, with an initial
 error of 0.409 log units.
 
-If adoption reflects preferential selection of more accurate estimates, adoption
-should be more frequent when the modal estimate is closer to the truth than the
-dissenter's initial estimate. The modal estimate used in this comparison is the
-terminal mode, consistent with the adoption measure of §5.6. Because that value is
-determined after communication, the comparison cannot establish that agents
-selected an estimate on account of its accuracy; it can only establish whether
-adopters ended on estimates that proved more accurate than their own.
+To examine the relationship between adoption and accuracy, I compare adoption
+rates according to whether the terminal modal estimate is closer to the truth than
+the dissenter's initial estimate. The reference is the terminal mode, consistent
+with the adoption measure in §5.6. Because this value is determined after
+communication, the comparison is retrospective: it describes whether adoption is
+more frequent when the eventual modal estimate is more accurate, but cannot
+establish whether accuracy motivates the revision.
 
 **Table 3 — Adoption according to relative accuracy.**
 
@@ -279,8 +284,8 @@ adopters ended on estimates that proved more accurate than their own.
 | Live | 70.8% (n = 89) | 76.9% (n = 91) | −6.1pp |
 | *Probe* | *11.7% (n = 77)* | *40.4% (n = 109)* | *−28.7pp* |
 
-The observed differences have the opposite sign in every arm, although their
-magnitude and uncertainty vary. Neither connected-arm difference is clearly
+Adoption is less frequent when the reference estimate is closer to the truth in
+all three comparisons, although neither connected-arm difference is clearly
 distinguishable from zero under the reported comparisons. The probe differs in
 presenting a single planted claim rather than a distribution of peer estimates.
 
@@ -318,8 +323,9 @@ particular estimates become focal.
 ## 5.8 Temperature and persona-induced heterogeneity
 
 Under identical prompts, median initial CV in the severed arm is zero at each of
-the four non-zero temperatures. The temperature-zero cell contains a single agent,
-so dispersion is undefined there rather than zero (§4.3). Distinct personas
+the four non-zero temperatures. The temperature-zero identical-prompt condition
+contains a single agent, so its CV is mechanically zero and does not provide
+evidence of agreement between agents (§4.3). Distinct personas
 increase median dispersion to approximately 8–18%. Temperature nevertheless
 introduces some variation: twelve of the forty-eight non-zero-temperature severed
 identical-prompt cells exhibit non-zero initial dispersion, and the share rises
@@ -600,8 +606,9 @@ temperature × heterogeneity × item × round cell, using the population standar
 deviation. The values reported are medians across cells.
 
 The median is 0.0% in the identical-prompt condition in every arm and at every
-round, excluding the temperature-zero cell, where a single agent leaves
-dispersion undefined (§4.3). The analysis below therefore concerns the persona
+round, excluding the temperature-zero identical-prompt cell, whose single agent
+makes its CV mechanically zero rather than evidence of agreement (§4.3). The
+analysis below therefore concerns the persona
 condition. The two are reported
 separately because their distributions barely overlap: identical prompts
 concentrate at zero, personas vary between about 8 and 18%. A pooled median would

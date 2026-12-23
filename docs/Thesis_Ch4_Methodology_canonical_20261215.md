@@ -232,10 +232,10 @@ opportunities. It cannot measure whether separately instantiated agents given
 identical instructions arrive at the same answer, which is a different quantity
 and one this study treats as an outcome rather than an assumption.
 
-The cell is excluded from comparative dispersion analyses. A population of one has
-zero dispersion by construction wherever the coefficient of variation is defined,
-so that zero reflects the size of the population rather than agreement between
-agents. The live arm retains its full population, because agents there receive
+The cell is excluded from comparative dispersion analyses. Because the coefficient
+of variation is calculated with the population standard deviation, a population of
+one has a CV of exactly zero by construction, so that zero reflects the size of the
+population rather than agreement between agents. The live arm retains its full population, because agents there receive
 different neighbourhood inputs — including, for those near the seeded agent, the
 planted claim — despite identical initial prompts.
 
