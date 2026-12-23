@@ -141,13 +141,13 @@ reduction in dispersion. The magnitude of convergence alone is therefore
 insufficient to establish how agents respond to peer information.
 
 An exploratory analysis of individual revisions reveals a more distinctive
-pattern. Rather than producing intermediate estimates at the frequency expected
-under the averaging null, initial dissenters (agents whose initial estimate
-differed from the majority) frequently end on exactly the terminal modal
-estimate of their group — the value that group converges to. This occurs in 57.4% of
-initial dissenters in the live arm and 42.7% in replay, compared with none in the
-severed arm. The pattern persists when groups with tied modes are excluded, and
-when the analysis is restricted to groups with a strict initial majority.
+pattern. Initial dissenters (agents whose initial estimate differed from the
+majority) frequently end on exactly the terminal modal estimate of their group —
+the value that group converges to. This occurs in 57.4% of initial dissenters in
+the live arm and 42.7% in replay, against 10.3% and 17.1% under an averaging
+null, and none in the severed arm. The pattern persists when groups with tied
+modes are excluded and when the analysis is restricted to groups with a strict
+initial majority.
 
 The population thus converges on a common value, rather than on the externally
 introduced claim. Some of these revisions amplify agreement already present at
