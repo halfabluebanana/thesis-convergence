@@ -7,7 +7,7 @@ in date order, every departure from it.*
 
 ---
 
-## B.1 What was registered, and when
+## B.1 What was registered, when
 
 The registered design was fixed on **5 December 2026**. No model call had been
 made on the study grid at that point; the first was on 12 December. The

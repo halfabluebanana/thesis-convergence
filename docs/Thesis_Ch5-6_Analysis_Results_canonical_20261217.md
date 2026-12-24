@@ -25,7 +25,7 @@ rebuilt on measured data.*
 
 ---
 
-# 5. Analysis
+# 5. Analysis and Interpretation
 
 *Draft, 15 December 2026; rewritten 20 December. Detail moved to Appendix D.
 Table numbering: the relative-accuracy table is Table 3, not Table 4 — Table 4 is
@@ -359,7 +359,7 @@ The probe, the observed-data averaging comparison, and the analyses of discrete
 adoption, accuracy and local exposure remain exploratory. I consider their
 implications in Chapter 7.
 
-# 6. Results
+# 6. Experimental results
 
 ## 6.1 The four runs
 
@@ -499,7 +499,7 @@ experimental condition, these intervals indicate the consistency of each contras
 across conditions rather than sampling uncertainty within a given condition
 (§4.5). §5.4 discusses what this approximation can and cannot support for H3.
 
-## 6.4 Robustness: the threshold surface
+## 6.4 Sensitivity to adoption thresholds
 
 **Table 7 — Percentage of agent-items classified as adopters by arm, at each of
 the six pre-registered coding thresholds.** Adoption here means movement towards
@@ -527,7 +527,7 @@ predicted by H1.** Adoption rates fall below the predicted 10–45% at all six
 pre-registered thresholds. A broken axis accommodates the difference between
 observed and predicted rates.
 
-## 6.5 Revision
+## 6.5 Frequency of individual revision
 
 **Table 8 — Severed agent-items whose estimates changed at least once across five
 rounds.**
@@ -692,7 +692,7 @@ composition and degree of initial agreement. The comparison therefore concerns
 the accuracy of aggregate estimates rather than the relative accuracy of
 individual human and model judgements.
 
-## 6.9 Kill criteria
+## 6.9 Assessment of registered stopping criteria
 
 Neither pre-registered kill criterion was triggered.
 

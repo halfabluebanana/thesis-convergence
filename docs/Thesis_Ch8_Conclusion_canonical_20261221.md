@@ -23,7 +23,7 @@ produce better judgements than its individual members. One basis for that premis
 is that those members constitute, in some useful sense, separate sources of
 judgement.
 
-## 8.1 What the experiment found
+## 8.1 Summary of findings
 
 Much of the agreement was present before any agent received information from
 another. Under identical prompts, median dispersion is zero at all four non-zero
@@ -65,7 +65,7 @@ directly, as another participant's answer and with no network, 51.7% of
 agent-items revised in a single round. How these agents respond appears to depend
 on the context in which an estimate reaches them.
 
-## 8.2 The larger issue
+## 8.2 Implications for collective judgement
 
 The results bear on what agreement is taken to mean in populations assembled from
 one model. Twenty-four instances are twenty-four computational agents but not
@@ -91,7 +91,7 @@ among a minority of agents, while the latter does not distinguish between
 different forms of revision. The individual trajectories had to be examined
 directly before the pattern became visible.
 
-## 8.3 The limits of this study
+## 8.3 Limitations of the study
 
 The experiment is a pilot. It uses one model, twelve estimation items, a fixed
 degree-eight ring lattice and one run per arm rather than the ten registered,
@@ -113,7 +113,7 @@ associated with exact convergence more frequently than predicted by mechanical
 averaging. Whether either finding holds for other models, other tasks or other
 topologies is not established here.
 
-## 8.4 Future direction
+## 8.4 Directions for future research
 
 The pilot motivates a confirmatory experiment with revised estimands and
 independent run-level replication, whose design §7.3 sets out in full. Its

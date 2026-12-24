@@ -52,7 +52,7 @@ does not establish it (§2.2; Lakens, 2017).
 distance between an agent's initial estimate and the planted claim that its
 revision covers (§4.4).
 
-## E.2 Terms used in a narrowed sense
+## E.2 Operational terminology
 
 **Agent-item** — One agent's answers on one of the twelve items. Most tables
 count agent-items rather than agents, because each agent is observed twelve times

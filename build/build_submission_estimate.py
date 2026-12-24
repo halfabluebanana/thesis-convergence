@@ -430,6 +430,7 @@ CONTENTS_PAGES = {
     "Chapter 3 — Literature review": "19",
     "Chapter 4 — Data collection and methodology": "42",
     "Chapters 5 and 6 — Analysis and Results": "61",
+    "6   Experimental results": "71",
     "Chapter 7 — Discussion": "79",
     "Chapter 8 — Conclusion": "86",
     "References": "90",
@@ -439,6 +440,13 @@ CONTENTS_PAGES = {
     "Appendix C — Supplementary results": "108",
     "Appendix D — Supplementary analyses": "109",
     "Appendix E — Acronyms and terms": "121",
+}
+
+
+CONTENTS_LABELS = {
+    # The file holds both chapters, so its wrapper heading stands in for
+    # Chapter 5 on the contents page.
+    "Chapters 5 and 6 — Analysis and Results": "5   Analysis and Interpretation",
 }
 
 
@@ -453,10 +461,24 @@ def contents():
     for title, fn in CHAPTERS:
         with open(os.path.join(DOCS, fn)) as f:
             body = strip_draft_note(strip_review_appendix(f.read()))
-        page = CONTENTS_PAGES.get(title, "—")
-        left = re.sub(r"^Chapters? ", "", title).replace(" — ", "   ")
-        lines.append(f"{left}{' ' * max(3, 58 - len(left))}{page}")
+        def entry(label):
+            page = CONTENTS_PAGES.get(label, "—")
+            left = CONTENTS_LABELS.get(
+                label, re.sub(r"^Chapters? ", "", label).replace(" — ", "   "))
+            lines.append(f"{left}{' ' * max(3, 58 - len(left))}{page}")
+
+        entry(title)
+        # Chapters 5 and 6 share a file, so its inner level-one headings get
+        # their own contents lines. The first is the chapter title itself.
+        seen_h1 = False
         for line in body.split("\n"):
+            h1 = re.match(r"^# +(\d+)\. +(.*)", line)
+            if h1:
+                if seen_h1:
+                    lines.append("")
+                    entry(f"{h1.group(1)}   {h1.group(2).strip()}")
+                seen_h1 = True
+                continue
             m = re.match(r"^## +(.*)", line)
             if m:
                 lines.append(f"    {m.group(1).strip()}")

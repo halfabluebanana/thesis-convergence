@@ -573,7 +573,7 @@ I retain the raw estimates independently of the subsequent coding and
 estimation procedures, allowing the registered outcomes and sensitivity analyses
 to be reconstructed from the collected data.
 
-## 4.10 The research questions and their measures
+## 4.10 Research questions and corresponding measures
 
 The three subsidiary questions set out in §1.1 map onto the design as follows.
 
