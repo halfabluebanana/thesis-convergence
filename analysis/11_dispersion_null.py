@@ -545,11 +545,13 @@ for panel, (fam, letter, note) in enumerate([
         ax.plot(rounds, 100 * med, color=ARM_C[arm], marker="o", ms=5, label=arm,
                 markeredgecolor=style.SURFACE, markeredgewidth=1.5)
     ax.set_xticks(rounds)
-    ax.set_ylim(0, 18)
+    ax.set_ylim(0, 20 if fam == "fermi" else 18)
+    ax.set_yticks(range(0, 21, 2))
     ax.set_xlabel("round")
     ax.set_ylabel("median CV across agents (%)")
     ax.set_title(f"{letter}.  The six {fam.capitalize()} items — {note}")
-    ax.legend(loc="upper right")
+    ax.legend(loc="upper right", framealpha=0.9, frameon=True,
+              facecolor=style.SURFACE, edgecolor="none")
     ax.grid(axis="y", alpha=0.6)
 
 axB = axes[2]
@@ -591,7 +593,8 @@ for col, colour in zip(cols, colours):
     bottom += heights
 axC.set_ylabel("dissenting agents at round 0 (%)")
 axC.set_title("D.  What the minority does")
-axC.legend(loc="lower left", fontsize=7.5)
+axC.legend(loc="lower left", fontsize=7.5, frameon=True, framealpha=0.9,
+           facecolor=style.SURFACE, edgecolor="none")
 axC.grid(axis="y", alpha=0.6)
 axC.tick_params(axis="x", labelsize=7)
 
