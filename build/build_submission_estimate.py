@@ -160,6 +160,51 @@ def add_page_numbers(docx):
         out.writestr("word/footer1.xml", FOOTER)
 
 
+def single_space_appendices(docx):
+    """Single-space the appendices, leaving the chapters double-spaced.
+
+    Runs from the first appendix heading to the exhibits section. The
+    chapters and the references keep body spacing.
+    """
+    single = ('<w:spacing w:line="240" w:lineRule="auto" '
+              'w:before="0" w:after="0"/>')
+
+    src = zipfile.ZipFile(docx)
+    items = [(i.filename, src.read(i.filename)) for i in src.infolist()]
+    src.close()
+    with zipfile.ZipFile(docx, "w", zipfile.ZIP_DEFLATED) as out:
+        for name, data in items:
+            if name == "word/document.xml":
+                x = data.decode("utf-8")
+                blocks = re.findall(r"<w:p[ >].*?</w:p>|<w:tbl>.*?</w:tbl>",
+                                    x, re.S)
+
+                def text_of(b):
+                    return "".join(re.findall(r"<w:t[^>]*>(.*?)</w:t>",
+                                              b, re.S)).strip()
+
+                start = end = None
+                for i, b in enumerate(blocks):
+                    t = text_of(b)
+                    if start is None and t.startswith("Appendix A"):
+                        start = i
+                    if start is not None and t == "Tables and figures":
+                        end = i
+                        break
+                if start is not None:
+                    for b in blocks[start:end]:
+                        if b.startswith("<w:tbl"):
+                            continue          # already single-spaced
+                        if "<w:pPr>" in b:
+                            new = b.replace("<w:pPr>", "<w:pPr>" + single, 1)
+                        else:
+                            new = b.replace("<w:p>", "<w:p><w:pPr>" + single
+                                            + "</w:pPr>", 1)
+                        x = x.replace(b, new, 1)
+                data = x.encode("utf-8")
+            out.writestr(name, data)
+
+
 def style_tables_and_captions(docx):
     """Tables in 10pt Helvetica with a bold header row; figures in Georgia.
 
@@ -380,17 +425,20 @@ COVER = "\n\n".join([
 # Pages, so they are only as current as the last pagination run. An entry with
 # no number prints a dash.
 CONTENTS_PAGES = {
-    "Chapter 1 — Introduction and research question": "1",
-    "Chapter 2 — Hypotheses": "7",
-    "Chapter 3 — Literature review": "12",
-    "Chapter 4 — Data collection and methodology": "32",
-    "Chapters 5 and 6 — Analysis and Results": "47",
-    "Chapter 7 — Discussion": "68",
-    "References": "71",
-    "Appendix A — Power and the design effect": "74",
-    "Appendix B1 — Pre-registration": "80",
-    "Appendix C — Supplementary results": "88",
-    "Appendix D — Supplementary analyses": "94",
+    "Chapter 1 — Introduction and research question": "5",
+    "Chapter 2 — Hypotheses": "13",
+    "Chapter 3 — Literature review": "19",
+    "Chapter 4 — Data collection and methodology": "42",
+    "Chapters 5 and 6 — Analysis and Results": "61",
+    "Chapter 7 — Discussion": "79",
+    "Chapter 8 — Conclusion": "86",
+    "References": "90",
+    "Appendix A — Power and the design effect": "94",
+    "Appendix B1 — Pre-registration": "97",
+    "Appendix B2 — Deviations log": "104",
+    "Appendix C — Supplementary results": "108",
+    "Appendix D — Supplementary analyses": "109",
+    "Appendix E — Acronyms and terms": "121",
 }
 
 
@@ -542,6 +590,7 @@ def build():
                     "--resource-path", DOCS,
                     "-o", DOCX, MD], check=True)
     single_space_tables(DOCX)
+    single_space_appendices(DOCX)
     style_tables_and_captions(DOCX)
     add_page_numbers(DOCX)
     return exhibits
