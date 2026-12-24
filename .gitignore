@@ -16,3 +16,14 @@ data/moltbook_events.parquet
 # underscore. Real pilot logs match neither and stay versioned.
 data/floor/smoke*.jsonl
 data/floor/_*.jsonl
+# The analysis repo keeps its own history. Tracked there, not here.
+
+# Word lock files
+~$*
+
+# Derived reading copies, rebuilt from docs/. The script is tracked.
+build/*
+!build/build_reading_copy.py
+!build/build_submission_estimate.py
+!build/build_review_highlights.py
+!build/build_chapter_copy.py
