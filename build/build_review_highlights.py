@@ -92,8 +92,11 @@ def mark(text, added):
         if not stripped or stripped.startswith("|") or stripped not in added:
             out.append(line)
             continue
-        # A heading keeps its hashes outside the span.
-        m = re.match(r"^(#+\s*)(.*)$", line)
+        # A heading keeps its hashes outside the span, and a list item keeps
+        # its bullet or number. Wrapping the marker turns the item into a
+        # paragraph that starts with a literal hyphen, so a changed bullet
+        # loses its bullet and runs into the next one.
+        m = re.match(r"^(\s*(?:#+|[-*+]|\d+\.)\s+)(.*)$", line)
         if m:
             out.append(f"{m.group(1)}[{m.group(2)}]{{{MARK}}}")
         else:
