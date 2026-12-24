@@ -281,9 +281,10 @@ variation from substantial movement towards the claim. Introducing a minimum
 threshold addresses this problem but makes the resulting adoption rate sensitive
 to the selected cutoff.
 
-During harness validation, the adoption rate in one cell decreased from 47% to
-2.8% when the required proportion of movement towards the claim increased from
-0.05 to 0.30. Adoption is therefore reported across the six registered thresholds
+In the synthetic fixture used to validate the harness before data collection, the
+adoption rate in one cell decreased from 47% to 2.8% when the required proportion
+of movement towards the claim increased from 0.05 to 0.30, a seventeen-fold swing
+from a choice with no principled basis (Appendix B). Adoption is therefore reported across the six registered thresholds
 — 0.05, 0.10, 0.20, 0.30, 0.50 and 0.70 — rather than at a single cutoff.
 
 ### Edge cases
