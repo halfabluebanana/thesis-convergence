@@ -18,7 +18,7 @@ chapter**.*
 
 ---
 
-## 7.1 A measured value where the literature carries an assumption
+## 7.1 Prior agreement and the severed baseline
 
 The models this result speaks to all contain a parameter for how far an agent
 stays anchored to its own prior rather than updating toward what it reads.
@@ -63,7 +63,7 @@ establish what these agents do inside a conversation. The live arm does, and
 §5.6 and §5.7 report it: inside a conversation these agents do not weight a
 peer's answer at all, they adopt its exact value.
 
-## 7.2 What the control buys, and what it does not
+## 7.2 The contribution and limitations of the replay control
 
 The identification problem set out in §3.1 is discharged here by construction
 rather than by adjustment. Where observational network studies must separate
