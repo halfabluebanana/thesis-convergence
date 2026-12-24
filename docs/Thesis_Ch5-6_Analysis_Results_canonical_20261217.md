@@ -215,6 +215,18 @@ occurs considerably more frequently than under mechanical averaging. This also
 helps reconcile the registered outcomes: revisions among a minority can
 substantially reduce dispersion while median WOA remains zero.
 
+The two comparisons are best read together. Mechanical averaging reproduces how
+far the population converges while failing to reproduce how it gets there.
+
+![](../thesis-convergence/figures/fig21_magnitude_vs_form.png)
+
+**Figure 6 — What the averaging benchmark reproduces, and what it does not.**
+Both panels show the live arm in the distinct-persona cells. Median dispersion
+falls from 10.7% at round 0 to 1.0% observed against 0.9% under the benchmark,
+while exact adoption among initial dissenters is 57.4% observed against 10.3%.
+The benchmark therefore accounts for the magnitude of convergence but not for the
+frequency with which dissenters arrive at exactly the terminal modal estimate.
+
 ## 5.7 Accuracy and the adoption of modal estimates
 
 > *Exploratory (Appendix B, entry 8).*
@@ -510,7 +522,7 @@ another.
 
 ![](../thesis-convergence/figures/fig13_h1_adoption.png)
 
-**Figure 6 — Observed adoption rates in the severed arm against the range
+**Figure 7 — Observed adoption rates in the severed arm against the range
 predicted by H1.** Adoption rates fall below the predicted 10–45% at all six
 pre-registered thresholds. A broken axis accommodates the difference between
 observed and predicted rates.
@@ -574,7 +586,7 @@ three quarters, although appreciable variation remains in the final round.
 
 ![](../thesis-convergence/figures/fig14_dispersion_null.png)
 
-**Figure 7 — Observed convergence and the averaging null.** Panels A and B show
+**Figure 8 — Observed convergence and the averaging null.** Panels A and B show
 dispersion across rounds for the four arms, separately by item family. Panel C
 compares the two networked arms with the seed-free averaging null described in
 §5.5. Panel D presents the analysis of revisions among dissenting agents
@@ -651,7 +663,7 @@ published values.**
 
 ![](../thesis-convergence/figures/fig12_agent_vs_human.png)
 
-**Figure 8 — Agent and human estimates relative to the true value.** The median
+**Figure 9 — Agent and human estimates relative to the true value.** The median
 agent estimate and the geometric mean of the human estimates are expressed as
 ratios to the true value, on a logarithmic axis.
 

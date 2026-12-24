@@ -275,11 +275,15 @@ literature, alongside the empirical distribution.
 
 ### Binary adoption
 
-I retain binary adoption as a complementary measure rather than the primary
-outcome. Coding any revision as adoption fails to distinguish minor numerical
-variation from substantial movement towards the claim. Introducing a minimum
-threshold addresses this problem but makes the resulting adoption rate sensitive
-to the selected cutoff.
+I retain binary adoption as a complementary measure to examine the proportion of
+agents whose movement towards the planted claim meets or exceeds a specified
+threshold. WOA remains the primary outcome because it preserves information about
+the magnitude and direction of revision.
+
+Coding any revision as adoption fails to distinguish minor numerical variation
+from substantial movement towards the claim. Introducing a minimum threshold
+addresses this problem but makes the resulting adoption rate sensitive to the
+selected cutoff.
 
 In the synthetic fixture used to validate the harness before data collection, the
 adoption rate in one cell decreased from 47% to 2.8% when the required proportion
