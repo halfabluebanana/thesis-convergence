@@ -57,7 +57,7 @@ CHAPTERS = [
 
 
 def make_reference():
-    """A pandoc reference document set to double-spaced 12pt Times."""
+    """A pandoc reference document: double-spaced 12pt Helvetica, all black."""
     base = os.path.join(HERE, "_pandoc_default.docx")
     with open(base, "wb") as f:
         f.write(subprocess.run(
@@ -66,9 +66,13 @@ def make_reference():
 
     spacing = ('<w:spacing w:line="480" w:lineRule="auto" '
                'w:before="0" w:after="0"/>')
-    fonts = ('<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" '
-             'w:cs="Times New Roman"/><w:sz w:val="24"/>'
-             '<w:szCs w:val="24"/>')
+    fonts = ('<w:rFonts w:ascii="Helvetica" w:hAnsi="Helvetica" '
+             'w:cs="Helvetica"/><w:sz w:val="24"/>'
+             '<w:szCs w:val="24"/><w:color w:val="000000"/>')
+    # Headings keep their own sizes and spacing but take the same face, so the
+    # document has one font throughout.
+    heading_font = ('<w:rFonts w:ascii="Helvetica" w:hAnsi="Helvetica" '
+                    'w:cs="Helvetica"/>')
 
     src = zipfile.ZipFile(base)
     with zipfile.ZipFile(REF, "w", zipfile.ZIP_DEFLATED) as out:
@@ -86,10 +90,102 @@ def make_reference():
                     x = re.sub(
                         rf'(<w:style [^>]*w:styleId="{sid}"[^>]*>.*?<w:rPr>)',
                         r"\1" + fonts, x, flags=re.S)
+                for sid in ("Heading1", "Heading2", "Heading3", "Heading4",
+                            "Heading5", "Heading6", "Title", "Subtitle",
+                            "TableCaption", "ImageCaption", "Caption"):
+                    x = re.sub(
+                        rf'(<w:style [^>]*w:styleId="{sid}"[^>]*>.*?<w:rPr>)',
+                        r"\1" + heading_font, x, flags=re.S)
+                # Every colour in the stylesheet goes black. Pandoc's default
+                # headings are blue and the hyperlink style is too.
+                x = re.sub(r'<w:color w:val="(?!000000)[0-9A-Fa-f]{6}"',
+                           '<w:color w:val="000000"', x)
                 data = x.encode("utf-8")
             out.writestr(item, data)
     src.close()
     os.remove(base)
+
+
+FOOTER = (
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+    '<w:p><w:pPr><w:jc w:val="center"/>'
+    '<w:spacing w:line="240" w:lineRule="auto" w:before="0" w:after="0"/>'
+    '</w:pPr>'
+    '<w:r><w:rPr><w:rFonts w:ascii="Helvetica" w:hAnsi="Helvetica"/>'
+    '<w:sz w:val="20"/><w:color w:val="000000"/></w:rPr>'
+    '<w:fldChar w:fldCharType="begin"/></w:r>'
+    '<w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>'
+    '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
+    '<w:r><w:t>1</w:t></w:r>'
+    '<w:r><w:fldChar w:fldCharType="end"/></w:r>'
+    '</w:p></w:ftr>'
+)
+
+
+def add_page_numbers(docx):
+    """Put a centred page number in the footer of the built document.
+
+    Written into the output rather than the reference document, because
+    pandoc does not carry a footer across from a reference file.
+    """
+    rel_id = "rIdFooterPage"
+    src = zipfile.ZipFile(docx)
+    items = [(i.filename, src.read(i.filename)) for i in src.infolist()]
+    src.close()
+
+    with zipfile.ZipFile(docx, "w", zipfile.ZIP_DEFLATED) as out:
+        for name, data in items:
+            if name == "[Content_Types].xml":
+                x = data.decode("utf-8").replace(
+                    "</Types>",
+                    '<Override PartName="/word/footer1.xml" ContentType='
+                    '"application/vnd.openxmlformats-officedocument.'
+                    'wordprocessingml.footer+xml"/></Types>')
+                data = x.encode("utf-8")
+            elif name == "word/_rels/document.xml.rels":
+                x = data.decode("utf-8").replace(
+                    "</Relationships>",
+                    f'<Relationship Id="{rel_id}" Type="http://schemas.'
+                    'openxmlformats.org/officeDocument/2006/relationships/'
+                    'footer" Target="footer1.xml"/></Relationships>')
+                data = x.encode("utf-8")
+            elif name == "word/document.xml":
+                x = data.decode("utf-8")
+                ref = f'<w:footerReference w:type="default" r:id="{rel_id}"/>'
+                if "<w:sectPr" in x:
+                    x = re.sub(r"(<w:sectPr[^>]*>)", r"\1" + ref, x, count=1)
+                data = x.encode("utf-8")
+            out.writestr(name, data)
+        out.writestr("word/footer1.xml", FOOTER)
+
+
+def move_toc_after_cover(docx):
+    """Put the contents page after the cover, not before it.
+
+    Pandoc writes the table of contents as the first thing in the body, which
+    lands it on top of the cover page. It belongs after the cover and before
+    Chapter 1, so it moves to just ahead of the first heading.
+    """
+    src = zipfile.ZipFile(docx)
+    items = [(i.filename, src.read(i.filename)) for i in src.infolist()]
+    src.close()
+    with zipfile.ZipFile(docx, "w", zipfile.ZIP_DEFLATED) as out:
+        for name, data in items:
+            if name == "word/document.xml":
+                x = data.decode("utf-8")
+                m = re.search(r"<w:sdt>.*?</w:sdt>", x, re.S)
+                first_heading = re.search(
+                    r'<w:p>(?:(?!</w:p>).)*?<w:pStyle w:val="Heading1"', x, re.S)
+                if m and first_heading:
+                    toc = m.group(0)
+                    x = x.replace(toc, "", 1)
+                    at = re.search(
+                        r'<w:p>(?:(?!</w:p>).)*?<w:pStyle w:val="Heading1"',
+                        x, re.S).start()
+                    x = x[:at] + toc + x[at:]
+                data = x.encode("utf-8")
+            out.writestr(name, data)
 
 
 def single_space_tables(docx):
@@ -230,8 +326,11 @@ def build():
     subprocess.run(["pandoc", "-f", "markdown", "-t", "docx",
                     "--reference-doc", REF,
                     "--resource-path", DOCS,
+                    "--toc", "--toc-depth=2",
                     "-o", DOCX, MD], check=True)
     single_space_tables(DOCX)
+    move_toc_after_cover(DOCX)
+    add_page_numbers(DOCX)
     return exhibits
 
 
