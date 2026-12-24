@@ -299,7 +299,7 @@ axA.grid(axis="y", alpha=0.6)
 axB = axes[1]
 live = frame[frame.arm == "live"]
 axB.scatter(live.own_err, live.majority_err, s=22,
-            c=[style.C["truth"] if c else style.MUTED for c in live.capitulated],
+            c=[style.C["live"] if c else style.MUTED for c in live.capitulated],
             alpha=0.75, edgecolor=style.SURFACE, linewidth=0.5)
 lim = max(live.own_err.max(), live.majority_err.max()) * 1.05
 axB.plot([0, lim], [0, lim], color=style.MUTED, lw=1.0, ls=":")
@@ -309,8 +309,8 @@ axB.annotate("above the line: the majority\nwas worse than the dissenter",
 axB.set_xlim(0, lim)
 axB.set_ylim(0, lim)
 axB.set_xlabel("dissenter's own error at round 0")
-axB.set_ylabel("error of the majority value")
-axB.set_title("B.  Red capitulated")
+axB.set_ylabel("error of the modal estimate")
+axB.set_title("B.  Orange adopted the modal estimate")
 axB.grid(alpha=0.6)
 
 axC = axes[2]
@@ -327,13 +327,13 @@ alphas = [1.0 if l.endswith("better") else 0.55 for l in labels]
 for x, (height, colour, alpha) in enumerate(zip(heights, colours, alphas)):
     axC.bar(x, height, color=colour, alpha=alpha, width=0.65)
 axC.set_xticks(range(len(labels)))
-axC.set_xticklabels(labels, fontsize=7)
-axC.set_ylabel("capitulated onto the majority value (%)")
-axC.set_title("C.  Better or worse, they join")
+axC.set_xticklabels(labels, fontsize=7.5)
+axC.set_ylabel("adopted the modal estimate (%)")
+axC.set_title("C.  Better or worse, they adopt")
 axC.grid(axis="y", alpha=0.6)
 
-fig.suptitle("What the capitulating agents land on — the six lorenz items "
-             "(exploratory)", y=1.04, fontsize=11.5, color=style.INK)
+fig.suptitle("What the adopting agents land on — the six Lorenz items "
+             "(exploratory)", y=1.04, fontsize=11, color=style.INK)
 fig.tight_layout()
 out = ROOT / "figures" / "fig15_capitulation_target.png"
 fig.savefig(out, bbox_inches="tight")

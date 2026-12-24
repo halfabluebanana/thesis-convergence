@@ -165,7 +165,7 @@ def stability_vs_reproducibility():
             linestyle="-" if solid else (0, (3, 2)),
             zorder=2))
         ax.text(x, 0, label, ha="center", va="center",
-                fontsize=12 if solid else 13,
+                fontsize=12,
                 color=style.INK if solid else style.MUTED,
                 weight="medium" if solid else "normal")
 
@@ -196,7 +196,7 @@ def stability_vs_reproducibility():
         ax.set_ylim(-1.05, 0.95)
         ax.axis("off")
         ax.set_aspect("equal", adjustable="box")
-        ax.text(-0.75, 0.88, title, ha="left", fontsize=9.5,
+        ax.text(-0.75, 0.88, title, ha="left", fontsize=9,
                 color=style.INK, weight="semibold")
         ax.text(-0.75, -0.52, sub, ha="left", va="top", fontsize=7.5,
                 color=style.MUTED)
@@ -237,11 +237,11 @@ def agent_slot_grid():
                 n = 1 if (degenerate and collapses) else 24
                 cell(ax, col * 1.7, row * 1.0, n, degenerate)
             ax.text(-0.22, row * 1.0 + 0.42, t, ha="right", va="center",
-                    fontsize=8.5, color=style.INK2)
+                    fontsize=8, color=style.INK2)
         for col, het in enumerate(["Identical", "Personas"]):
             ax.text(col * 1.7 + 0.75, 5.12, het, ha="center", fontsize=9,
                     color=style.INK2)
-        ax.text(-0.22, 5.52, arms, ha="left", fontsize=9.5, color=style.INK,
+        ax.text(-0.22, 5.52, arms, ha="left", fontsize=9, color=style.INK,
                 weight="semibold")
         ax.text(-0.22, -0.55, total, ha="left", fontsize=15, color=style.INK,
                 weight="semibold")
@@ -291,12 +291,12 @@ def live_minus_replay():
                 linewidth=1.2 if present else 0.9,
                 linestyle="-" if present else (0, (3, 2)), zorder=1))
             ax.text(x + 0.59, y + 0.1, text, ha="center", va="center",
-                    fontsize=7.6,
+                    fontsize=7.5,
                     color=style.INK if present else style.MUTED)
 
     for x, lab, colour in [(0.71, "Replay", style.MUTED),
                            (2.01, "Live", ACCENT)]:
-        ax.text(x, 2.72, lab, ha="center", fontsize=10.5, color=colour,
+        ax.text(x, 2.72, lab, ha="center", fontsize=10, color=colour,
                 weight="semibold")
 
     ax.annotate("", xy=(2.68, -0.26), xytext=(2.68, 2.46),

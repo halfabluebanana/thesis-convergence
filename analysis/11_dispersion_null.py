@@ -548,7 +548,7 @@ for panel, (fam, letter, note) in enumerate([
     ax.set_ylim(0, 18)
     ax.set_xlabel("round")
     ax.set_ylabel("median CV across agents (%)")
-    ax.set_title(f"{letter}.  The six {fam} items — {note}")
+    ax.set_title(f"{letter}.  The six {fam.capitalize()} items — {note}")
     ax.legend(loc="upper right")
     ax.grid(axis="y", alpha=0.6)
 
@@ -582,7 +582,7 @@ order = [o for o in order if o in fates.index]
 labels = [o.replace(" — null (w=1)", "\nnull") for o in order]
 cols = ["landed exactly on the majority value", "moved, but not onto it",
         "did not move"]
-colours = [style.C["truth"], style.C["sham"], style.MUTED]
+colours = [style.C["live"], style.C["replay"], style.MUTED]
 bottom = np.zeros(len(order))
 for col, colour in zip(cols, colours):
     heights = np.array([float(fates.loc[o, col].rstrip("%")) for o in order])
@@ -591,12 +591,12 @@ for col, colour in zip(cols, colours):
     bottom += heights
 axC.set_ylabel("dissenting agents at round 0 (%)")
 axC.set_title("D.  What the minority does")
-axC.legend(loc="lower left", fontsize=7)
+axC.legend(loc="lower left", fontsize=7.5)
 axC.grid(axis="y", alpha=0.6)
 axC.tick_params(axis="x", labelsize=7)
 
 fig.suptitle("The averaging null in dispersion units — observed against plain "
-             "averaging over the same wiring", y=1.00, fontsize=11.5,
+             "averaging over the same wiring", y=1.00, fontsize=11,
              color=style.INK)
 fig.tight_layout()
 out = ROOT / "figures" / "fig14_dispersion_null.png"

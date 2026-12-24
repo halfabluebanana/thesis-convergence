@@ -6,14 +6,30 @@ INK = "#0b0b0b"
 INK2 = "#52514e"
 MUTED = "#8a8982"
 
-# categorical slots, assigned in fixed order and never cycled
+# Two hues: dark green for the conditions without reciprocal exchange, orange
+# for the ones with it. Light variants stay inside the same hue so an arm is
+# recognisable by colour family alone. Keys are fixed and never cycled.
 C = {
-    "severed": "#2a78d6",    # 1 blue
-    "connected": "#eb6834",  # 2 orange
-    "sham": "#1baf7a",       # 3 aqua
-    "contrarian": "#eda100", # 4 yellow
-    "human": "#4a3aa7",      # 7 violet
-    "truth": "#e34948",      # 8 red
+    "severed": "#1b5e4b",    # dark green
+    "sham": "#74a892",       # light green — the replay arm
+    "connected": "#e2721f",  # orange — the live arm
+    "contrarian": "#f4b069", # light orange — the exploratory probe
+    "human": "#57564f",      # neutral, so the benchmark is not read as an arm
+    "truth": "#2f2e2b",      # near-ink, for reference lines and thresholds
+}
+# The names the thesis uses, pointing at the same slots.
+C["replay"] = C["sham"]
+C["live"] = C["connected"]
+C["probe"] = C["contrarian"]
+
+# One size scale, so the same kind of text is the same size in every figure.
+FS = {
+    "suptitle": 11,
+    "title": 10,
+    "label": 9,
+    "tick": 8,
+    "annot": 8,
+    "small": 7.5,
 }
 
 def apply():

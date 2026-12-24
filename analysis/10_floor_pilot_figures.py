@@ -82,11 +82,11 @@ def header(fig, title, subtitle):
     height = fig.get_figheight()
     lines = subtitle.split("\n")
     title_y = 1 - 0.30 / height
-    fig.text(0.006, title_y, title, ha="left", va="top", fontsize=12,
+    fig.text(0.006, title_y, title, ha="left", va="top", fontsize=11,
              fontweight="semibold", color=style.INK)
     for i, line in enumerate(lines):
         fig.text(0.006, title_y - (0.30 + i * 0.165) / height, line,
-                 ha="left", va="top", fontsize=8.5, color=style.INK2)
+                 ha="left", va="top", fontsize=8, color=style.INK2)
     band = 0.30 + 0.30 + len(lines) * 0.165 + 0.16
     return [0, 0, 1, 1 - band / height]
 
@@ -137,7 +137,7 @@ def fig_dispersion(rows):
                             textcoords="offset points", xytext=(8, -2),
                             fontsize=8, color=style.INK2, va="center")
 
-        ax.set_title(f"{family} items", loc="left")
+        ax.set_title(f"{family.capitalize()} items", loc="left")
         ax.set_xlabel("temperature")
         ax.set_xticks(temps)
         ax.set_ylim(-1.2, 22)
@@ -156,7 +156,7 @@ def fig_dispersion(rows):
         "Temperature does not disperse the agents; disposition does",
         "Identical prompts hold at exactly zero through temperature 0.5 — 24 independent "
         "instances return the same number — and\nnever exceed "
-        f"{peak_identical:.1f}%, reached on lorenz items only. Personas sit at 8–19% "
+        f"{peak_identical:.1f}%, reached on Lorenz items only. Personas sit at 8–19% "
         "throughout. T=0 identical is omitted:\nit collapses to one agent by design.")
     fig.tight_layout(rect=rect)
     out = FIGURES / "fig10_dispersion.png"
@@ -211,7 +211,7 @@ def fig_round_curve(rows):
              markeredgecolor=style.SURFACE, markeredgewidth=1.8)
     top.annotate("measured floor — 0.000 at every round", (rounds[-1], medians[-1]),
                  textcoords="offset points", xytext=(-6, 12), ha="right",
-                 fontsize=8.5, color=AGENT)
+                 fontsize=8, color=AGENT)
     top.set_ylim(-0.06, 1.02)
     top.set_ylabel("median weight of advice")
     top.set_title("The floor does not rise with rounds", loc="left")
@@ -367,9 +367,9 @@ def fig_h1_adoption(rows):
     for index in (0, len(THRESHOLDS) - 1):
         bottom.annotate(f"{rates[index]:.2f}%", (THRESHOLDS[index], rates[index]),
                         textcoords="offset points", xytext=(0, 11), ha="center",
-                        fontsize=8.5, color=style.INK2)
+                        fontsize=8, color=style.INK2)
     bottom.annotate("measured", (THRESHOLDS[-1], rates[-1]), textcoords="offset points",
-                    xytext=(-6, -16), ha="right", fontsize=8.5, color=AGENT)
+                    xytext=(-6, -16), ha="right", fontsize=8, color=AGENT)
     bottom.set_ylim(0, max(rates) * 1.65)
     bottom.set_yticks([0, 0.25, 0.5, 0.75])
     bottom.set_xlabel("x — share of the distance to the planted claim")
