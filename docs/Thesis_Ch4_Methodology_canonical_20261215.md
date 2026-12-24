@@ -342,12 +342,12 @@ converge. A population may exhibit substantial convergence without moving toward
 the planted claim.
 
 I therefore develop an exploratory measure of discrete adoption after data
-collection. I identify initial dissenters as agents whose round-0 estimates differ
-from the initial modal estimate, and examine whether their final estimates
-coincide exactly with the terminal mode. The mode is the most frequently occurring
-estimate within a cell and need not constitute a strict majority. Ties are
-resolved deterministically, to the value held by the lowest-indexed agent among
-those tied, and §5.6 examines the sensitivity of the results to modal selection.
+collection. Initial dissenters are agents whose round-0 estimates differ from the
+initial modal estimate. I examine whether their final estimates coincide exactly
+with the terminal mode. The mode is the most frequently occurring estimate within
+a cell and need not constitute a strict majority. Ties are resolved
+deterministically, to the value held by the lowest-indexed agent among those
+tied, and §5.6 examines the sensitivity of the results to modal selection.
 
 For the averaging null — the simulation built after data collection from the
 agents' own round-0 estimates and the lattice, in whose principal specification
