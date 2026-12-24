@@ -21,7 +21,7 @@ the grid; "Lorenz flat" spelled out; the round minimum renamed so "floor" means
 only the severed arm; and a plain-English pass across all eight subsections.
 
 ⚠️ **One line in the pre-registration can be used against §4.8's amendment
-date.** §4.8 now states, on her instruction, that the pre-registration was
+date.** §4.8 states that the pre-registration was
 amended once on 6 December when Weight of Advice replaced dispersion. That reads
 consistently if the 5 December file was edited in place and kept its original
 date stamp, which is what the copy on disk looks like: it is dated 5 December and
@@ -688,7 +688,7 @@ can lose Crutchfield's apparatus detail and keep Church's caution, for about
    collective-score argument are both better with the outcome named — but if the
    examiner objects, the fix is to state the contingency and drop the pointer.
 
-## The line you asked for
+## The sentence on the severed arm as a control
 
 It is the last paragraph of §4.1, beginning "It also makes the severed arm a
 stronger control". It deliberately does not name the comparison paper, because

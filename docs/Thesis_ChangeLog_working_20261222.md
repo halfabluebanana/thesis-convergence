@@ -341,8 +341,8 @@ Six entries are additionally cited **without having been read** — Cameron,
 Gelbach & Miller; Church; Crutchfield; DeGroot; Friedkin & Johnsen; Golub &
 Jackson. That is a separate matter from the bibliography, it is about what the
 thesis cites rather than whether the citation is right, and it is recorded in the
-citation checklist. Cameron, Gelbach & Miller remains flagged unread in bold in
-§3.5 by your instruction.
+citation checklist. Cameron, Gelbach & Miller was flagged unread in bold in
+§3.5; that note has since been removed.
 
 ## Decisions only you can make
 
