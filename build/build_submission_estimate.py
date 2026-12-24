@@ -74,28 +74,57 @@ def make_reference():
     heading_font = ('<w:rFonts w:ascii="Helvetica" w:hAnsi="Helvetica" '
                     'w:cs="Helvetica"/>')
 
+    def restyle(block, props, drop_spacing=False):
+        """Put props into a style, replacing what is already there.
+
+        Inserting alongside the existing <w:rFonts> or <w:spacing> leaves two
+        of each in one property set, and the later one wins — which is how the
+        body stayed in pandoc's Cambria while the stylesheet said Helvetica.
+        """
+        block = re.sub(r"<w:rFonts[^>]*/>", "", block)
+        block = re.sub(r"<w:sz w:val=\"\d+\"\s*/>", "", block)
+        block = re.sub(r"<w:szCs w:val=\"\d+\"\s*/>", "", block)
+        if drop_spacing:
+            block = re.sub(r"<w:spacing[^>]*/>", "", block)
+            if "<w:pPr>" in block:
+                block = block.replace("<w:pPr>", "<w:pPr>" + spacing, 1)
+            else:
+                block = block.replace("<w:style ", "<w:style ", 1).replace(
+                    "</w:style>", f"<w:pPr>{spacing}</w:pPr></w:style>", 1)
+        if "<w:rPr>" in block:
+            return block.replace("<w:rPr>", "<w:rPr>" + props, 1)
+        return block.replace("</w:style>", f"<w:rPr>{props}</w:rPr></w:style>", 1)
+
     src = zipfile.ZipFile(base)
     with zipfile.ZipFile(REF, "w", zipfile.ZIP_DEFLATED) as out:
         for item in src.infolist():
             data = src.read(item.filename)
             if item.filename == "word/styles.xml":
                 x = data.decode("utf-8")
-                # Only the body text styles move; headings keep their own
-                # spacing so the measurement is not flattered by tight titles.
+                # The document defaults, which everything inherits from.
+                x = re.sub(r"<w:rPrDefault>.*?</w:rPrDefault>",
+                           f"<w:rPrDefault><w:rPr>{fonts}</w:rPr></w:rPrDefault>",
+                           x, flags=re.S)
+                # Body styles take the face, the size and double spacing.
                 for sid in ("Normal", "BodyText", "FirstParagraph",
                             "Compact", "SourceCode"):
-                    x = re.sub(
-                        rf'(<w:style [^>]*w:styleId="{sid}"[^>]*>.*?<w:pPr>)',
-                        r"\1" + spacing, x, flags=re.S)
-                    x = re.sub(
-                        rf'(<w:style [^>]*w:styleId="{sid}"[^>]*>.*?<w:rPr>)',
-                        r"\1" + fonts, x, flags=re.S)
+                    m = re.search(
+                        rf'<w:style [^>]*w:styleId="{sid}".*?</w:style>',
+                        x, re.S)
+                    if m:
+                        x = x.replace(
+                            m.group(0),
+                            restyle(m.group(0), fonts, drop_spacing=True), 1)
+                # Headings keep their own sizes and spacing, but take the face.
                 for sid in ("Heading1", "Heading2", "Heading3", "Heading4",
                             "Heading5", "Heading6", "Title", "Subtitle",
                             "TableCaption", "ImageCaption", "Caption"):
-                    x = re.sub(
-                        rf'(<w:style [^>]*w:styleId="{sid}"[^>]*>.*?<w:rPr>)',
-                        r"\1" + heading_font, x, flags=re.S)
+                    m = re.search(
+                        rf'<w:style [^>]*w:styleId="{sid}".*?</w:style>',
+                        x, re.S)
+                    if m:
+                        x = x.replace(
+                            m.group(0), restyle(m.group(0), heading_font), 1)
                 # Every colour in the stylesheet goes black. Pandoc's default
                 # headings are blue and the hyperlink style is too.
                 x = re.sub(r'<w:color w:val="(?!000000)[0-9A-Fa-f]{6}"',
@@ -429,7 +458,7 @@ CONTENTS_PAGES = {
     "Chapter 2 — Hypotheses": "13",
     "Chapter 3 — Literature review": "19",
     "Chapter 4 — Data collection and methodology": "42",
-    "Chapters 5 and 6 — Analysis and Results": "61",
+    "5   Analysis and Interpretation": "61",
     "6   Experimental results": "71",
     "Chapter 7 — Discussion": "79",
     "Chapter 8 — Conclusion": "86",
@@ -467,17 +496,22 @@ def contents():
                 label, re.sub(r"^Chapters? ", "", label).replace(" — ", "   "))
             lines.append(f"{left}{' ' * max(3, 58 - len(left))}{page}")
 
-        entry(title)
-        # Chapters 5 and 6 share a file, so its inner level-one headings get
-        # their own contents lines. The first is the chapter title itself.
-        seen_h1 = False
+        heads = re.findall(r"(?m)^# .*", body)
+        # One file holds two chapters behind an unnumbered wrapper. There,
+        # each numbered heading is its own contents line. Everywhere else the
+        # file is one chapter and takes the title from CHAPTERS.
+        split_file = len(heads) > 1 and not re.match(r"^# \d+\. ", heads[0])
+        if not split_file:
+            entry(title)
+        first = True
         for line in body.split("\n"):
             h1 = re.match(r"^# +(\d+)\. +(.*)", line)
             if h1:
-                if seen_h1:
-                    lines.append("")
+                if split_file:
+                    if not first:
+                        lines.append("")
                     entry(f"{h1.group(1)}   {h1.group(2).strip()}")
-                seen_h1 = True
+                    first = False
                 continue
             m = re.match(r"^## +(.*)", line)
             if m:
@@ -595,7 +629,15 @@ def build():
     for title, fn in CHAPTERS:
         with open(os.path.join(DOCS, fn)) as f:
             t = strip_draft_note(strip_review_appendix(f.read()))
-        t = re.sub(r"(?m)^# .*\n", f"# {title}\n", t, count=1)
+        # Chapters 5 and 6 share a file behind an unnumbered wrapper heading.
+        # Drop the wrapper so each is its own chapter rather than a part title
+        # with two chapters under it. Every other file has a single heading,
+        # which takes the chapter title.
+        heads = re.findall(r"(?m)^# .*", t)
+        if len(heads) > 1 and not re.match(r"^# \d+\. ", heads[0]):
+            t = t.replace(heads[0] + "\n", "", 1)
+        else:
+            t = re.sub(r"(?m)^# .*\n", f"# {title}\n", t, count=1)
         t = split_exhibits(t, exhibits, title)
         t = re.sub(r"\n{3,}", "\n\n", t)
         body.append(t)
@@ -619,12 +661,23 @@ def build():
 
 
 def paginate():
+    # A one-second delay is not enough for a document this long: export comes
+    # back "doesn't understand the export message" while the import is still
+    # running. Retry until it takes.
     script = f'''
     tell application "Pages"
       set d to open POSIX file "{DOCX}"
-      delay 1
-      export d to POSIX file "{PDF}" as PDF
+      set ok to false
+      repeat 60 times
+        delay 2
+        try
+          export d to POSIX file "{PDF}" as PDF
+          set ok to true
+          exit repeat
+        end try
+      end repeat
       close d saving no
+      if not ok then error "export never succeeded"
     end tell
     '''
     subprocess.run(["osascript", "-e", script], check=True,
