@@ -160,6 +160,78 @@ def add_page_numbers(docx):
         out.writestr("word/footer1.xml", FOOTER)
 
 
+def style_tables_and_captions(docx):
+    """Tables in 10pt Helvetica with a bold header row; figures in Georgia.
+
+    Both are run-level, so they cannot come from the stylesheet: table cells
+    and captions are ordinary body paragraphs and would otherwise take the
+    12pt body face.
+    """
+    table_run = ('<w:rFonts w:ascii="Helvetica" w:hAnsi="Helvetica" '
+                 'w:cs="Helvetica"/><w:sz w:val="20"/><w:szCs w:val="20"/>'
+                 '<w:color w:val="000000"/>')
+    georgia = ('<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" '
+               'w:cs="Georgia"/><w:color w:val="000000"/>')
+
+    def set_runs(fragment, props, bold=False):
+        """Give every run in this fragment the given properties."""
+        extra = props + ("<w:b/>" if bold else "")
+
+        def fix(m):
+            run = m.group(0)
+            if "<w:rPr>" in run:
+                return run.replace("<w:rPr>", "<w:rPr>" + extra, 1)
+            return run.replace("<w:r>", "<w:r><w:rPr>" + extra + "</w:rPr>", 1)
+
+        return re.sub(r"<w:r>.*?</w:r>", fix, fragment, flags=re.S)
+
+    def fix_table(m):
+        tbl = m.group(0)
+        rows = re.findall(r"<w:tr[ >].*?</w:tr>", tbl, re.S)
+        for i, row in enumerate(rows):
+            tbl = tbl.replace(row, set_runs(row, table_run, bold=(i == 0)), 1)
+        return tbl
+
+    src = zipfile.ZipFile(docx)
+    items = [(i.filename, src.read(i.filename)) for i in src.infolist()]
+    src.close()
+    with zipfile.ZipFile(docx, "w", zipfile.ZIP_DEFLATED) as out:
+        for name, data in items:
+            if name == "word/document.xml":
+                x = data.decode("utf-8")
+                x = re.sub(r"<w:tbl>.*?</w:tbl>", fix_table, x, flags=re.S)
+
+                def fix_caption(m):
+                    para = m.group(0)
+                    text = "".join(re.findall(r"<w:t[^>]*>(.*?)</w:t>",
+                                              para, re.S))
+                    if re.match(r"^Figure [0-9D]", text.strip()):
+                        return set_runs(para, georgia)
+                    return para
+
+                x = re.sub(r"<w:p[ >].*?</w:p>", fix_caption, x, flags=re.S)
+
+                # The contents is one paragraph of ninety-odd lines. At body
+                # spacing it runs to four pages, so it goes single-spaced.
+                single = ('<w:spacing w:line="240" w:lineRule="auto" '
+                          'w:before="0" w:after="0"/>')
+
+                def fix_contents(m):
+                    para = m.group(0)
+                    text = "".join(re.findall(r"<w:t[^>]*>(.*?)</w:t>",
+                                              para, re.S))
+                    if not text.startswith("Contents") or "<w:br" not in para:
+                        return para
+                    if "<w:pPr>" in para:
+                        return para.replace("<w:pPr>", "<w:pPr>" + single, 1)
+                    return para.replace("<w:p>", "<w:p><w:pPr>" + single
+                                        + "</w:pPr>", 1)
+
+                x = re.sub(r"<w:p[ >].*?</w:p>", fix_contents, x, flags=re.S)
+                data = x.encode("utf-8")
+            out.writestr(name, data)
+
+
 def move_toc_after_cover(docx):
     """Put the contents page after the cover, not before it.
 
@@ -294,20 +366,123 @@ TITLE = "Attributing convergence in agent populations"
 
 # The cover page carries no page number, which Pages cannot be told from here.
 # Put a section break after the cover in Pages, then start the body at 1.
+PAGE_BREAK = "```{=openxml}\n<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>\n```"
+
 COVER = "\n\n".join([
-    "Columbia University",
-    "Master's Thesis, GR5999-03",
     TITLE,
-    "Adeline Setiawan",
-    "Professor: Kenneth Grossberger",
-    "Advisor: Greg Eirich",
-    "```{=openxml}\n<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>\n```",
+    "Adeline Setiawan AS7429",
+    "Columbia QMSS Masters Thesis",
+    "Advisor Prof Greg Eirich",
+    PAGE_BREAK,
 ])
+
+# Written out rather than generated, because the page numbers have to be the
+# ones Pages lays out and a Word TOC field is not evaluated on import. Lines
+# are a pandoc line block, which keeps the spacing as typed.
+CONTENTS_ENTRIES = """\
+Contents
+
+1   Introduction                                             1
+    1.1  Research question
+    1.2  Experimental approach
+    1.3  Principal findings
+    1.4  Contribution
+
+2   Hypotheses                                               7
+    2.1  Registered hypotheses
+    2.2  Equivalence testing
+    2.3  Outcomes of the registered hypotheses
+
+3   Literature review                                       12
+    3.1  Social influence, reinforcement and algorithmic monoculture
+    3.2  Wisdom of crowds and advice-taking
+    3.3  Social influence in multi-agent LLM populations
+    3.4  Network exposure, adoption and the unit of inference
+    3.5  Estimation and statistical inference
+    3.6  Contribution relative to existing literature
+
+4   Data collection and methodology                         32
+    4.1  Experimental design
+    4.2  Task and item set
+    4.3  Agents and heterogeneity
+    4.4  Outcomes and coding
+    4.5  Estimands and units of inference
+    4.6  Estimation
+    4.7  Power and the design effect
+    4.8  Pre-registration and stopping criteria
+    4.9  Variables, configuration and data collection
+
+5   Analysis                                                47
+    5.1  Overview of the analysis
+    5.2  The severed floor
+    5.3  Revision in the absence of peer exposure
+    5.4  The hypotheses
+    5.5  Convergence relative to the averaging null
+    5.6  Discrete adoption
+    5.7  Accuracy and the adoption of modal estimates
+    5.8  Temperature and persona-induced heterogeneity
+    5.9  Implications for model monoculture
+    5.10 The contamination control
+    5.11 Comparison with human estimates
+    5.12 Implications for the experimental design
+    5.13 Limitations
+
+6   Results                                                 57
+    6.1  The four runs
+    6.2  Primary outcome: Weight of Advice
+    6.3  The registered contrasts
+    6.4  Robustness: the threshold surface
+    6.5  Revision
+    6.6  Dispersion across agents
+    6.7  How far the planted claim travelled
+    6.8  Accuracy against the human benchmark
+    6.9  Kill criteria
+
+7   Discussion                                              68
+    7.1  A measured value where the literature carries an assumption
+    7.2  What the control buys, and what it does not
+    7.3  Future directions
+
+References                                                  71
+
+Appendix A   Power and the design effect                    74
+    3.7.1  Why this section is not a sample-size calculation
+    3.7.2  The asymmetry between the floor and the arm contrasts
+    3.7.3  Where ten runs per arm comes from
+    3.7.4  The few-clusters problem
+    3.7.5  Post-pilot: the stand-in power calculation for H3
+
+Appendix B   Pre-registration and deviations log            80
+    B.1  What was registered, and when
+    B.2  Deviations, in date order
+    B.3  Two readings withdrawn after being recorded
+    B.4  Standing rules that were not deviated from
+
+Appendix C   Supplementary results                          88
+    C.1  Item-by-item comparison against the averaging null
+    C.2  Sign-test specification and the treatment of ties
+    C.3  Sensitivity of the averaging null to weight, scale and decoding noise
+    C.4  L6: the eight severed observations with WOA above 1
+
+Appendix D   Supplementary analyses                         94
+    D.1  Independent revision, direct exposure and registered analyses
+    D.2  Supplementary dispersion-null analyses
+    D.3  Supplementary discrete-adoption analyses
+    D.4  Supplementary accuracy and exposure analyses
+    D.5  Seed placement and WOA sensitivity
+    D.6  Additional heterogeneity and contamination-control results
+    D.7  Supplementary human benchmark comparison
+    D.8  Additional methodological limitations and reproducibility"""
+
+CONTENTS = "\n".join(
+    "| " + line if line.strip() else "|"
+    for line in CONTENTS_ENTRIES.split("\n")
+) + "\n\n" + PAGE_BREAK
 
 
 def build():
     exhibits = []
-    body = [COVER, ""]
+    body = [COVER, "", CONTENTS, ""]
     for title, fn in CHAPTERS:
         with open(os.path.join(DOCS, fn)) as f:
             t = strip_draft_note(strip_review_appendix(f.read()))
@@ -326,10 +501,9 @@ def build():
     subprocess.run(["pandoc", "-f", "markdown", "-t", "docx",
                     "--reference-doc", REF,
                     "--resource-path", DOCS,
-                    "--toc", "--toc-depth=2",
                     "-o", DOCX, MD], check=True)
     single_space_tables(DOCX)
-    move_toc_after_cover(DOCX)
+    style_tables_and_captions(DOCX)
     add_page_numbers(DOCX)
     return exhibits
 
