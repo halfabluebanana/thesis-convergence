@@ -376,10 +376,48 @@ COVER = "\n\n".join([
     PAGE_BREAK,
 ])
 
-# Written out rather than generated, because the page numbers have to be the
-# ones Pages lays out and a Word TOC field is not evaluated on import. Lines
-# are a pandoc line block, which keeps the spacing as typed.
-CONTENTS_ENTRIES = """\
+# Page numbers, keyed by the chapter title in CHAPTERS. These are measured in
+# Pages, so they are only as current as the last pagination run. An entry with
+# no number prints a dash.
+CONTENTS_PAGES = {
+    "Chapter 1 — Introduction and research question": "1",
+    "Chapter 2 — Hypotheses": "7",
+    "Chapter 3 — Literature review": "12",
+    "Chapter 4 — Data collection and methodology": "32",
+    "Chapters 5 and 6 — Analysis and Results": "47",
+    "Chapter 7 — Discussion": "68",
+    "References": "71",
+    "Appendix A — Power and the design effect": "74",
+    "Appendix B1 — Pre-registration": "80",
+    "Appendix C — Supplementary results": "88",
+    "Appendix D — Supplementary analyses": "94",
+}
+
+
+def contents():
+    """The contents page, built from the headings the document actually has.
+
+    Generated rather than written out, so a renamed section cannot leave the
+    contents describing a document that no longer exists. A Word TOC field is
+    not evaluated on import, which is why this is literal text.
+    """
+    lines = ["Contents", ""]
+    for title, fn in CHAPTERS:
+        with open(os.path.join(DOCS, fn)) as f:
+            body = strip_draft_note(strip_review_appendix(f.read()))
+        page = CONTENTS_PAGES.get(title, "—")
+        left = re.sub(r"^Chapters? ", "", title).replace(" — ", "   ")
+        lines.append(f"{left}{' ' * max(3, 58 - len(left))}{page}")
+        for line in body.split("\n"):
+            m = re.match(r"^## +(.*)", line)
+            if m:
+                lines.append(f"    {m.group(1).strip()}")
+        lines.append("")
+    return "\n".join(lines).rstrip()
+
+
+# Superseded by contents(), kept so the written structure is recoverable.
+CONTENTS_ENTRIES_WRITTEN = """\
 Contents
 
 1   Introduction                                             1
@@ -474,15 +512,16 @@ Appendix D   Supplementary analyses                         94
     D.7  Supplementary human benchmark comparison
     D.8  Additional methodological limitations and reproducibility"""
 
-CONTENTS = "\n".join(
-    "| " + line if line.strip() else "|"
-    for line in CONTENTS_ENTRIES.split("\n")
-) + "\n\n" + PAGE_BREAK
+def contents_block():
+    return "\n".join(
+        "| " + line if line.strip() else "|"
+        for line in contents().split("\n")
+    ) + "\n\n" + PAGE_BREAK
 
 
 def build():
     exhibits = []
-    body = [COVER, "", CONTENTS, ""]
+    body = [COVER, "", contents_block(), ""]
     for title, fn in CHAPTERS:
         with open(os.path.join(DOCS, fn)) as f:
             t = strip_draft_note(strip_review_appendix(f.read()))
