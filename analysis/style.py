@@ -1,21 +1,23 @@
 """Shared plot styling. Light surface, recessive axes, fixed categorical order."""
 import matplotlib as mpl
 
-SURFACE = "#fcfcfb"
-INK = "#0b0b0b"
+SURFACE = "#fdfdfc"   # Dara light base
+INK = "#042112"       # Dara ink, a near-black green
 INK2 = "#52514e"
 MUTED = "#8a8982"
 
-# Two hues: dark green for the conditions without reciprocal exchange, orange
-# for the ones with it. Light variants stay inside the same hue so an arm is
-# recognisable by colour family alone. Keys are fixed and never cycled.
+# Dara's own tokens, from packages/dara_ui/lib/src/foundations/dara_colors.dart
+# on origin/main. The arms take Dara's four-colour chart sequence in its given
+# order: brand green, teal, accent orange, ochre. Greens are the conditions
+# without reciprocal exchange, orange the one with it. Every value clears the
+# 3:1 graphics floor on this surface. Keys are fixed and never cycled.
 C = {
-    "severed": "#1b5e4b",    # dark green
-    "sham": "#74a892",       # light green — the replay arm
-    "connected": "#e2721f",  # orange — the live arm
-    "contrarian": "#f4b069", # light orange — the exploratory probe
-    "human": "#57564f",      # neutral, so the benchmark is not read as an arm
-    "truth": "#2f2e2b",      # near-ink, for reference lines and thresholds
+    "severed": "#1B422F",    # Dara brand green, 11.05:1
+    "sham": "#3A6B5E",       # Dara teal, 5.98:1 — the replay arm
+    "connected": "#CB5C34",  # Dara accent / call-to-action — the live arm
+    "contrarian": "#7A5A1E", # Dara ochre, 6.23:1 — the exploratory probe
+    "human": "#7B8C85",      # Dara data-track grey, so the benchmark is not an arm
+    "truth": "#042112",      # Dara ink, for reference lines and thresholds
 }
 # The names the thesis uses, pointing at the same slots.
 C["replay"] = C["sham"]
